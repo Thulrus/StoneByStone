@@ -6,6 +6,7 @@ import type { Cemetery, Monument, Person } from '../../domain';
 import { Button } from '../../ui/Button';
 import { download, fileSlug } from '../../ui/download';
 import type { Layout } from '../cemeteries/useLayout';
+import { PacketCard } from './PacketCard';
 
 /** Exports for other tools (plan §13.1): CSV, GeoJSON, KML, and the printable booklet. */
 export function ExportView({
@@ -51,11 +52,13 @@ export function ExportView({
         </h1>
         <p className="text-fg-muted">
           <Trans>
-            For other programs. To keep or share everything, photos included, use Back up instead.
+            For other people and programs. To keep or share everything, photos included, use Back up
+            instead.
           </Trans>
         </p>
       </div>
       <ul className="flex flex-col gap-3">
+        <PacketCard cemetery={cemetery} />
         <Choice
           title={<Trans>Spreadsheet (CSV)</Trans>}
           hint={

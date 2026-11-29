@@ -1,5 +1,5 @@
 /** Collect a cemetery's records into an `Archive` (plan §20). */
-import { canonicalJson, type ID, type MergeableRecord } from '../../domain';
+import { canonicalJson, type HLC, type ID, type MergeableRecord } from '../../domain';
 import type { Store } from '../store';
 import { rowBlob } from '../blobs';
 import {
@@ -28,13 +28,26 @@ export interface ExportOptions {
   /** Include full-size photos (default true). Thumbnails are always included. */
   photos?: boolean;
   now?: Date;
+  /**
+   * Make a share packet (plan §12.1): only records changed after this HLC. "Changed" means a
+   * stamp, tombstone or creation after it, or a local history entry after it (which also
+   * catches records merged in from someone else, whose stamps can be older).
+   */
+  since?: HLC;
+}
+
+function changedAfter(r: MergeableRecord, since: HLC, touched: ReadonlySet<ID>): boolean {
+  if (touched.has(r.id)) return true;
+  if (r.createdAt !== undefined && r.createdAt > since) return true;
+  if (r.deleted && r.deleted.hlc > since) return true;
+  return Object.values(r.stamps).some((s) => s.hlc > since);
 }
 
 /** Everything for one cemetery, tombstones and history included. */
 export async function collectArchive(
   store: Store,
   cemeteryId: ID,
-  { photos = true, now = new Date() }: ExportOptions = {},
+  { photos = true, now = new Date(), since }: ExportOptions = {},
 ): Promise<{ archive: Archive; binaries: Binaries }> {
   const db = store.db;
   return db.transaction('r', db.tables, async () => {
@@ -53,6 +66,17 @@ export async function collectArchive(
       contributors: [],
       history: await db.history.where('cemeteryId').equals(cemeteryId).toArray(),
     };
+    if (since !== undefined) {
+      data.history = data.history.filter((h) => h.at > since);
+      const touched = new Set(data.history.map((h) => h.entityId));
+      for (const k of COLLECTION_NAMES) {
+        if (k === 'contributors' || k === 'history') continue;
+        const list = data[k] as MergeableRecord[];
+        (data as unknown as Record<string, MergeableRecord[]>)[k] = list.filter((r) =>
+          changedAfter(r, since, touched),
+        );
+      }
+    }
     const stamped = [
       cemetery,
       ...COLLECTION_NAMES.flatMap((k) =>
@@ -92,8 +116,9 @@ export async function collectArchive(
         format: FORMAT,
         formatVersion: FORMAT_VERSION,
         appVersion: APP_VERSION,
-        kind: 'full',
+        kind: since === undefined ? 'full' : 'packet',
         cemeteryId,
+        ...(since === undefined ? {} : { since }),
         createdAt: now.toISOString(),
         createdBy: me,
         counts,

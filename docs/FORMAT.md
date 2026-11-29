@@ -73,6 +73,11 @@ Validated by `schema/v2/document.json`.
 
 - `kind`: `full` (everything), `packet` (changes since `since`, for sharing), or `publish`
   (a privacy-filtered copy for the public viewer).
+- A `packet` holds every record with a stamp, tombstone or creation after `since`, or one the
+  sender's device changed after then (a merge), plus the cemetery record. Its records can
+  point at records it does not hold (a person on an unchanged stone); the receiver already
+  has those, or gets them in a later full file. Thumbnails always travel; full-size photos
+  only when `photoQuality` is not `0`.
 - `photoQuality`: long edge in pixels of the included photos; `0` means none are included.
 - A reader must refuse a `formatVersion` it doesn't know rather than guess.
 
