@@ -84,7 +84,13 @@ export function ProgressView({
             <Trans>No rows yet. Add them on the Setup tab.</Trans>
           </p>
         ) : (
-          <div className="relative overflow-x-auto">
+          // Focusable so the table can be scrolled sideways from the keyboard on a phone.
+          <div
+            className="relative overflow-x-auto"
+            tabIndex={0}
+            role="region"
+            aria-labelledby="progress-rows"
+          >
             <table className="w-full min-w-[36rem] border-collapse text-start">
               <thead>
                 <tr className="text-sm text-fg-muted">

@@ -5,6 +5,7 @@ import { usePrefs } from '../../app/prefs';
 import type { PhotoRole } from '../../domain';
 import { Button } from '../../ui/Button';
 import { cn } from '../../ui/cn';
+import { useReturnFocus } from '../../ui/return-focus';
 import { haptic, takeStill } from './camera';
 import { CAPTURE_ROLES, ROLE_LABEL } from './labels';
 import { useCameraStream } from './useCameraStream';
@@ -34,6 +35,7 @@ export interface CameraProps {
 export function Camera(props: CameraProps) {
   const { open, onClose, onCapture, role, onRoleChange, title, actions, tray, lastPhoto } = props;
   const { t } = useLingui();
+  useReturnFocus(open);
   const systemCamera = usePrefs((s) => s.systemCamera);
   const setSystemCamera = usePrefs((s) => s.setSystemCamera);
   const state = useCameraStream(open && !systemCamera);

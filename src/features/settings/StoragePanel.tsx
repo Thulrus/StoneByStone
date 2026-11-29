@@ -81,7 +81,13 @@ export function StoragePanel() {
       )}
 
       {usage && usage.length > 0 && (
-        <div className="overflow-x-auto">
+        // Focusable so a wide table can be scrolled sideways from the keyboard.
+        <div
+          className="overflow-x-auto"
+          tabIndex={0}
+          role="region"
+          aria-label={t`Storage per cemetery`}
+        >
           <table className="w-full text-start">
             <caption className="sr-only">{t`Storage per cemetery`}</caption>
             <thead>

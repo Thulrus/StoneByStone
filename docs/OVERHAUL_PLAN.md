@@ -930,6 +930,14 @@ Built in from the start even though the first users are in the US.
   (Screen Wake Lock API), no background polling.
 - **Accessibility:** WCAG 2.2 AA; full keyboard support in desk mode; screen-reader labels;
   reduced-motion support; color is never the only status indicator (icons + labels).
+  (M9, as built: `tests/e2e/a11y.spec.ts` runs axe (`@axe-core/playwright`, WCAG 2.0–2.2
+  A/AA tags) over Home, map, diagram, setup, walk-a-row, transcribe, people, progress,
+  export, settings, help and the published viewer in light, dark and sunlight themes, and
+  fails on serious or critical findings; its accepted exceptions are listed in the file.
+  `tests/e2e/keyboard.spec.ts` runs desk mode keyboard-only and checks dialog focus.
+  `ui/return-focus.ts` gives focus back to the opener when a dialog closes, since Radix only
+  does that for its own `Dialog.Trigger`. Sideways-scrolling text tables are focusable
+  regions.)
 - **Performance:** instant capture loop; map stays smooth with 10,000 stones.
 
 ---

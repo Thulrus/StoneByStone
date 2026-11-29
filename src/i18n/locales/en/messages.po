@@ -20,7 +20,7 @@ msgstr "\"inst.\" means this month and \"ult.\" last month: add the month and ye
 msgid "({dropped} dropped as outliers)"
 msgstr "({dropped} dropped as outliers)"
 
-#: src/features/settings/StoragePanel.tsx:107
+#: src/features/settings/StoragePanel.tsx:113
 msgid "(deleted)"
 msgstr "(deleted)"
 
@@ -672,7 +672,7 @@ msgstr "Back to the first stone"
 msgid "Back up"
 msgstr "Back up"
 
-#: src/features/settings/StoragePanel.tsx:122
+#: src/features/settings/StoragePanel.tsx:128
 msgid "Back up everything"
 msgstr "Back up everything"
 
@@ -689,7 +689,7 @@ msgstr "Backup failed"
 msgid "Backup saved"
 msgstr "Backup saved"
 
-#: src/features/progress/ProgressView.tsx:104
+#: src/features/progress/ProgressView.tsx:110
 msgid "Bar"
 msgstr "Bar"
 
@@ -818,11 +818,11 @@ msgstr "By section and row"
 msgid "Calculated from the age: {at}"
 msgstr "Calculated from the age: {at}"
 
-#: src/features/capture/Camera.tsx:79
+#: src/features/capture/Camera.tsx:81
 msgid "Camera permission was refused. You can still use your phone's camera app."
 msgstr "Camera permission was refused. You can still use your phone's camera app."
 
-#: src/features/capture/Camera.tsx:119
+#: src/features/capture/Camera.tsx:121
 msgid "Camera preview"
 msgstr "Camera preview"
 
@@ -886,7 +886,7 @@ msgid "Cemeteries on this device"
 msgstr "Cemeteries on this device"
 
 #: src/features/merge/describe.ts:45
-#: src/features/settings/StoragePanel.tsx:90
+#: src/features/settings/StoragePanel.tsx:96
 msgid "Cemetery"
 msgstr "Cemetery"
 
@@ -999,11 +999,11 @@ msgstr "Clear filters"
 msgid "Clear grass clippings or leaves with your hand or a soft brush. Plain water at most."
 msgstr "Clear grass clippings or leaves with your hand or a soft brush. Plain water at most."
 
-#: src/ui/Dialog.tsx:59
+#: src/ui/Dialog.tsx:61
 msgid "Close"
 msgstr "Close"
 
-#: src/features/capture/Camera.tsx:96
+#: src/features/capture/Camera.tsx:98
 msgid "Close camera"
 msgstr "Close camera"
 
@@ -1182,7 +1182,7 @@ msgstr "Dark"
 msgid "Dashes for lost text, (?) for doubt"
 msgstr "Dashes for lost text, (?) for doubt"
 
-#: src/features/settings/StoragePanel.tsx:93
+#: src/features/settings/StoragePanel.tsx:99
 msgid "Data"
 msgstr "Data"
 
@@ -1929,7 +1929,7 @@ msgstr "In Safari, tap the Share button, then “Add to Home Screen”. Your sur
 msgid "In the file"
 msgstr "In the file"
 
-#: src/features/capture/Camera.tsx:109
+#: src/features/capture/Camera.tsx:111
 msgid "In-app camera"
 msgstr "In-app camera"
 
@@ -2026,7 +2026,7 @@ msgstr "Language"
 msgid "Large monument"
 msgstr "Large monument"
 
-#: src/features/capture/Camera.tsx:175
+#: src/features/capture/Camera.tsx:177
 msgid "Last photo"
 msgstr "Last photo"
 
@@ -2625,7 +2625,7 @@ msgid "Not duplicates"
 msgstr "Not duplicates"
 
 #: src/features/booklet/BookletSections.tsx:21
-#: src/features/progress/ProgressView.tsx:123
+#: src/features/progress/ProgressView.tsx:129
 #: src/features/schematic/SchematicView.tsx:102
 msgid "Not in a row"
 msgstr "Not in a row"
@@ -2881,7 +2881,7 @@ msgstr "Person {n}"
 msgid "Person removed"
 msgstr "Person removed"
 
-#: src/features/capture/Camera.tsx:109
+#: src/features/capture/Camera.tsx:111
 msgid "Phone camera"
 msgstr "Phone camera"
 
@@ -2910,7 +2910,7 @@ msgstr "Photo of the stone"
 msgid "Photo quality"
 msgstr "Photo quality"
 
-#: src/features/capture/Camera.tsx:135
+#: src/features/capture/Camera.tsx:137
 #: src/features/stones/detail/PhotosSection.tsx:29
 msgid "Photo type"
 msgstr "Photo type"
@@ -2928,7 +2928,7 @@ msgid "Photographed, not transcribed"
 msgstr "Photographed, not transcribed"
 
 #: src/features/booklet/BookletView.tsx:142
-#: src/features/settings/StoragePanel.tsx:96
+#: src/features/settings/StoragePanel.tsx:102
 #: src/features/stones/detail/PhotosSection.tsx:72
 #: src/features/transcribe/PhotoPane.tsx:49
 msgid "Photos"
@@ -3082,7 +3082,7 @@ msgstr "Possible duplicates"
 msgid "Possibly the same"
 msgstr "Possibly the same"
 
-#: src/features/settings/StoragePanel.tsx:122
+#: src/features/settings/StoragePanel.tsx:128
 #: src/features/share/BackupBanner.tsx:26
 #: src/features/share/ShareDialog.tsx:170
 msgid "Preparing…"
@@ -3293,7 +3293,7 @@ msgstr "Rose / rosebud"
 #: src/features/capture/walk/WalkStart.tsx:86
 #: src/features/merge/describe.ts:47
 #: src/features/people/index-import/field-labels.ts:21
-#: src/features/progress/ProgressView.tsx:92
+#: src/features/progress/ProgressView.tsx:98
 #: src/features/stones/detail/AttributesSection.tsx:48
 msgid "Row"
 msgstr "Row"
@@ -3407,7 +3407,7 @@ msgstr "Row start set"
 msgid "Rows horizontal"
 msgstr "Rows horizontal"
 
-#: src/features/progress/ProgressView.tsx:113
+#: src/features/progress/ProgressView.tsx:119
 msgid "Rows with no section"
 msgstr "Rows with no section"
 
@@ -3583,7 +3583,7 @@ msgstr "Section"
 #: src/features/booklet/BookletSections.tsx:118
 #: src/features/people/index-import/PeoplePreview.tsx:27
 #: src/features/people/match/useRecordLine.ts:12
-#: src/features/progress/ProgressView.tsx:113
+#: src/features/progress/ProgressView.tsx:119
 #: src/features/publish/hint-text.ts:21
 msgid "Section {0}"
 msgstr "Section {0}"
@@ -3760,7 +3760,7 @@ msgstr "Star of David"
 msgid "Start"
 msgstr "Start"
 
-#: src/features/capture/Camera.tsx:75
+#: src/features/capture/Camera.tsx:77
 msgid "Starting camera…"
 msgstr "Starting camera…"
 
@@ -3873,7 +3873,7 @@ msgid "StoneByStone file, whole or by section"
 msgstr "StoneByStone file, whole or by section"
 
 #: src/features/duplicates/DuplicatesView.tsx:121
-#: src/features/progress/ProgressView.tsx:95
+#: src/features/progress/ProgressView.tsx:101
 msgid "Stones"
 msgstr "Stones"
 
@@ -3909,7 +3909,8 @@ msgstr "Storage"
 msgid "Storage is almost full. Back up, then lower the photo quality or remove cemeteries you have finished."
 msgstr "Storage is almost full. Back up, then lower the photo quality or remove cemeteries you have finished."
 
-#: src/features/settings/StoragePanel.tsx:86
+#: src/features/settings/StoragePanel.tsx:89
+#: src/features/settings/StoragePanel.tsx:92
 msgid "Storage per cemetery"
 msgstr "Storage per cemetery"
 
@@ -3996,7 +3997,7 @@ msgstr "Tags"
 msgid "Take me there"
 msgstr "Take me there"
 
-#: src/features/capture/Camera.tsx:165
+#: src/features/capture/Camera.tsx:167
 msgid "Take photo"
 msgstr "Take photo"
 
@@ -4050,7 +4051,7 @@ msgstr "The browser may clear this app’s data when space runs low. Installing 
 msgid "The data on this device was saved by a newer version of StoneByStone (data version {0}; this version reads up to {1}). Nothing has been changed. Reload the page to get the latest version."
 msgstr "The data on this device was saved by a newer version of StoneByStone (data version {0}; this version reads up to {1}). Nothing has been changed. Reload the page to get the latest version."
 
-#: src/features/capture/Camera.tsx:81
+#: src/features/capture/Camera.tsx:83
 msgid "The in-app camera isn't available here. Use your phone's camera app."
 msgstr "The in-app camera isn't available here. Use your phone's camera app."
 
@@ -4361,7 +4362,7 @@ msgstr "Use this position"
 msgid "Using {0} of about {1} ({pct})."
 msgstr "Using {0} of about {1} ({pct})."
 
-#: src/features/capture/Camera.tsx:74
+#: src/features/capture/Camera.tsx:76
 msgid "Using your phone's camera app."
 msgstr "Using your phone's camera app."
 
