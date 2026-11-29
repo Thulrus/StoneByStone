@@ -5,17 +5,34 @@ Update this file at the end of every session.
 
 ## Next session starts here
 
-**WP12 is done** (#61–#64 closed). Next is **WP13** (#65–#67: alignment, Share button, merge
-e2e), which ends M6 with a check-in.
+**WP13 is done** (#65, #67 closed; #66 open only for its device check). M6 is complete, so
+**WP14 is `blocked: check-in`**: the owner runs the M6 check-in (or defers it) before WP14
+starts.
 
-The owner deferred the M5 check-in on 2026-11-28; these are still open whenever they get to
-it: duplicates (#57), CSV/GeoJSON/KML (KML in Google Earth, #58), booklet with real photos
-(#59), photo import of 100+ camera photos (#60), a real society CSV (#55), and the Android
-device checks #33, #34, #32.
+M6 checks for the owner: on Android, **Share** a cemetery (Home card ⤴, or More → Share) to
+another device or app; open the received `.sbs` in the installed app ("Open with
+StoneByStone" / Files app) and see it import or go to the merge wizard (#66). Combine two
+real partial surveys and look at the **Review alignment** step. Still open from earlier
+check-ins the owner deferred: #57–#60, #55, and the Android device checks #33, #34, #32.
 
-New to try from WP12: **Export and print → Share packet** (changes since my last share /
-last share with a person / a date), and **Home → Import** of another person's file for a
-cemetery you have (or one with a similar name nearby): the merge wizard.
+Notes for WP14+ (from WP13, plan §12.1, §21.4):
+
+- **Alignment:** `data/merge/align.ts` (`alignmentPairs`, `fitAlignment`, `alignPoint`,
+  `alignArchive`, `newestStamp`); `applyMerge` takes `decisions.alignment`. `MergePlan` now
+  also has `localIds` and `localStones`. UI step: `features/merge/AlignReview.tsx`
+  (`merge-align` test id); the wizard turns it on when `alignment.suggested`. Moved
+  positions (and kept local positions on matched stones whose incoming stamp was newer) get a
+  fresh local stamp, so re-imports are no-ops.
+- **Share:** `features/share/ShareDialog.tsx`, `send.ts` (`sendFile`, `canShareFiles`,
+  `needsFreshTap`; `backup.ts` re-exports the last), `launch-files.ts` (`useLaunchFiles`,
+  `listenForLaunchFiles`, called in `main.tsx`; `ImportButton` takes queued files). Manifest
+  `file_handlers` in `vite.config.ts`. The publish bundle (M7) could reuse `sendFile`.
+- **Tests:** `tests/fixtures/surveys.ts` (`makeSurveyDocument`, `slotAt`) makes two
+  surveyors' overlapping files; `tests/e2e/merge.spec.ts` reads stones straight from
+  IndexedDB with `page.evaluate`. `survey()` in `src/data/test/survey.ts` takes an `offset`.
+- In jsdom, an open modal hides the toast region; tests that need a toast after a dialog
+  closes must really unmount it (see the `Harness` in `ShareDialog.test.tsx`).
+- All 3 e2e projects passed in the Playwright Docker image (94 passed, 2 skipped).
 
 Notes for WP13+ (from WP12, plan §12, §21.3–21.5):
 
@@ -232,27 +249,27 @@ Older notes (WP6 and earlier):
 
 Status values: `todo` · `in-progress` · `done` · `blocked: check-in`
 
-| WP    | Milestone | Issues  | Scope                                                                                   | Model  | Status      |
-| ----- | --------- | ------- | --------------------------------------------------------------------------------------- | ------ | ----------- |
-| WP0   | M0        | #1–#9   | Repo reset, scaffold, shell, PWA, UI primitives, i18n, tests, CI, device check-in       | fast   | done        |
-| WP1   | M1        | #10–#14 | Domain types, HLC, FuzzyDate, names, stamps + merge                                     | deep   | done        |
-| WP2   | M1        | #15–#19 | Dexie + repositories, history/undo, schemas, .sbs, v1 importer                          | deep   | done        |
-| WP3   | M1        | #20–#22 | Contributor/settings, Home, data safety                                                 | fast   | done        |
-| WP4   | M2        | #23–#27 | Geo module, map, imagery, create cemetery, sections/rows                                | deep   | done        |
-| WP5   | M2        | #28–#32 | Stones layer, schematic view, offline tiles, grid pinning, plat overlay                 | fast   | done        |
-| WP6   | M3        | #33–#35 | Photo pipeline, camera, walk-a-row                                                      | deep   | done        |
-| WP7   | M3        | #36–#42 | Row controls, GPS averaging, chips, relative placement, polish, checklist, stone detail | fast   | done        |
-| —     | M3        | #43     | **Field trial #1** (owner)                                                              | —      | done        |
-| WP8   | M4        | #44–#47 | Queue, photo enhancement, keyboard form, multiple people                                | fast   | done        |
-| WP9   | M4        | #48–#51 | FuzzyDate UI, autocomplete, symbols/military, verify pass                               | fast   | done        |
-| —     | M4        | #52     | **Field trial #2** (owner)                                                              | —      | todo        |
-| WP10  | M5        | #53–#56 | Progress, people search, CSV import, match view                                         | deep   | done        |
-| WP11  | M5        | #57–#60 | Duplicates, exports, booklet, EXIF import                                               | fast   | done        |
-| WP12  | M6        | #61–#64 | Packets, merge wizard, entity matching, cemetery aliasing                               | deep   | done        |
-| WP13  | M6        | #65–#67 | Alignment, Share button, merge e2e                                                      | deep   | in-progress |
-| WP14  | M7        | #68–#72 | Privacy, publish bundle, viewer, deep links, navigation                                 | fast   | todo        |
-| —     | M7        | #73     | Code license decision (owner)                                                           | —      | todo        |
-| WP15+ | M8        | #74–#79 | One issue per session, any order                                                        | varies | todo        |
+| WP    | Milestone | Issues  | Scope                                                                                   | Model  | Status            |
+| ----- | --------- | ------- | --------------------------------------------------------------------------------------- | ------ | ----------------- |
+| WP0   | M0        | #1–#9   | Repo reset, scaffold, shell, PWA, UI primitives, i18n, tests, CI, device check-in       | fast   | done              |
+| WP1   | M1        | #10–#14 | Domain types, HLC, FuzzyDate, names, stamps + merge                                     | deep   | done              |
+| WP2   | M1        | #15–#19 | Dexie + repositories, history/undo, schemas, .sbs, v1 importer                          | deep   | done              |
+| WP3   | M1        | #20–#22 | Contributor/settings, Home, data safety                                                 | fast   | done              |
+| WP4   | M2        | #23–#27 | Geo module, map, imagery, create cemetery, sections/rows                                | deep   | done              |
+| WP5   | M2        | #28–#32 | Stones layer, schematic view, offline tiles, grid pinning, plat overlay                 | fast   | done              |
+| WP6   | M3        | #33–#35 | Photo pipeline, camera, walk-a-row                                                      | deep   | done              |
+| WP7   | M3        | #36–#42 | Row controls, GPS averaging, chips, relative placement, polish, checklist, stone detail | fast   | done              |
+| —     | M3        | #43     | **Field trial #1** (owner)                                                              | —      | done              |
+| WP8   | M4        | #44–#47 | Queue, photo enhancement, keyboard form, multiple people                                | fast   | done              |
+| WP9   | M4        | #48–#51 | FuzzyDate UI, autocomplete, symbols/military, verify pass                               | fast   | done              |
+| —     | M4        | #52     | **Field trial #2** (owner)                                                              | —      | todo              |
+| WP10  | M5        | #53–#56 | Progress, people search, CSV import, match view                                         | deep   | done              |
+| WP11  | M5        | #57–#60 | Duplicates, exports, booklet, EXIF import                                               | fast   | done              |
+| WP12  | M6        | #61–#64 | Packets, merge wizard, entity matching, cemetery aliasing                               | deep   | done              |
+| WP13  | M6        | #65–#67 | Alignment, Share button, merge e2e                                                      | deep   | done              |
+| WP14  | M7        | #68–#72 | Privacy, publish bundle, viewer, deep links, navigation                                 | fast   | blocked: check-in |
+| —     | M7        | #73     | Code license decision (owner)                                                           | —      | todo              |
+| WP15+ | M8        | #74–#79 | One issue per session, any order                                                        | varies | todo              |
 
 Packages that end a milestone (WP0, WP3, WP5, WP9, WP11, WP13, WP14) finish with a check-in
 before the next package starts.
@@ -286,3 +303,4 @@ One line per session: date · WP · what was done · what's left (if anything).
 - 2026-11-27 · CI fix · CI had been red since WP10 (WebKit only), so nothing deployed. Blocked the service worker in e2e, 2 CI workers and longer WebKit timeouts, HTML report + traces uploaded on failure, cemetery header kept to two lines on phones, row-drawing card compacted, "Importing…" status on photo import, 5 s Testing Library waits. Plan §2.1.1 and CLAUDE.md now require green CI. CI green (91 e2e, no retries) and deployed.
 - 2026-11-28 · M5 check-in · Owner deferred the M5 checks (#55, #57–#60 items, #32–#34 device checks) and unblocked WP12. The checks are still open.
 - 2026-11-28 · WP12 · Share packets: changes since the last share (per recipient) or a date, thumbnails unless full photos asked, on Export and print (#61). Merge wizard: cemetery confirm → summary → matches (side by side, Accept all likely) → conflicts (mine/theirs) → one undoable merge group (#62). Cross-ID stone matching by distance/row/Jaro–Winkler+phonetic/dates/pHash, tested on synthetic overlapping surveys (#63). Cemetery suggestions by name and < 1 km, ids aliased so the next file merges automatically (#64). 898 unit + 61 Chromium e2e green.
+- 2026-11-28 · WP13 · Dataset alignment: Umeyama fit from accepted matches and alias-known stones, residuals, before/after sketch, on when suggested; matched stones keep local positions and re-imports are no-ops (#65). Share button on Home and More: everything or changes since last share, photos on/off, size shown, Web Share or download with hint, fresh-tap toast; `file_handlers` + `launchQueue` into Import/merge (#66, device check open). E2E combining two offset partial surveys, re-import, share back (#67). 908 unit + 94 e2e (all 3 projects) green. M6 complete; WP14 blocked on the M6 check-in.
