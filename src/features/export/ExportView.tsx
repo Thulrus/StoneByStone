@@ -1,5 +1,6 @@
 import { Plural, Trans } from '@lingui/react/macro';
 import { useState, type ReactNode } from 'react';
+import { useStore } from '../../app/store-context';
 import { Link } from 'react-router';
 import { bookletPath, cemeteryPath } from '../../app/paths';
 import { applyPrivacy, type Cemetery, type Monument, type Person } from '../../domain';
@@ -24,8 +25,9 @@ export function ExportView({
   const placed = stones.filter((m) => !m.deleted && m.position).length;
   const slug = fileSlug(cemetery.name);
   const [privacy, setPrivacy] = useState(true);
+  const store = useStore();
 
-  const save = async (kind: 'csv' | 'geojson' | 'kml') => {
+  const save = async (kind: 'csv' | 'geojson' | 'kml' | 'ged7' | 'ged551') => {
     const flat = await import('../../data/format/flat');
     const shown = privacy ? applyPrivacy({ stones, people }, { now: new Date() }) : undefined;
     const input = {
@@ -43,6 +45,20 @@ export function ExportView({
     } else if (kind === 'geojson') {
       const text = flat.stonesGeoJson(input);
       download(new File([text], `${slug}.geojson`, { type: 'application/geo+json' }));
+    } else if (kind === 'ged7' || kind === 'ged551') {
+      const [{ toGedcom }, { namedContributors }] = await Promise.all([
+        import('../../data/format/gedcom'),
+        import('../../data/booklet'),
+      ]);
+      const contributors = await namedContributors(store, [
+        cemetery,
+        ...input.stones,
+        ...input.people,
+      ]);
+      const version = kind === 'ged7' ? '7.0' : '5.5.1';
+      const text = toGedcom({ ...input, contributors }, version);
+      const name = kind === 'ged7' ? `${slug}.ged` : `${slug}-gedcom-5.5.1.ged`;
+      download(new File([text], name, { type: 'text/vnd.familysearch.gedcom' }));
     } else {
       const text = flat.stonesKml(input);
       download(new File([text], `${slug}.kml`, { type: 'application/vnd.google-earth.kml+xml' }));
@@ -129,6 +145,33 @@ export function ExportView({
             <Button variant="secondary" disabled={placed === 0} onClick={() => void save('kml')}>
               <Trans>Download KML</Trans>
             </Button>
+          }
+        />
+        <Choice
+          title={<Trans>Family tree (GEDCOM)</Trans>}
+          hint={
+            <Trans>
+              Everyone with their dates, burial here (with the stone's position), families and the
+              inscription, for genealogy programs. Use 5.5.1 if a program can't read GEDCOM 7.
+            </Trans>
+          }
+          action={
+            <div className="flex flex-wrap gap-2">
+              <Button
+                variant="secondary"
+                disabled={people.length === 0}
+                onClick={() => void save('ged7')}
+              >
+                <Trans>Download GEDCOM 7</Trans>
+              </Button>
+              <Button
+                variant="secondary"
+                disabled={people.length === 0}
+                onClick={() => void save('ged551')}
+              >
+                <Trans>GEDCOM 5.5.1</Trans>
+              </Button>
+            </div>
           }
         />
         <Choice

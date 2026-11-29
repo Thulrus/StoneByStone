@@ -768,6 +768,20 @@ accept, and sync directly over the LAN (the PairDrop / Snapdrop approach). Users
   Contributors are the named writers of the cemetery's records. Print CSS forces black on
   white and breaks pages between parts; "Save as PDF" in the print dialog makes a PDF.)
 - Optional later: GEDCOM 7 (people + burial facts) for genealogy software.
+  (M8, as built: `data/format/gedcom.ts`, "Family tree (GEDCOM)" on the Export page, after
+  the same privacy filter as CSV. One writer makes GEDCOM 7.0 and 5.5.1 (most desktop
+  programs still read 5.5.1 best): an INDI per live person (name with GIVN/SURN/NPFX/NSFX/
+  NICK, a second `NAME` of `TYPE BIRTH` for a birth surname, SEX, BIRT unless the birth was
+  only calculated, DEAT (`Y` with no date: everyone listed is buried here), AGE, BURI with
+  `PLAC` = cemetery name, admin areas and country, `MAP` from the stone's position or the
+  cemetery's location, and a NOTE with section/row/place), OCCU, military service as `EVEN`
+  `TYPE Military service`, the stone's relationship text as a NOTE, and a citation of one
+  survey SOUR whose `PAGE` is the stone's place and `DATA.TEXT` the inscription and epitaph.
+  FAMs come from spouse links and each child's parents (up to two). Dates use GEDCOM
+  keywords (ABT/CAL/EST/BEF/AFT/BET…AND, JULIAN or `@#DJULIAN@`); 7.0 keeps the original
+  text as `PHRASE`, 5.5.1 uses `(text)` when nothing can be parsed. 5.5.1 adds FORM, CHAR
+  UTF-8, a SUBM, and CONC past 200 characters. Hebrew and other calendars go out as the
+  original text only until #76.)
 
 ### 13.2 Publishing
 

@@ -312,7 +312,7 @@ msgstr "{pct} transcribed"
 msgid "{peopleCount, plural, one {# person} other {# people}}"
 msgstr "{peopleCount, plural, one {# person} other {# people}}"
 
-#: src/features/export/ExportView.tsx:110
+#: src/features/export/ExportView.tsx:126
 msgid "{placed, plural, one {# placed stone} other {# placed stones}} as points with their names and text, for QGIS or other GIS software."
 msgstr "{placed, plural, one {# placed stone} other {# placed stones}} as points with their names and text, for QGIS or other GIS software."
 
@@ -630,7 +630,7 @@ msgstr "Back on the list"
 
 #. placeholder {0}: cemetery.name
 #: src/features/duplicates/DuplicatesView.tsx:81
-#: src/features/export/ExportView.tsx:57
+#: src/features/export/ExportView.tsx:73
 #: src/features/people/match/MatchView.tsx:92
 #: src/features/people/PeopleView.tsx:55
 #: src/features/photo-import/PhotoImportView.tsx:89
@@ -1292,7 +1292,7 @@ msgstr "Download again"
 msgid "Download checklist (CSV)"
 msgstr "Download checklist (CSV)"
 
-#: src/features/export/ExportView.tsx:103
+#: src/features/export/ExportView.tsx:119
 msgid "Download CSV"
 msgstr "Download CSV"
 
@@ -1304,11 +1304,15 @@ msgstr "Download failed"
 msgid "Download for offline"
 msgstr "Download for offline"
 
-#: src/features/export/ExportView.tsx:121
+#: src/features/export/ExportView.tsx:165
+msgid "Download GEDCOM 7"
+msgstr "Download GEDCOM 7"
+
+#: src/features/export/ExportView.tsx:137
 msgid "Download GeoJSON"
 msgstr "Download GeoJSON"
 
-#: src/features/export/ExportView.tsx:130
+#: src/features/export/ExportView.tsx:146
 msgid "Download KML"
 msgstr "Download KML"
 
@@ -1446,12 +1450,16 @@ msgstr "Every grid stone is already in a row"
 msgid "Every record is matched or set aside."
 msgstr "Every record is matched or set aside."
 
+#: src/features/export/ExportView.tsx:153
+msgid "Everyone with their dates, burial here (with the stone's position), families and the inscription, for genealogy programs. Use 5.5.1 if a program can't read GEDCOM 7."
+msgstr "Everyone with their dates, burial here (with the stone's position), families and the inscription, for genealogy programs. Use 5.5.1 if a program can't read GEDCOM 7."
+
 #: src/features/share/ShareDialog.tsx:122
 msgid "Everything"
 msgstr "Everything"
 
 #: src/features/cemeteries/CemeteryMore.tsx:60
-#: src/features/export/ExportView.tsx:60
+#: src/features/export/ExportView.tsx:76
 msgid "Export and print"
 msgstr "Export and print"
 
@@ -1470,6 +1478,10 @@ msgstr "Fallen"
 #: src/features/stones/attribute-labels.ts:74
 msgid "Family plot"
 msgstr "Family plot"
+
+#: src/features/export/ExportView.tsx:151
+msgid "Family tree (GEDCOM)"
+msgstr "Family tree (GEDCOM)"
 
 #: src/features/settings/CemeteryDefaultsForm.tsx:29
 msgid "Feet and inches"
@@ -1573,11 +1585,11 @@ msgstr "For {name} (never shared: everything)"
 msgid "For example https://example.org/tiles/{z}/{x}/{y}.png"
 msgstr "For example https://example.org/tiles/{z}/{x}/{y}.png"
 
-#: src/features/export/ExportView.tsx:63
+#: src/features/export/ExportView.tsx:79
 msgid "For other people and programs. To keep or share everything, photos included, use Back up instead."
 msgstr "For other people and programs. To keep or share everything, photos included, use Back up instead."
 
-#: src/features/export/ExportView.tsx:85
+#: src/features/export/ExportView.tsx:101
 msgid "For the files below: people born in the last 100 years with no death date, and the text of their stones."
 msgstr "For the files below: people born in the last 100 years with no death date, and the text of their stones."
 
@@ -1652,6 +1664,10 @@ msgstr "GAR star"
 msgid "Gate"
 msgstr "Gate"
 
+#: src/features/export/ExportView.tsx:172
+msgid "GEDCOM 5.5.1"
+msgstr "GEDCOM 5.5.1"
+
 #: src/features/cemeteries/create/PlaceFinder.tsx:84
 msgid "Getting your location…"
 msgstr "Getting your location…"
@@ -1668,7 +1684,7 @@ msgstr "Go to {label}"
 msgid "Good"
 msgstr "Good"
 
-#: src/features/export/ExportView.tsx:126
+#: src/features/export/ExportView.tsx:142
 msgid "Google Earth (KML)"
 msgstr "Google Earth (KML)"
 
@@ -1953,7 +1969,7 @@ msgid "Layer"
 msgstr "Layer"
 
 #: src/features/booklet/BookletView.tsx:151
-#: src/features/export/ExportView.tsx:82
+#: src/features/export/ExportView.tsx:98
 msgid "Leave out people who may be living"
 msgstr "Leave out people who may be living"
 
@@ -2123,7 +2139,7 @@ msgstr "Map not saved for offline yet. Use \"Download for offline\" below."
 msgid "Map of {0}"
 msgstr "Map of {0}"
 
-#: src/features/export/ExportView.tsx:108
+#: src/features/export/ExportView.tsx:124
 msgid "Map points (GeoJSON)"
 msgstr "Map points (GeoJSON)"
 
@@ -2660,7 +2676,7 @@ msgstr "On this device"
 msgid "On this stone"
 msgstr "On this stone"
 
-#: src/features/export/ExportView.tsx:96
+#: src/features/export/ExportView.tsx:112
 msgid "One line per person, with their stone's place, position and inscription. Opens in Excel, LibreOffice or Google Sheets."
 msgstr "One line per person, with their stone's place, position and inscription. Opens in Excel, LibreOffice or Google Sheets."
 
@@ -2680,7 +2696,7 @@ msgstr "Only {free} free. Back up and remove old cemeteries to make room."
 msgid "Opacity"
 msgstr "Opacity"
 
-#: src/features/export/ExportView.tsx:147
+#: src/features/export/ExportView.tsx:190
 msgid "Open booklet"
 msgstr "Open booklet"
 
@@ -2991,7 +3007,7 @@ msgstr "Print checklist"
 msgid "Print or save as PDF"
 msgstr "Print or save as PDF"
 
-#: src/features/export/ExportView.tsx:135
+#: src/features/export/ExportView.tsx:178
 msgid "Printable booklet"
 msgstr "Printable booklet"
 
@@ -3601,7 +3617,7 @@ msgstr "Spanish–American War"
 msgid "Spouse"
 msgstr "Spouse"
 
-#: src/features/export/ExportView.tsx:94
+#: src/features/export/ExportView.tsx:110
 msgid "Spreadsheet (CSV)"
 msgstr "Spreadsheet (CSV)"
 
@@ -3923,7 +3939,7 @@ msgstr "The other person is their"
 msgid "The provider's terms allow saving tiles for offline use"
 msgstr "The provider's terms allow saving tiles for offline use"
 
-#: src/features/export/ExportView.tsx:127
+#: src/features/export/ExportView.tsx:143
 msgid "The same points, in a folder per row."
 msgstr "The same points, in a folder per row."
 
@@ -4020,7 +4036,7 @@ msgstr "Time to back up"
 msgid "Title (Mr., Rev., …)"
 msgstr "Title (Mr., Rev., …)"
 
-#: src/features/export/ExportView.tsx:137
+#: src/features/export/ExportView.tsx:180
 msgid "Title page, map, alphabetical index and row-by-row listings with photos, ready to print or save as PDF."
 msgstr "Title page, map, alphabetical index and row-by-row listings with photos, ready to print or save as PDF."
 
