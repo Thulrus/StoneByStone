@@ -85,7 +85,7 @@ feature.
 
 ### 2.1 Execution workflow
 
-- Each milestone M0–M8 is a GitHub milestone, and each task is an issue with acceptance criteria.
+- Each milestone M0–M9 (plus v2.x — Later) is a GitHub milestone, and each task is an issue with acceptance criteria.
 - Work is mostly autonomous: commits go to `master` (or short-lived branches) with CI green.
   Check-ins happen at each milestone boundary and before each field trial.
 - This document is the spec. When a decision changes during implementation, update it here in
@@ -1601,13 +1601,27 @@ viewer and catalog, grave deep links, "take me there" navigation with compass.
 **Done when:** a published cemetery is browsable by URL on a phone with no app data, and a
 visitor can navigate to a specific grave.
 
-### M8 — Extras (ongoing)
+### M9 — v2.0 release (M)
 
-AI-assisted transcription (BYO key); additional UI translations; RTL polish; Hebrew and
-other calendars; GEDCOM export; drone orthophoto (GeoTIFF) import; optional cloud sync
-exploration (§27).
+Added 2026-11-29, when M0–M7 were done. Only what a first release needs: per-section export,
+backup and share (§14; #81), in-app stone care guidance and the setup permission note (§16;
+#82), an accessibility pass with axe in e2e (§17; #83), a README and getting-started guide for
+surveyors (#84), and the code license (#73). Every deferred owner check (device checks from
+M2–M8, field trial #2, the GEDCOM import check #77) is gathered into one **release test event**
+(#85).
+**Done when:** #85 passes (or every failure is fixed) and `v2.0.0` is tagged with release
+notes.
 
-Recommended order is as listed. M2's plat overlay may slip to M5 if M2 runs long; legacy
+### v2.x — Later (post-release patches)
+
+Formerly M8 (Extras). Each ships as a patch after `v2.0.0`, one issue per session, in any
+order: AI-assisted transcription with BYO key (§18; #74); additional UI translations and RTL
+polish (#75); Hebrew and other calendars (#76); drone orthophoto (GeoTIFF) import (#78);
+iPhone real-device check (#80). Unscheduled ideas: nearby sync (§12.4), cloud sync (§27,
+`docs/CLOUD_SYNC.md`), map tiles cached for visitors (§13.3), publishing straight from the
+app (§13.2). Done in the M8 era: GEDCOM export (#77) and the cloud-sync spike (#79).
+
+Recommended order is as listed; v2.x starts only after `v2.0.0`. M2's plat overlay may slip to M5 if M2 runs long; legacy
 grid pinning should not slip (it's what makes v1 data useful).
 
 ---
@@ -1627,7 +1641,7 @@ grid pinning should not slip (it's what makes v1 data useful).
 | **Open:** cloud sync for real-time collaboration?                           | Not needed now. Spike done (#79, `docs/CLOUD_SYNC.md`): if needed, an end-to-end-encrypted packet relay (Cloudflare Worker + Durable Object + R2) reusing packets and the merge; Supabase as the fallback; no CRDT library. |
 | **Open:** integrate with Find a Grave / BillionGraves / FamilySearch?       | No open write APIs; store external IDs/links only. Do not scrape.                                                                                                                                                           |
 | ~~Open: default license for published data~~                                | **Resolved:** CC BY 4.0 (§2).                                                                                                                                                                                               |
-| **Open:** license for the app's source code                                 | No LICENSE file exists. The owner decides before M7.                                                                                                                                                                        |
+| **Open:** license for the app's source code                                 | No LICENSE file exists. The owner decides in M9 (#73).                                                                                                                                                                      |
 | ~~Open: which imagery default outside the US~~                              | **Resolved (M2):** OpenStreetMap context, or Esri with the user's key; custom national sources. See §24.                                                                                                                    |
 
 ---

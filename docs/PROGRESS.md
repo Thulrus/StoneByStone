@@ -5,18 +5,15 @@ Update this file at the end of every session.
 
 ## Next session starts here
 
-**WP14 is done** (#68–#71 closed; #72 open only for its device check), so M7 is complete.
-The owner deferred the M6 and M7 check-ins to one big test event later. **WP15+ (M8)** is
-under way: #77 GEDCOM is built (open only for a real import check) and #79 cloud-sync spike
-is done. Next session: take the next M8 issue, one per session (#76 Hebrew calendar, #75
-translations/RTL, #74 AI transcription, #78 GeoTIFF). #73 (code license) is the owner's.
+**The plan was rewritten on 2026-11-29** (plan §26): M8 became **v2.x — Later** (post-release
+patches) and a new **M9 — v2.0 release** milestone holds what is left before `v2.0.0`.
+Next session: **WP16** (#81 per-section export, backup and share; read plan §14 and the
+notes below on `collectArchive`, packets and backups). Then WP17 (#82, #83), WP18 (#84).
+**#73 (code license) is the owner's** and blocks the publish check in the test event (#85).
 
-Owner checks waiting for the big test event: **M7**: publish a real cemetery by PR
-(docs/PUBLISHING.md; needs #73, the code license, first), open `#/c/<slug>` on a phone with
-no app data, open a grave link, and walk to it with **Take me there** on Android (and iOS if
-possible, #80) (#72). **M6**: #66 Share / Open with on Android; combine two real partial
-surveys. **M8**: import the GEDCOM 7 and 5.5.1
-files into a genealogy program (#77). Earlier: #57–#60, #55, #33, #34, #32, field trial #52.
+Owner checks are all gathered in **#85, the v2.0 release test event** (phone in the field,
+phone at home, desktop). Don't start v2.x issues until #85 passes and `v2.0.0` is tagged,
+unless the owner asks.
 
 Notes for WP15+ (from WP14, plan §13.2, §13.3, §16):
 
@@ -279,29 +276,34 @@ Older notes (WP6 and earlier):
 
 Status values: `todo` · `in-progress` · `done` · `blocked: check-in`
 
-| WP    | Milestone | Issues  | Scope                                                                                   | Model  | Status      |
-| ----- | --------- | ------- | --------------------------------------------------------------------------------------- | ------ | ----------- |
-| WP0   | M0        | #1–#9   | Repo reset, scaffold, shell, PWA, UI primitives, i18n, tests, CI, device check-in       | fast   | done        |
-| WP1   | M1        | #10–#14 | Domain types, HLC, FuzzyDate, names, stamps + merge                                     | deep   | done        |
-| WP2   | M1        | #15–#19 | Dexie + repositories, history/undo, schemas, .sbs, v1 importer                          | deep   | done        |
-| WP3   | M1        | #20–#22 | Contributor/settings, Home, data safety                                                 | fast   | done        |
-| WP4   | M2        | #23–#27 | Geo module, map, imagery, create cemetery, sections/rows                                | deep   | done        |
-| WP5   | M2        | #28–#32 | Stones layer, schematic view, offline tiles, grid pinning, plat overlay                 | fast   | done        |
-| WP6   | M3        | #33–#35 | Photo pipeline, camera, walk-a-row                                                      | deep   | done        |
-| WP7   | M3        | #36–#42 | Row controls, GPS averaging, chips, relative placement, polish, checklist, stone detail | fast   | done        |
-| —     | M3        | #43     | **Field trial #1** (owner)                                                              | —      | done        |
-| WP8   | M4        | #44–#47 | Queue, photo enhancement, keyboard form, multiple people                                | fast   | done        |
-| WP9   | M4        | #48–#51 | FuzzyDate UI, autocomplete, symbols/military, verify pass                               | fast   | done        |
-| —     | M4        | #52     | **Field trial #2** (owner)                                                              | —      | todo        |
-| WP10  | M5        | #53–#56 | Progress, people search, CSV import, match view                                         | deep   | done        |
-| WP11  | M5        | #57–#60 | Duplicates, exports, booklet, EXIF import                                               | fast   | done        |
-| WP12  | M6        | #61–#64 | Packets, merge wizard, entity matching, cemetery aliasing                               | deep   | done        |
-| WP13  | M6        | #65–#67 | Alignment, Share button, merge e2e                                                      | deep   | done        |
-| WP14  | M7        | #68–#72 | Privacy, publish bundle, viewer, deep links, navigation                                 | fast   | in-progress |
-| —     | M7        | #73     | Code license decision (owner)                                                           | —      | todo        |
-| WP15+ | M8        | #74–#79 | One issue per session, any order                                                        | varies | todo        |
+| WP    | Milestone | Issues            | Scope                                                                                   | Model  | Status            |
+| ----- | --------- | ----------------- | --------------------------------------------------------------------------------------- | ------ | ----------------- |
+| WP0   | M0        | #1–#9             | Repo reset, scaffold, shell, PWA, UI primitives, i18n, tests, CI, device check-in       | fast   | done              |
+| WP1   | M1        | #10–#14           | Domain types, HLC, FuzzyDate, names, stamps + merge                                     | deep   | done              |
+| WP2   | M1        | #15–#19           | Dexie + repositories, history/undo, schemas, .sbs, v1 importer                          | deep   | done              |
+| WP3   | M1        | #20–#22           | Contributor/settings, Home, data safety                                                 | fast   | done              |
+| WP4   | M2        | #23–#27           | Geo module, map, imagery, create cemetery, sections/rows                                | deep   | done              |
+| WP5   | M2        | #28–#32           | Stones layer, schematic view, offline tiles, grid pinning, plat overlay                 | fast   | done              |
+| WP6   | M3        | #33–#35           | Photo pipeline, camera, walk-a-row                                                      | deep   | done              |
+| WP7   | M3        | #36–#42           | Row controls, GPS averaging, chips, relative placement, polish, checklist, stone detail | fast   | done              |
+| —     | M3        | #43               | **Field trial #1** (owner)                                                              | —      | done              |
+| WP8   | M4        | #44–#47           | Queue, photo enhancement, keyboard form, multiple people                                | fast   | done              |
+| WP9   | M4        | #48–#51           | FuzzyDate UI, autocomplete, symbols/military, verify pass                               | fast   | done              |
+| —     | M4        | #52               | **Field trial #2** (owner)                                                              | —      | todo              |
+| WP10  | M5        | #53–#56           | Progress, people search, CSV import, match view                                         | deep   | done              |
+| WP11  | M5        | #57–#60           | Duplicates, exports, booklet, EXIF import                                               | fast   | done              |
+| WP12  | M6        | #61–#64           | Packets, merge wizard, entity matching, cemetery aliasing                               | deep   | done              |
+| WP13  | M6        | #65–#67           | Alignment, Share button, merge e2e                                                      | deep   | done              |
+| WP14  | M7        | #68–#72           | Privacy, publish bundle, viewer, deep links, navigation                                 | fast   | done              |
+| WP15  | M8 → M9   | #77               | GEDCOM export (built; import check is in #85); cloud-sync spike #79 done                | deep   | done              |
+| —     | M9        | #73               | Code license decision (owner)                                                           | —      | todo              |
+| WP16  | M9        | #81               | Per-section export, backup and share                                                    | deep   | todo              |
+| WP17  | M9        | #82–#83           | Stone care guidance + setup permission note; accessibility pass                         | fast   | todo              |
+| WP18  | M9        | #84               | README for v2.0 and getting-started guide                                               | fast   | todo              |
+| —     | M9        | #85               | **v2.0 release test event** (owner), then tag `v2.0.0`                                  | —      | blocked: check-in |
+| later | v2.x      | #74–#76, #78, #80 | Post-release patches, one issue per session, after `v2.0.0`                             | varies | todo              |
 
-Packages that end a milestone (WP0, WP3, WP5, WP9, WP11, WP13, WP14) finish with a check-in
+Packages that end a milestone (WP0, WP3, WP5, WP9, WP11, WP13, WP14, WP18) finish with a check-in
 before the next package starts.
 
 ## Session log
@@ -336,3 +338,4 @@ One line per session: date · WP · what was done · what's left (if anything).
 - 2026-11-28 · WP13 · Dataset alignment: Umeyama fit from accepted matches and alias-known stones, residuals, before/after sketch, on when suggested; matched stones keep local positions and re-imports are no-ops (#65). Share button on Home and More: everything or changes since last share, photos on/off, size shown, Web Share or download with hint, fresh-tap toast; `file_handlers` + `launchQueue` into Import/merge (#66, device check open). E2E combining two offset partial surveys, re-import, share back (#67). 908 unit + 94 e2e (all 3 projects) green. M6 complete; WP14 blocked on the M6 check-in.
 - 2026-11-28 · WP14 · Owner deferred the M6 check-in. Privacy filters (possibly living, recent burials, withheld stones; on by default for CSV/GeoJSON/KML/booklet; "May be living" override) (#68). Publish bundle with rights confirmation, `npm run catalog` + CI check, docs/PUBLISHING.md (#69). Catalog `#/c` and read-only viewer from static files (#70), grave links `#/c/<slug>/<stoneId>` with Share link (#71), Take me there with GPS, compass and row hint (#72, device check open). 928 unit tests; publish e2e green on all 3 projects in CI. M7 complete; M7 check-in deferred with M6's.
 - 2026-11-28 · WP15 (#77, #79) · GEDCOM 7 and 5.5.1 export on the Export page (names, dates, burial place with coordinates, families, survey source with inscriptions), grammar/pointer unit tests and e2e; open for a real import check (#77). Cloud sync spike: `docs/CLOUD_SYNC.md` recommends not building it now, and an encrypted packet relay if ever needed (#79). 931 unit tests.
+- 2026-11-29 · replan · Owner and Claude rewrote the rest of the plan: M8 → v2.x (later patches: #74–#76, #78, #80); new M9 v2.0 release with #81 per-section export, #82 stone care + permission note, #83 accessibility, #84 docs, #85 one release test event gathering every deferred check; #73 and #77 moved to M9. Ticked #28/#30 (passed at the M2 check-in).
