@@ -9,6 +9,7 @@ import type { Cemetery } from '../../domain';
 import { Button } from '../../ui/Button';
 import { Dialog } from '../../ui/Dialog';
 import { toast } from '../../ui/toast-store';
+import { ShareDialog } from '../share/ShareDialog';
 import { ProgressRing } from './ProgressRing';
 
 function CemeteryCard({ cemetery, onDelete }: { cemetery: Cemetery; onDelete: () => void }) {
@@ -17,6 +18,7 @@ function CemeteryCard({ cemetery, onDelete }: { cemetery: Cemetery; onDelete: ()
   const progress = useLiveQuery(() => cemeteryProgress(store, cemetery.id), [store, cemetery.id]);
   const share = progress ? transcribedShare(progress) : 0;
   const pct = new Intl.NumberFormat(i18n.locale, { style: 'percent' }).format(share);
+  const [sharing, setSharing] = useState(false);
 
   return (
     <li className="flex items-center gap-3 rounded-xl bg-surface p-3 sbs-border">
@@ -36,9 +38,17 @@ function CemeteryCard({ cemetery, onDelete }: { cemetery: Cemetery; onDelete: ()
           )}
         </span>
       </Link>
+      <Button
+        variant="ghost"
+        aria-label={t`Share ${cemetery.name}`}
+        onClick={() => setSharing(true)}
+      >
+        <span aria-hidden="true">⤴</span>
+      </Button>
       <Button variant="ghost" aria-label={t`Delete ${cemetery.name}`} onClick={onDelete}>
         <span aria-hidden="true">🗑</span>
       </Button>
+      {sharing ? <ShareDialog cemetery={cemetery} onClose={() => setSharing(false)} /> : null}
     </li>
   );
 }

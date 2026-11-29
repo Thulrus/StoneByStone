@@ -139,7 +139,7 @@ msgstr "{0, plural, one {# stone likely recorded by both of you} other {# stones
 #. placeholder {0}: counts.total
 #. placeholder {0}: progress.total
 #. placeholder {0}: stones.length
-#: src/features/cemeteries/CemeteryList.tsx:32
+#: src/features/cemeteries/CemeteryList.tsx:34
 #: src/features/progress/ProgressView.tsx:59
 #: src/features/progress/RevisitChecklist.tsx:61
 msgid "{0, plural, one {# stone} other {# stones}}"
@@ -200,7 +200,7 @@ msgstr "{0} m. Tap to add a bend, or drag a point to adjust."
 #. placeholder {0}: r.created
 #. placeholder {1}: r.updated
 #. placeholder {2}: r.unchanged
-#: src/features/cemeteries/ImportButton.tsx:53
+#: src/features/cemeteries/ImportButton.tsx:54
 #: src/features/merge/MergeWizard.tsx:73
 msgid "{0} new, {1} updated, {2} unchanged."
 msgstr "{0} new, {1} updated, {2} unchanged."
@@ -285,8 +285,8 @@ msgstr "{name}: {0}, {1}"
 msgid "{name}: about {count} tiles, roughly {size}."
 msgstr "{name}: about {count} tiles, roughly {size}."
 
-#: src/features/cemeteries/CemeteryList.tsx:23
-#: src/features/cemeteries/CemeteryList.tsx:34
+#: src/features/cemeteries/CemeteryList.tsx:25
+#: src/features/cemeteries/CemeteryList.tsx:36
 msgid "{pct} transcribed"
 msgstr "{pct} transcribed"
 
@@ -791,7 +791,7 @@ msgstr "can be saved for offline use"
 msgid "Can't check:"
 msgstr "Can't check:"
 
-#: src/features/cemeteries/CemeteryList.tsx:88
+#: src/features/cemeteries/CemeteryList.tsx:98
 #: src/features/cemeteries/create/NewCemeteryPage.tsx:127
 #: src/features/cemeteries/setup/TextPrompt.tsx:44
 #: src/features/map/OfflinePanel.tsx:109
@@ -799,6 +799,7 @@ msgstr "Can't check:"
 #: src/features/overlays/PinPanel.tsx:68
 #: src/features/people/index-import/IndexImport.tsx:144
 #: src/features/people/index-import/IndexImport.tsx:182
+#: src/features/share/ShareDialog.tsx:108
 #: src/features/stones/PlaceOnMap.tsx:39
 msgid "Cancel"
 msgstr "Cancel"
@@ -824,7 +825,7 @@ msgstr "Cemeteries"
 msgid "Cemeteries near me"
 msgstr "Cemeteries near me"
 
-#: src/features/cemeteries/CemeteryList.tsx:75
+#: src/features/cemeteries/CemeteryList.tsx:85
 msgid "Cemeteries on this device"
 msgstr "Cemeteries on this device"
 
@@ -838,7 +839,7 @@ msgstr "Cemetery"
 msgid "Cemetery not found"
 msgstr "Cemetery not found"
 
-#: src/features/cemeteries/CemeteryMore.tsx:35
+#: src/features/cemeteries/CemeteryMore.tsx:37
 msgid "Cemetery pages"
 msgstr "Cemetery pages"
 
@@ -853,6 +854,14 @@ msgstr "Changes"
 #: src/features/export/PacketCard.tsx:90
 msgid "Changes since"
 msgstr "Changes since"
+
+#: src/features/share/ShareDialog.tsx:126
+msgid "Changes since I last shared ({when})"
+msgstr "Changes since I last shared ({when})"
+
+#: src/features/share/ShareDialog.tsx:128
+msgid "Changes since I last shared (not shared yet)"
+msgstr "Changes since I last shared (not shared yet)"
 
 #: src/features/cemeteries/FieldChecklist.tsx:103
 msgid "Check again"
@@ -989,7 +998,7 @@ msgstr "Conventions"
 
 #. placeholder {0}: file.fileName
 #. placeholder {0}: file.name
-#: src/features/cemeteries/ImportButton.tsx:60
+#: src/features/cemeteries/ImportButton.tsx:61
 #: src/features/people/index-import/IndexImport.tsx:106
 msgid "Could not import {0}"
 msgstr "Could not import {0}"
@@ -998,6 +1007,11 @@ msgstr "Could not import {0}"
 #: src/features/merge/MergeWizard.tsx:81
 msgid "Could not merge {0}"
 msgstr "Could not merge {0}"
+
+#. placeholder {0}: cemetery.name
+#: src/features/share/ShareDialog.tsx:86
+msgid "Could not share {0}"
+msgstr "Could not share {0}"
 
 #: src/features/settings/AboutPanel.tsx:34
 msgid "Couldn't check for updates. Are you online?"
@@ -1104,19 +1118,19 @@ msgstr "Day and month could be the other way round ({other}). Read using this ce
 msgid "Death's head"
 msgstr "Death's head"
 
-#: src/features/cemeteries/CemeteryList.tsx:91
+#: src/features/cemeteries/CemeteryList.tsx:101
 #: src/features/cemeteries/setup/SectionBlock.tsx:69
 #: src/features/stones/detail/PhotosSection.tsx:57
 msgid "Delete"
 msgstr "Delete"
 
 #. placeholder {0}: cemetery.name
-#: src/features/cemeteries/CemeteryList.tsx:39
+#: src/features/cemeteries/CemeteryList.tsx:48
 msgid "Delete {0}"
 msgstr "Delete {0}"
 
 #. placeholder {0}: deleting?.name ?? ''
-#: src/features/cemeteries/CemeteryList.tsx:83
+#: src/features/cemeteries/CemeteryList.tsx:93
 msgid "Delete {0}?"
 msgstr "Delete {0}?"
 
@@ -1140,7 +1154,7 @@ msgstr "Delete row"
 msgid "Deleted"
 msgstr "Deleted"
 
-#: src/features/cemeteries/CemeteryList.tsx:59
+#: src/features/cemeteries/CemeteryList.tsx:69
 #: src/features/overlays/OverlaysPanel.tsx:43
 msgid "Deleted {name}"
 msgstr "Deleted {name}"
@@ -1362,7 +1376,11 @@ msgstr "Every grid stone is already in a row"
 msgid "Every record is matched or set aside."
 msgstr "Every record is matched or set aside."
 
-#: src/features/cemeteries/CemeteryMore.tsx:58
+#: src/features/share/ShareDialog.tsx:122
+msgid "Everything"
+msgstr "Everything"
+
+#: src/features/cemeteries/CemeteryMore.tsx:60
 #: src/features/export/ExportView.tsx:51
 msgid "Export and print"
 msgstr "Export and print"
@@ -1399,6 +1417,11 @@ msgstr "Field checklist"
 #: src/features/stones/attribute-labels.ts:41
 msgid "Fieldstone"
 msgstr "Fieldstone"
+
+#. placeholder {0}: formatBytes(packet.blob.size, i18n.locale)
+#: src/features/share/ShareDialog.tsx:143
+msgid "File size: {0}"
+msgstr "File size: {0}"
 
 #: src/features/merge/AlignReview.tsx:117
 msgid "Filled: your stones. Rings: theirs, as recorded."
@@ -1510,6 +1533,10 @@ msgstr "Full name"
 #: src/features/export/PacketCard.tsx:145
 msgid "Full-size photos"
 msgstr "Full-size photos"
+
+#: src/features/share/ShareDialog.tsx:139
+msgid "Full-size photos (thumbnails always go)"
+msgstr "Full-size photos (thumbnails always go)"
 
 #: src/features/stones/RelativePlacer.tsx:171
 msgid "Further along the row"
@@ -1659,7 +1686,7 @@ msgstr "Illegible"
 msgid "Imagery"
 msgstr "Imagery"
 
-#: src/features/cemeteries/ImportButton.tsx:83
+#: src/features/cemeteries/ImportButton.tsx:98
 msgid "Import"
 msgstr "Import"
 
@@ -1680,7 +1707,7 @@ msgstr "Import an index (CSV)"
 msgid "Import failed"
 msgstr "Import failed"
 
-#: src/features/cemeteries/CemeteryMore.tsx:52
+#: src/features/cemeteries/CemeteryMore.tsx:54
 #: src/features/photo-import/PhotoImportView.tsx:68
 #: src/features/photo-import/PhotoImportView.tsx:92
 msgid "Import photos"
@@ -1693,13 +1720,13 @@ msgstr "Imported"
 #. placeholder {0}: file.fileName
 #. placeholder {0}: file.name
 #. placeholder {0}: pending.fileName
-#: src/features/cemeteries/ImportButton.tsx:52
+#: src/features/cemeteries/ImportButton.tsx:53
 #: src/features/merge/MergeWizard.tsx:72
 #: src/features/people/index-import/IndexImport.tsx:100
 msgid "Imported {0}"
 msgstr "Imported {0}"
 
-#: src/features/cemeteries/ImportButton.tsx:83
+#: src/features/cemeteries/ImportButton.tsx:98
 #: src/features/photo-import/PhotoImportView.tsx:197
 msgid "Importing…"
 msgstr "Importing…"
@@ -1752,7 +1779,7 @@ msgstr "Install the app so it opens offline and keeps your survey data safe."
 msgid "Invert"
 msgstr "Invert"
 
-#: src/features/cemeteries/CemeteryList.tsx:84
+#: src/features/cemeteries/CemeteryList.tsx:94
 msgid "It disappears from this list. Its records stay on the device and in any backups, and you can undo right away."
 msgstr "It disappears from this list. Its records stay on the device and in any backups, and you can undo right away."
 
@@ -1875,7 +1902,7 @@ msgstr "Line their positions up with mine"
 msgid "Link {who} to…"
 msgstr "Link {who} to…"
 
-#: src/features/cemeteries/CemeteryMore.tsx:39
+#: src/features/cemeteries/CemeteryMore.tsx:41
 msgid "Link an imported burial index to stones"
 msgstr "Link an imported burial index to stones"
 
@@ -1995,7 +2022,7 @@ msgstr "Masonic square and compass"
 msgid "Match device"
 msgstr "Match device"
 
-#: src/features/cemeteries/CemeteryMore.tsx:40
+#: src/features/cemeteries/CemeteryMore.tsx:42
 #: src/features/people/match/MatchView.tsx:95
 msgid "Match index to stones"
 msgstr "Match index to stones"
@@ -2075,7 +2102,7 @@ msgstr "Mine:"
 msgid "Missing"
 msgstr "Missing"
 
-#: src/features/cemeteries/CemeteryMore.tsx:31
+#: src/features/cemeteries/CemeteryMore.tsx:33
 #: src/features/stones/RelativePlacer.tsx:158
 msgid "More"
 msgstr "More"
@@ -2193,7 +2220,7 @@ msgstr "New section"
 msgid "Next stone"
 msgstr "Next stone"
 
-#: src/features/cemeteries/CemeteryList.tsx:68
+#: src/features/cemeteries/CemeteryList.tsx:78
 msgid "No cemeteries on this device yet. Create one, or import a file."
 msgstr "No cemeteries on this device yet. Create one, or import a file."
 
@@ -2545,7 +2572,7 @@ msgstr "Path"
 msgid "Pedestal / die-on-base"
 msgstr "Pedestal / die-on-base"
 
-#: src/features/cemeteries/CemeteryMore.tsx:37
+#: src/features/cemeteries/CemeteryMore.tsx:39
 #: src/features/duplicates/DuplicatesView.tsx:102
 #: src/features/people/LinkPersonDialog.tsx:71
 #: src/features/people/PeopleView.tsx:58
@@ -2554,7 +2581,7 @@ msgstr "Pedestal / die-on-base"
 msgid "People"
 msgstr "People"
 
-#: src/features/cemeteries/CemeteryMore.tsx:42
+#: src/features/cemeteries/CemeteryMore.tsx:44
 msgid "People or stones recorded twice"
 msgstr "People or stones recorded twice"
 
@@ -2620,7 +2647,7 @@ msgstr "Photographed, not transcribed"
 msgid "Photos"
 msgstr "Photos"
 
-#: src/features/cemeteries/CemeteryMore.tsx:50
+#: src/features/cemeteries/CemeteryMore.tsx:52
 msgid "Photos from another camera app, placed by time and location"
 msgstr "Photos from another camera app, placed by time and location"
 
@@ -2758,7 +2785,7 @@ msgstr "Possible duplicate people"
 msgid "Possible duplicate stones"
 msgstr "Possible duplicate stones"
 
-#: src/features/cemeteries/CemeteryMore.tsx:43
+#: src/features/cemeteries/CemeteryMore.tsx:45
 #: src/features/duplicates/DuplicatesView.tsx:84
 msgid "Possible duplicates"
 msgstr "Possible duplicates"
@@ -2769,6 +2796,7 @@ msgstr "Possibly the same"
 
 #: src/features/settings/StoragePanel.tsx:122
 #: src/features/share/BackupBanner.tsx:26
+#: src/features/share/ShareDialog.tsx:145
 msgid "Preparing…"
 msgstr "Preparing…"
 
@@ -2796,7 +2824,7 @@ msgstr "Print or save as PDF"
 msgid "Printable booklet"
 msgstr "Printable booklet"
 
-#: src/features/cemeteries/CemeteryMore.tsx:46
+#: src/features/cemeteries/CemeteryMore.tsx:48
 #: src/features/progress/ProgressView.tsx:47
 msgid "Progress"
 msgstr "Progress"
@@ -3165,6 +3193,10 @@ msgstr "Save these columns as a preset"
 msgid "Saved"
 msgstr "Saved"
 
+#: src/features/share/ShareDialog.tsx:70
+msgid "Saved {name}"
+msgstr "Saved {name}"
+
 #: src/features/capture/walk/QuickTray.tsx:71
 msgid "Saved as you tap."
 msgstr "Saved as you tap."
@@ -3208,7 +3240,7 @@ msgstr "Search"
 msgid "Search by name or place"
 msgstr "Search by name or place"
 
-#: src/features/cemeteries/CemeteryMore.tsx:36
+#: src/features/cemeteries/CemeteryMore.tsx:38
 msgid "Search names, dates and inscriptions"
 msgstr "Search names, dates and inscriptions"
 
@@ -3250,9 +3282,25 @@ msgstr "Section {section}"
 msgid "Section name"
 msgstr "Section name"
 
+#: src/features/share/ShareDialog.tsx:111
+msgid "Send"
+msgstr "Send"
+
 #: src/features/export/PacketCard.tsx:71
 msgid "Send {name} to the other person."
 msgstr "Send {name} to the other person."
+
+#: src/features/share/ShareDialog.tsx:100
+msgid "Send it to another device or person. They open it in StoneByStone, and it combines with what they have."
+msgstr "Send it to another device or person. They open it in StoneByStone, and it combines with what they have."
+
+#: src/features/share/ShareDialog.tsx:71
+msgid "Send this file to the other device and open it in StoneByStone."
+msgstr "Send this file to the other device and open it in StoneByStone."
+
+#: src/features/cemeteries/CemeteryMore.tsx:74
+msgid "Send to another device or person"
+msgstr "Send to another device or person"
 
 #. placeholder {0}: personName(r)
 #: src/features/people/match/MatchView.tsx:61
@@ -3282,9 +3330,28 @@ msgstr "Several photos of one stone?"
 msgid "Sex"
 msgstr "Sex"
 
+#: src/features/cemeteries/CemeteryMore.tsx:71
+msgid "Share"
+msgstr "Share"
+
+#. placeholder {0}: cemetery.name
+#: src/features/cemeteries/CemeteryList.tsx:43
+#: src/features/share/ShareDialog.tsx:98
+msgid "Share {0}"
+msgstr "Share {0}"
+
+#: src/features/share/ShareDialog.tsx:79
+msgid "Share it"
+msgstr "Share it"
+
 #: src/features/export/PacketCard.tsx:78
 msgid "Share packet (changes only)"
 msgstr "Share packet (changes only)"
+
+#. placeholder {0}: cemetery.name
+#: src/features/share/ShareDialog.tsx:68
+msgid "Shared {0}"
+msgstr "Shared {0}"
 
 #: src/features/transcribe/viewer/FilterControls.tsx:122
 msgid "Sharpen"
@@ -3339,7 +3406,7 @@ msgstr "Spouse"
 msgid "Spreadsheet (CSV)"
 msgstr "Spreadsheet (CSV)"
 
-#: src/features/cemeteries/CemeteryMore.tsx:56
+#: src/features/cemeteries/CemeteryMore.tsx:58
 msgid "Spreadsheet, GIS, Google Earth, printable booklet"
 msgstr "Spreadsheet, GIS, Google Earth, printable booklet"
 
@@ -3363,7 +3430,7 @@ msgstr "Starting camera…"
 msgid "Status"
 msgstr "Status"
 
-#: src/features/cemeteries/CemeteryMore.tsx:45
+#: src/features/cemeteries/CemeteryMore.tsx:47
 msgid "Status by row, and what to revisit"
 msgstr "Status by row, and what to revisit"
 
@@ -3814,8 +3881,8 @@ msgstr "Uncertain position"
 #: src/features/capture/walk/WalkPanel.tsx:66
 #: src/features/capture/walk/WalkPanel.tsx:78
 #: src/features/capture/walk/WalkPanel.tsx:131
-#: src/features/cemeteries/CemeteryList.tsx:60
-#: src/features/cemeteries/ImportButton.tsx:54
+#: src/features/cemeteries/CemeteryList.tsx:70
+#: src/features/cemeteries/ImportButton.tsx:55
 #: src/features/cemeteries/setup/RowItem.tsx:34
 #: src/features/cemeteries/setup/SectionBlock.tsx:37
 #: src/features/merge/MergeWizard.tsx:74
@@ -3977,7 +4044,7 @@ msgstr "Wall"
 msgid "War of 1812"
 msgstr "War of 1812"
 
-#: src/features/cemeteries/ImportButton.tsx:56
+#: src/features/cemeteries/ImportButton.tsx:57
 #: src/features/merge/MergeWizard.tsx:76
 msgid "Warning"
 msgstr "Warning"
@@ -3997,6 +4064,10 @@ msgstr "Weathered marble"
 #: src/features/cemeteries/WelcomeCard.tsx:38
 msgid "Welcome! What’s your name?"
 msgstr "Welcome! What’s your name?"
+
+#: src/features/share/ShareDialog.tsx:119
+msgid "What to send"
+msgstr "What to send"
 
 #: src/features/people/index-import/PeoplePreview.tsx:16
 msgid "What will be imported"
@@ -4089,6 +4160,10 @@ msgstr "Your backup is ready"
 #: src/app/StoreGate.tsx:52
 msgid "Your data could not be opened"
 msgstr "Your data could not be opened"
+
+#: src/features/share/ShareDialog.tsx:78
+msgid "Your file is ready"
+msgstr "Your file is ready"
 
 #: src/features/merge/AlignReview.tsx:50
 msgid "Your maps already agree, so lining them up isn’t needed."

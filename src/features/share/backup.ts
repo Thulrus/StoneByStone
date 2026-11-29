@@ -123,5 +123,4 @@ export async function finishBackup(store: Store, prepared: PreparedBackup): Prom
   return result;
 }
 
-export const needsFreshTap = (e: unknown) =>
-  e instanceof DOMException && (e.name === 'NotAllowedError' || e.name === 'SecurityError');
+export { needsFreshTap } from './send';

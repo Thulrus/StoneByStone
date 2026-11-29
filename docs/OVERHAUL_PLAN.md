@@ -676,6 +676,12 @@ someone else's partial data to make a more complete map."_
     (§12.3); a new cemetery is created otherwise. Teams send their files to one coordinator,
     who imports them in any order (the merge is order-independent, §21.2) and shares the
     result back.
+  - As built (WP13): `features/share/ShareDialog.tsx` (Home card ⤴ and More → Share)
+    builds the file as soon as the choice changes, so the size shows and the Send tap keeps
+    its activation; "Everything" starts with full photos on, "Changes" with them off. The
+    manifest's `file_handlers` accept `.sbs` as `application/vnd.stonebystone+zip`;
+    `launchQueue` files wait in `launch-files.ts` until Home's Import flow takes them. The
+    Export page's packet card (per person / since a date) still downloads.
 - Optional later: live device-to-device sync (§12.4), cloud sync (§27).
 
 ### 12.2 What makes merging hard and how v2 handles it

@@ -41,6 +41,13 @@ export default defineConfig({
         start_url: base,
         scope: base,
         display: 'standalone',
+        // "Open with StoneByStone" for received files (plan §12.1); read via launchQueue.
+        file_handlers: [
+          {
+            action: base,
+            accept: { 'application/vnd.stonebystone+zip': ['.sbs'] },
+          },
+        ],
         orientation: 'any',
         background_color: '#f7f5f0',
         theme_color: '#3d4a3a',

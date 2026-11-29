@@ -1,9 +1,10 @@
 import { Trans, useLingui } from '@lingui/react/macro';
-import { lazy, Suspense, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useEffectEvent, useRef, useState } from 'react';
 import { useStore } from '../../app/store-context';
 import { Button } from '../../ui/Button';
 import { toast } from '../../ui/toast-store';
 import type { PendingMerge } from '../merge/MergeWizard';
+import { useLaunchFiles } from '../share/launch-files';
 import { ensurePersisted } from '../settings/storage';
 
 const MergeWizard = lazy(() =>
@@ -22,7 +23,7 @@ export function ImportButton() {
   const wizard = (merge: PendingMerge) =>
     new Promise<void>((resolve) => setPending({ merge, done: resolve }));
 
-  const onFiles = async (files: FileList | null) => {
+  const onFiles = async (files: FileList | readonly File[] | null) => {
     if (!files?.length) return;
     setBusy(true);
     // Parsers, schemas, and the v1 converter load on first use, not with the app shell.
@@ -65,6 +66,20 @@ export function ImportButton() {
     setBusy(false);
     if (input.current) input.current.value = '';
   };
+
+  // Files opened with the installed app ("Open with StoneByStone") import as if picked here.
+  const onLaunch = useEffectEvent(() => {
+    const files = useLaunchFiles.getState().take();
+    if (files.length) void onFiles(files);
+  });
+  useEffect(() => {
+    const timer = setTimeout(onLaunch);
+    const stop = useLaunchFiles.subscribe(onLaunch);
+    return () => {
+      clearTimeout(timer);
+      stop();
+    };
+  }, []);
 
   return (
     <>

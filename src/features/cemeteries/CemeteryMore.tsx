@@ -12,6 +12,7 @@ import {
 import type { Cemetery } from '../../domain';
 import { Button } from '../../ui/Button';
 import { Sheet } from '../../ui/Sheet';
+import { ShareDialog } from '../share/ShareDialog';
 
 /**
  * The cemetery's other pages (plan §6: People, Progress, ...) behind one "More" button, so the
@@ -20,6 +21,7 @@ import { Sheet } from '../../ui/Sheet';
 export function CemeteryMore({ cemetery }: { cemetery: Cemetery }) {
   const { t } = useLingui();
   const [open, setOpen] = useState(false);
+  const [sharing, setSharing] = useState(false);
   return (
     <>
       {/* "⋯" on phones, so the header keeps to two lines and the map keeps its height. */}
@@ -57,8 +59,24 @@ export function CemeteryMore({ cemetery }: { cemetery: Cemetery }) {
           >
             <Trans>Export and print</Trans>
           </PageLink>
+          <button
+            type="button"
+            className="flex min-h-12 flex-col justify-center rounded-lg bg-surface-2 px-4 py-2 text-left"
+            onClick={() => {
+              setOpen(false);
+              setSharing(true);
+            }}
+          >
+            <span className="font-medium">
+              <Trans>Share</Trans>
+            </span>
+            <span className="text-sm text-fg-muted">
+              <Trans>Send to another device or person</Trans>
+            </span>
+          </button>
         </nav>
       </Sheet>
+      {sharing ? <ShareDialog cemetery={cemetery} onClose={() => setSharing(false)} /> : null}
     </>
   );
 }
