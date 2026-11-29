@@ -5,15 +5,39 @@ Update this file at the end of every session.
 
 ## Next session starts here
 
-**WP13 is done** (#65, #67 closed; #66 open only for its device check). M6 is complete, so
-**WP14 is `blocked: check-in`**: the owner runs the M6 check-in (or defers it) before WP14
-starts.
+**WP14 is done** (#68–#71 closed; #72 open only for its device check). M7 is complete. The
+owner deferred the M6 check-in (and now the M7 one) to one big test event later, so the next
+session continues with **WP15+ (M8)**: one issue per session, any order. #77 (GEDCOM) is
+being done in the same session as WP14; see its log line.
 
-M6 checks for the owner: on Android, **Share** a cemetery (Home card ⤴, or More → Share) to
-another device or app; open the received `.sbs` in the installed app ("Open with
-StoneByStone" / Files app) and see it import or go to the merge wizard (#66). Combine two
-real partial surveys and look at the **Review alignment** step. Still open from earlier
-check-ins the owner deferred: #57–#60, #55, and the Android device checks #33, #34, #32.
+Owner checks waiting for the big test event: **M7**: publish a real cemetery by PR
+(docs/PUBLISHING.md; needs #73, the code license, first), open `#/c/<slug>` on a phone with
+no app data, open a grave link, and walk to it with **Take me there** on Android (and iOS if
+possible, #80) (#72). **M6**: #66 Share / Open with on Android; combine two real partial
+surveys. Earlier: #57–#60, #55, #33, #34, #32, field trial #52.
+
+Notes for WP15+ (from WP14, plan §13.2, §13.3, §16):
+
+- **Privacy:** `domain/privacy.ts` (`applyPrivacy`, `isPossiblyLiving`, `guessLiving`,
+  `hiddenReason`, `LIVING_YEARS`, `DEFAULT_RECENT_YEARS`). Any new public output (GEDCOM
+  #77) should run its people through `applyPrivacy` by default. Stone detail has the
+  "May be living" box per person (`Person.possiblyLiving`).
+- **Publish:** `data/format/publish.ts` (`publicArchive`, `PUBLISH_PHOTO_PX`/`_BYTES`),
+  `data/format/catalog.ts` (type-only imports so `scripts/catalog.ts` runs it with Node:
+  `pathSlug`, `publishDir`, `catalogEntry`, `buildCatalog`), `data/publish-bundle.ts`
+  (`buildPublishBundle`, shrinker injected; the browser one is `shrinkJpeg` in
+  `features/capture/pipeline.ts`). UI `features/publish/PublishCard.tsx` on the Export page.
+  CI runs `node scripts/catalog.ts --check`.
+- **Viewer:** `features/publish/` (`published.ts` fetch + `useLoad`, `CatalogView`,
+  `PublishedView`, `PublishedStone`, `TakeMeThere`, `sensors.ts`, `navigate.ts`,
+  `hint-text.ts`); pages in `app/pages/PublishedPages.tsx`; paths `CATALOG_PATH`,
+  `publishedPath(slug, stoneId?)`. Workbox runtime-caches `data/**`. `public/data/` holds
+  only an empty `catalog.json` so far.
+- **E2E:** `tests/e2e/publish.spec.ts` makes a bundle, unzips it with fflate, serves it with
+  `page.route` to a new browser context (fresh profile) with `geolocation` set, and moves the
+  visitor with `context.setGeolocation`.
+- Not built: map tiles cached for visitors (the viewer works offline without imagery);
+  publishing straight from the app (still the manual PR step).
 
 Notes for WP14+ (from WP13, plan §12.1, §21.4):
 
@@ -304,3 +328,4 @@ One line per session: date · WP · what was done · what's left (if anything).
 - 2026-11-28 · M5 check-in · Owner deferred the M5 checks (#55, #57–#60 items, #32–#34 device checks) and unblocked WP12. The checks are still open.
 - 2026-11-28 · WP12 · Share packets: changes since the last share (per recipient) or a date, thumbnails unless full photos asked, on Export and print (#61). Merge wizard: cemetery confirm → summary → matches (side by side, Accept all likely) → conflicts (mine/theirs) → one undoable merge group (#62). Cross-ID stone matching by distance/row/Jaro–Winkler+phonetic/dates/pHash, tested on synthetic overlapping surveys (#63). Cemetery suggestions by name and < 1 km, ids aliased so the next file merges automatically (#64). 898 unit + 61 Chromium e2e green.
 - 2026-11-28 · WP13 · Dataset alignment: Umeyama fit from accepted matches and alias-known stones, residuals, before/after sketch, on when suggested; matched stones keep local positions and re-imports are no-ops (#65). Share button on Home and More: everything or changes since last share, photos on/off, size shown, Web Share or download with hint, fresh-tap toast; `file_handlers` + `launchQueue` into Import/merge (#66, device check open). E2E combining two offset partial surveys, re-import, share back (#67). 908 unit + 94 e2e (all 3 projects) green. M6 complete; WP14 blocked on the M6 check-in.
+- 2026-11-28 · WP14 · Owner deferred the M6 check-in. Privacy filters (possibly living, recent burials, withheld stones; on by default for CSV/GeoJSON/KML/booklet; "May be living" override) (#68). Publish bundle with rights confirmation, `npm run catalog` + CI check, docs/PUBLISHING.md (#69). Catalog `#/c` and read-only viewer from static files (#70), grave links `#/c/<slug>/<stoneId>` with Share link (#71), Take me there with GPS, compass and row hint (#72, device check open). 928 unit tests; publish e2e green on all 3 projects in CI. M7 complete; M7 check-in deferred with M6's.
