@@ -1,4 +1,5 @@
 import { Trans } from '@lingui/react/macro';
+import { GUIDE_URL } from '../../features/help/links';
 import { PermissionText } from '../../features/help/Permission';
 import { StoneCareTips } from '../../features/help/StoneCare';
 
@@ -9,6 +10,20 @@ export function HelpPage() {
       <h1 className="text-2xl font-bold">
         <Trans>Help</Trans>
       </h1>
+      <p>
+        <Trans>
+          New to StoneByStone? The{' '}
+          <a
+            href={GUIDE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-primary underline"
+          >
+            getting started guide
+          </a>{' '}
+          walks through a survey from installing the app to publishing.
+        </Trans>
+      </p>
       <section id="stone-care" aria-labelledby="stone-care-heading" className="flex flex-col gap-3">
         <h2 id="stone-care-heading" className="text-xl font-semibold">
           <Trans>Caring for the stones</Trans>

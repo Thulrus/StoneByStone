@@ -440,7 +440,7 @@ msgstr "about {start}"
 msgid "About ±{0} m from {n} fixes"
 msgstr "About ±{0} m from {n} fixes"
 
-#: src/features/settings/AboutPanel.tsx:43
+#: src/features/settings/AboutPanel.tsx:44
 msgid "About this app"
 msgstr "About this app"
 
@@ -570,7 +570,7 @@ msgstr "Also leave out burials from the last"
 msgid "an import"
 msgstr "an import"
 
-#: src/features/settings/AboutPanel.tsx:30
+#: src/features/settings/AboutPanel.tsx:31
 msgid "An update was found. Tap Reload when the banner appears."
 msgstr "An update was found. Tap Reload when the banner appears."
 
@@ -788,7 +788,7 @@ msgstr "Brownstone"
 msgid "Browse published cemeteries"
 msgstr "Browse published cemeteries"
 
-#: src/features/settings/AboutPanel.tsx:51
+#: src/features/settings/AboutPanel.tsx:52
 msgid "Build"
 msgstr "Build"
 
@@ -796,7 +796,7 @@ msgstr "Build"
 msgid "Building"
 msgstr "Building"
 
-#: src/features/settings/AboutPanel.tsx:57
+#: src/features/settings/AboutPanel.tsx:58
 msgid "Built"
 msgstr "Built"
 
@@ -851,7 +851,7 @@ msgstr "Can't get your position here."
 msgid "Cancel"
 msgstr "Cancel"
 
-#: src/app/pages/HelpPage.tsx:14
+#: src/app/pages/HelpPage.tsx:29
 #: src/features/cemeteries/FieldChecklist.tsx:181
 msgid "Caring for the stones"
 msgstr "Caring for the stones"
@@ -931,7 +931,7 @@ msgstr "Changes since I last shared (not shared yet)"
 msgid "Check again"
 msgstr "Check again"
 
-#: src/features/settings/AboutPanel.tsx:67
+#: src/features/settings/AboutPanel.tsx:76
 msgid "Check for updates"
 msgstr "Check for updates"
 
@@ -943,7 +943,7 @@ msgstr "Check the connection and try again."
 msgid "Checked against the photo? Ctrl+Shift+Enter"
 msgstr "Checked against the photo? Ctrl+Shift+Enter"
 
-#: src/features/settings/AboutPanel.tsx:67
+#: src/features/settings/AboutPanel.tsx:76
 msgid "Checking…"
 msgstr "Checking…"
 
@@ -1109,7 +1109,7 @@ msgstr "Could not share {0}"
 msgid "Could not share the link"
 msgstr "Could not share the link"
 
-#: src/features/settings/AboutPanel.tsx:34
+#: src/features/settings/AboutPanel.tsx:35
 msgid "Couldn't check for updates. Are you online?"
 msgstr "Couldn't check for updates. Are you online?"
 
@@ -1714,6 +1714,10 @@ msgstr "Gate"
 msgid "GEDCOM 5.5.1"
 msgstr "GEDCOM 5.5.1"
 
+#: src/features/settings/AboutPanel.tsx:68
+msgid "Getting started guide (opens in a new tab)"
+msgstr "Getting started guide (opens in a new tab)"
+
 #: src/features/cemeteries/create/PlaceFinder.tsx:84
 msgid "Getting your location…"
 msgstr "Getting your location…"
@@ -1809,7 +1813,7 @@ msgstr "Headstone"
 msgid "Hebrew date. Kept as typed; conversion comes later."
 msgstr "Hebrew date. Kept as typed; conversion comes later."
 
-#: src/app/pages/HelpPage.tsx:10
+#: src/app/pages/HelpPage.tsx:11
 #: src/app/pages/SettingsPage.tsx:59
 msgid "Help"
 msgstr "Help"
@@ -2465,6 +2469,10 @@ msgstr "New row"
 msgid "New section"
 msgstr "New section"
 
+#: src/app/pages/HelpPage.tsx:14
+msgid "New to StoneByStone? The <0>getting started guide</0> walks through a survey from installing the app to publishing."
+msgstr "New to StoneByStone? The <0>getting started guide</0> walks through a survey from installing the app to publishing."
+
 #: src/features/capture/walk/WalkCamera.tsx:145
 #: src/features/capture/walk/WalkPanel.tsx:106
 msgid "Next stone"
@@ -2860,7 +2868,7 @@ msgstr "People"
 msgid "People or stones recorded twice"
 msgstr "People or stones recorded twice"
 
-#: src/app/pages/HelpPage.tsx:20
+#: src/app/pages/HelpPage.tsx:35
 msgid "Permission"
 msgstr "Permission"
 
@@ -4336,7 +4344,7 @@ msgstr "Unnamed contributor"
 msgid "Unnamed person"
 msgstr "Unnamed person"
 
-#: src/features/settings/AboutPanel.tsx:22
+#: src/features/settings/AboutPanel.tsx:23
 msgid "Updates aren't available in this browser tab"
 msgstr "Updates aren't available in this browser tab"
 
@@ -4389,7 +4397,7 @@ msgstr "Verified"
 msgid "Verified & next"
 msgstr "Verified & next"
 
-#: src/features/settings/AboutPanel.tsx:47
+#: src/features/settings/AboutPanel.tsx:48
 msgid "Version"
 msgstr "Version"
 
@@ -4565,7 +4573,7 @@ msgstr "You are here"
 msgid "You both changed these since you last shared. The later change is chosen; pick the other one where it is right."
 msgstr "You both changed these since you last shared. The later change is chosen; pick the other one where it is right."
 
-#: src/features/settings/AboutPanel.tsx:31
+#: src/features/settings/AboutPanel.tsx:32
 msgid "You have the latest version"
 msgstr "You have the latest version"
 

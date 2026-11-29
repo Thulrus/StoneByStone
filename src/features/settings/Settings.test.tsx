@@ -16,6 +16,11 @@ describe('Settings', () => {
       </MemoryRouter>,
     );
     const about = screen.getByRole('region', { name: 'About this app' });
+    expect(
+      within(about)
+        .getByRole('link', { name: /Getting started guide/ })
+        .getAttribute('href'),
+    ).toMatch(/docs\/GUIDE\.md$/);
     expect(within(about).getByText(/^\d+\.\d+\.\d+/)).toBeInTheDocument();
     expect(within(about).getByText(/^([0-9a-f]{7,}|unknown)$/)).toBeInTheDocument();
     expect(within(about).getByRole('button', { name: 'Check for updates' })).toBeEnabled();

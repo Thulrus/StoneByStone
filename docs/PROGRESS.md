@@ -7,12 +7,27 @@ Update this file at the end of every session.
 
 **The plan was rewritten on 2026-11-29** (plan §26): M8 became **v2.x — Later** (post-release
 patches) and a new **M9 — v2.0 release** milestone holds what is left before `v2.0.0`.
-WP16 (#81) is done. Next: **WP17** (#82 stone care guidance + setup permission note, #83
-accessibility pass), then WP18 (#84). #73 is done: the code is MIT (`LICENSE`).
+**All M9 work packages are done** (WP16 #81, WP17 #82–#83, WP18 #84). What is left before
+`v2.0.0` is **#85, the owner's release test event**: it is `blocked: check-in`, so the next
+session stops and asks the owner for its results. Fix whatever it finds (one issue per
+failure), then tag `v2.0.0` with release notes.
 
 Owner checks are all gathered in **#85, the v2.0 release test event** (phone in the field,
 phone at home, desktop). Don't start v2.x issues until #85 passes and `v2.0.0` is tagged,
 unless the owner asks.
+
+Notes for the release (from WP17–WP18, plan §16, §17):
+
+- **Help:** `#/help` (`app/pages/HelpPage.tsx`; `features/help/StoneCare.tsx`,
+  `Permission.tsx`, `links.ts` with `GUIDE_URL`). Permission note: setting
+  `permissionNote:<id>` (`permissionNoteDue`, `setPermissionNote` in `data/settings.ts`).
+- **Accessibility:** `tests/e2e/a11y.spec.ts` (axe, three themes; accepted exceptions listed
+  at the top) and `tests/e2e/keyboard.spec.ts` (desktop only). New dialogs get focus return
+  from `ui/Dialog.tsx` (`useReturnFocus`); a raw Radix dialog should call `useReturnFocus`
+  too, as `Camera.tsx` does. Pages using `<Link>` need a router in unit tests.
+- **Docs:** `README.md` (v2 as built), `docs/GUIDE.md` (surveyors), linked from Settings →
+  About and Help.
+- WebKit can't run locally on this machine (missing system libraries); CI runs it.
 
 Notes for WP17+ (from WP16, plan §14):
 
@@ -312,8 +327,8 @@ Status values: `todo` · `in-progress` · `done` · `blocked: check-in`
 | WP15  | M8 → M9   | #77               | GEDCOM export (built; import check is in #85); cloud-sync spike #79 done                | deep   | done              |
 | —     | M9        | #73               | Code license decision (owner)                                                           | —      | done              |
 | WP16  | M9        | #81               | Per-section export, backup and share                                                    | deep   | done              |
-| WP17  | M9        | #82–#83           | Stone care guidance + setup permission note; accessibility pass                         | fast   | in-progress       |
-| WP18  | M9        | #84               | README for v2.0 and getting-started guide                                               | fast   | todo              |
+| WP17  | M9        | #82–#83           | Stone care guidance + setup permission note; accessibility pass                         | fast   | done              |
+| WP18  | M9        | #84               | README for v2.0 and getting-started guide                                               | fast   | done              |
 | —     | M9        | #85               | **v2.0 release test event** (owner), then tag `v2.0.0`                                  | —      | blocked: check-in |
 | later | v2.x      | #74–#76, #78, #80 | Post-release patches, one issue per session, after `v2.0.0`                             | varies | todo              |
 
@@ -355,3 +370,5 @@ One line per session: date · WP · what was done · what's left (if anything).
 - 2026-11-29 · replan · Owner and Claude rewrote the rest of the plan: M8 → v2.x (later patches: #74–#76, #78, #80); new M9 v2.0 release with #81 per-section export, #82 stone care + permission note, #83 accessibility, #84 docs, #85 one release test event gathering every deferred check; #73 and #77 moved to M9. Ticked #28/#30 (passed at the M2 check-in).
 - 2026-11-29 · #73 · Owner chose MIT; added `LICENSE` (copyright Thulrus), `license` in package.json, README and plan updated.
 - 2026-11-29 · WP16 (#81) · Per-section `.sbs` files: section picker with size estimate on Export and print and in the Share dialog, `filterSections` + manifest `sections`, per-section backup marks, merge plan scoped to a section file's sections. Unit tests (rebuild + no-op re-import, backup marks, live count) and e2e (back up part by part, rebuild on a fresh profile). 939 unit tests.
+- 2026-11-29 · WP17 (#82, #83) · Help page with stone care guidance and the permission note; "Caring for the stones" in the field checklist; one-time permission note after creating a cemetery. axe scans of 12 screens in 3 themes plus the published viewer (no serious/critical findings after fixes); keyboard-only desk mode e2e; dialogs return focus to their opener; scrolling tables are focusable regions.
+- 2026-11-29 · WP18 (#84) · README rewritten for v2.0 as built; `docs/GUIDE.md` for surveyors (install, permission and stone care, setup, walk, transcribe, back up, share and merge, export and publish), linked from Settings → About and Help. M9 work done; #85 (owner release test) is next.

@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { version } from '../../../package.json';
 import { Button } from '../../ui/Button';
 import { toast } from '../../ui/toast-store';
+import { GUIDE_URL } from '../help/links';
 
 /** Which build this device is running, and a manual update check. */
 export function AboutPanel() {
@@ -58,6 +59,14 @@ export function AboutPanel() {
         </dt>
         <dd>{built}</dd>
       </dl>
+      <a
+        href={GUIDE_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="self-start text-primary underline"
+      >
+        <Trans>Getting started guide (opens in a new tab)</Trans>
+      </a>
       <Button
         variant="secondary"
         className="self-start"
