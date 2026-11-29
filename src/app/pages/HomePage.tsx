@@ -5,6 +5,7 @@ import { ImportButton } from '../../features/cemeteries/ImportButton';
 import { WelcomeCard } from '../../features/cemeteries/WelcomeCard';
 import { BackupBanner } from '../../features/share/BackupBanner';
 import { InstallPrompt } from '../InstallPrompt';
+import { CATALOG_PATH } from '../paths';
 
 export function HomePage() {
   return (
@@ -27,6 +28,9 @@ export function HomePage() {
       <BackupBanner />
       <InstallPrompt />
       <CemeteryList />
+      <Link to={CATALOG_PATH} className="self-start text-primary underline">
+        <Trans>Browse published cemeteries</Trans>
+      </Link>
     </div>
   );
 }

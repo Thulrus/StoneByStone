@@ -58,6 +58,16 @@ export const routes: RouteObject[] = [
         }),
       },
       {
+        path: 'c',
+        lazy: async () => ({ Component: (await import('./pages/PublishedPages')).CatalogPage }),
+      },
+      {
+        path: 'c/:slug/:stoneId?',
+        lazy: async () => ({
+          Component: (await import('./pages/PublishedPages')).PublishedPage,
+        }),
+      },
+      {
         path: 'new',
         lazy: async () => ({
           Component: (await import('../features/cemeteries/create/NewCemeteryPage'))

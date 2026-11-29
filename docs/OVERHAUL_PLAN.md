@@ -793,6 +793,24 @@ compass bearing (DeviceOrientation; iOS requires an explicit permission prompt),
 and plain-language hints ("Section B, Row 4, 6th stone from the east path"). Shareable link
 to a specific grave. Works offline once the cemetery is cached.
 
+(M7, as built: routes `#/c` (catalog, linked from Home) and `#/c/<slug>/<stoneId>?`
+(`app/pages/PublishedPages.tsx`). `features/publish/published.ts` fetches
+`data/catalog.json` and the cemetery's `cemetery.sbs.json`, validates it with the normal
+`.sbs.json` reader, and never touches IndexedDB. `PublishedView` reuses the map layers, the
+people search index and a bottom sheet per stone (names, dates, inscription, photos, **Share
+link** via Web Share or the clipboard). Selecting a stone replaces the URL with its grave
+link; an old id merged into a stone (`aliases`) still finds it. **Take me there**
+(`TakeMeThere.tsx`, `sensors.ts`, `navigate.ts`) is a panel over the map, not a modal: live
+`watchPosition`, distance in the cemetery's units, an arrow that turns with the compass
+(`webkitCompassHeading` on iOS after a "Use the compass" tap calls
+`DeviceOrientationEvent.requestPermission()`; `deviceorientationabsolute` elsewhere; screen
+rotation added), north-up with "Head <direction>" when there is no compass, "You're there"
+within 5 m plus both accuracies, the visitor's dot on the map and the screen kept awake. The
+hint counts the stone from the nearer row end and names that end's compass direction from
+the row line, else from the row's first and last placed stones. Offline: Workbox caches
+`data/**/*.json` stale-while-revalidate and published photos cache-first; map tiles are not
+cached for visitors.)
+
 ---
 
 ## 14. Data safety

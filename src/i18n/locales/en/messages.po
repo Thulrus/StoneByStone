@@ -42,6 +42,10 @@ msgstr "(no name yet)"
 msgid "(no name)"
 msgstr "(no name)"
 
+#: src/features/publish/PublishedView.tsx:127
+msgid "(no stone found)"
+msgstr "(no stone found)"
+
 #: src/features/capture/walk/RowOrderDialogs.tsx:106
 msgid "(skipped)"
 msgstr "(skipped)"
@@ -85,6 +89,11 @@ msgstr "{0, plural, one {# new stone} other {# new stones}}"
 #: src/features/share/BackupBanner.tsx:45
 msgid "{0, plural, one {# not backed up} other {# not backed up}}"
 msgstr "{0, plural, one {# not backed up} other {# not backed up}}"
+
+#. placeholder {0}: c.people
+#: src/features/publish/CatalogView.tsx:55
+msgid "{0, plural, one {# person} other {# people}}"
+msgstr "{0, plural, one {# person} other {# people}}"
 
 #. placeholder {0}: s.photos
 #: src/features/capture/walk/WalkSummary.tsx:52
@@ -136,12 +145,13 @@ msgstr "{0, plural, one {# stone is not backed up} other {# stones are not backe
 msgid "{0, plural, one {# stone likely recorded by both of you} other {# stones likely recorded by both of you}}"
 msgstr "{0, plural, one {# stone likely recorded by both of you} other {# stones likely recorded by both of you}}"
 
+#. placeholder {0}: c.stones
 #. placeholder {0}: counts.total
 #. placeholder {0}: progress.total
-#. placeholder {0}: stones.length
 #: src/features/cemeteries/CemeteryList.tsx:34
 #: src/features/progress/ProgressView.tsx:59
 #: src/features/progress/RevisitChecklist.tsx:61
+#: src/features/publish/CatalogView.tsx:54
 msgid "{0, plural, one {# stone} other {# stones}}"
 msgstr "{0, plural, one {# stone} other {# stones}}"
 
@@ -578,6 +588,10 @@ msgstr "Any"
 msgid "Apply"
 msgstr "Apply"
 
+#: src/features/publish/TakeMeThere.tsx:77
+msgid "Arrow towards the stone"
+msgstr "Arrow towards the stone"
+
 #: src/features/transcribe/ConventionsDialog.tsx:12
 msgid "As carved (brackets, real line breaks)"
 msgstr "As carved (brackets, real line breaks)"
@@ -761,6 +775,10 @@ msgstr "Bronze plaque"
 msgid "Brownstone"
 msgstr "Brownstone"
 
+#: src/app/pages/HomePage.tsx:32
+msgid "Browse published cemeteries"
+msgstr "Browse published cemeteries"
+
 #: src/features/settings/AboutPanel.tsx:51
 msgid "Build"
 msgstr "Build"
@@ -807,6 +825,10 @@ msgstr "can be saved for offline use"
 msgid "Can't check:"
 msgstr "Can't check:"
 
+#: src/features/publish/TakeMeThere.tsx:90
+msgid "Can't get your position here."
+msgstr "Can't get your position here."
+
 #: src/features/cemeteries/CemeteryList.tsx:98
 #: src/features/cemeteries/create/NewCemeteryPage.tsx:127
 #: src/features/cemeteries/setup/TextPrompt.tsx:44
@@ -833,7 +855,7 @@ msgid "Cast iron"
 msgstr "Cast iron"
 
 #: src/app/Layout.tsx:47
-#: src/app/pages/HomePage.tsx:14
+#: src/app/pages/HomePage.tsx:15
 msgid "Cemeteries"
 msgstr "Cemeteries"
 
@@ -854,6 +876,10 @@ msgstr "Cemetery"
 #: src/app/pages/CemeteryPage.tsx:25
 msgid "Cemetery not found"
 msgstr "Cemetery not found"
+
+#: src/features/publish/CatalogView.tsx:33
+msgid "Cemetery or place"
+msgstr "Cemetery or place"
 
 #: src/features/cemeteries/CemeteryMore.tsx:37
 msgid "Cemetery pages"
@@ -886,6 +912,10 @@ msgstr "Check again"
 #: src/features/settings/AboutPanel.tsx:67
 msgid "Check for updates"
 msgstr "Check for updates"
+
+#: src/app/pages/PublishedPages.tsx:34
+msgid "Check the connection and try again."
+msgstr "Check the connection and try again."
 
 #: src/features/transcribe/VerifyBar.tsx:30
 msgid "Checked against the photo? Ctrl+Shift+Enter"
@@ -1019,6 +1049,10 @@ msgstr "Conventions"
 msgid "Could not import {0}"
 msgstr "Could not import {0}"
 
+#: src/app/pages/PublishedPages.tsx:29
+msgid "Could not load the published data"
+msgstr "Could not load the published data"
+
 #: src/features/publish/PublishCard.tsx:43
 msgid "Could not make the bundle"
 msgstr "Could not make the bundle"
@@ -1032,6 +1066,10 @@ msgstr "Could not merge {0}"
 #: src/features/share/ShareDialog.tsx:86
 msgid "Could not share {0}"
 msgstr "Could not share {0}"
+
+#: src/features/publish/PublishedStone.tsx:43
+msgid "Could not share the link"
+msgstr "Could not share the link"
 
 #: src/features/settings/AboutPanel.tsx:34
 msgid "Couldn't check for updates. Are you online?"
@@ -1221,6 +1259,10 @@ msgstr "Died"
 msgid "Died from (year)"
 msgstr "Died from (year)"
 
+#: src/features/publish/TakeMeThere.tsx:58
+msgid "Directions to {name}"
+msgstr "Directions to {name}"
+
 #: src/ui/Toaster.tsx:63
 msgid "Dismiss"
 msgstr "Dismiss"
@@ -1329,6 +1371,10 @@ msgstr "Each pair may be one stone recorded by both of you. Accepted pairs becom
 #: src/features/stones/detail/AttributesSection.tsx:73
 msgid "Earlier"
 msgstr "Earlier"
+
+#: src/features/publish/hint-text.ts:9
+msgid "east"
+msgstr "east"
 
 #: src/features/cemeteries/setup/RowItem.tsx:74
 msgid "Edit line"
@@ -1463,9 +1509,22 @@ msgstr "Filters"
 msgid "Filters ({count})"
 msgstr "Filters ({count})"
 
+#: src/features/publish/CatalogView.tsx:34
+msgid "Find a cemetery"
+msgstr "Find a cemetery"
+
+#: src/features/publish/PublishedView.tsx:103
+#: src/features/publish/PublishedView.tsx:104
+msgid "Find a name"
+msgstr "Find a name"
+
 #: src/features/people/LinkPersonDialog.tsx:62
 msgid "Find by name"
 msgstr "Find by name"
+
+#: src/features/publish/TakeMeThere.tsx:94
+msgid "Finding your position…"
+msgstr "Finding your position…"
 
 #: src/features/cemeteries/setup/AddRowsForm.tsx:40
 msgid "First row"
@@ -1637,6 +1696,10 @@ msgstr "GPS \"Hold still\" time"
 msgid "Granite"
 msgstr "Granite"
 
+#: src/features/publish/PublishedStone.tsx:33
+msgid "Grave"
+msgstr "Grave"
+
 #: src/features/transcribe/viewer/FilterControls.tsx:107
 msgid "Grey"
 msgstr "Grey"
@@ -1663,6 +1726,14 @@ msgstr "Hand pointing down"
 #: src/features/stones/attribute-labels.ts:92
 msgid "Hand pointing up"
 msgstr "Hand pointing up"
+
+#: src/features/publish/TakeMeThere.tsx:109
+msgid "Head {way}"
+msgstr "Head {way}"
+
+#: src/features/publish/TakeMeThere.tsx:107
+msgid "Head {way} (the arrow points north-up, like the map)"
+msgstr "Head {way} (the arrow points north-up, like the map)"
 
 #: src/features/stones/attribute-labels.ts:13
 msgid "Headstone"
@@ -1915,6 +1986,11 @@ msgstr "Letters or words that can't be read (Ctrl+I)"
 msgid "License"
 msgstr "License"
 
+#. placeholder {0}: cemetery.license
+#: src/features/publish/PublishedView.tsx:170
+msgid "License: {0}."
+msgstr "License: {0}."
+
 #: src/features/stones/attribute-labels.ts:48
 msgid "Lichen / growth"
 msgstr "Lichen / growth"
@@ -1951,6 +2027,10 @@ msgstr "Link {who} to…"
 msgid "Link an imported burial index to stones"
 msgstr "Link an imported burial index to stones"
 
+#: src/features/publish/PublishedStone.tsx:40
+msgid "Link copied"
+msgstr "Link copied"
+
 #: src/features/transcribe/PersonFields.tsx:57
 msgid "Link to a person…"
 msgstr "Link to a person…"
@@ -1967,6 +2047,10 @@ msgstr "Linked: {rel} {name}"
 msgid "Loading map…"
 msgstr "Loading map…"
 
+#: src/app/pages/PublishedPages.tsx:19
+msgid "Loading…"
+msgstr "Loading…"
+
 #: src/features/transcribe/viewer/FilterControls.tsx:123
 msgid "Local contrast"
 msgstr "Local contrast"
@@ -1978,6 +2062,10 @@ msgstr "Located"
 #: src/features/merge/describe.ts:11
 msgid "Location"
 msgstr "Location"
+
+#: src/features/publish/TakeMeThere.tsx:86
+msgid "Location is turned off for this site. Allow it to get directions."
+msgstr "Location is turned off for this site. Allow it to get directions."
 
 #: src/features/people/match/RecordCard.tsx:51
 msgid "Look for a stone again"
@@ -2031,6 +2119,7 @@ msgstr "Map not saved for offline yet. Use \"Download for offline\" below."
 
 #. placeholder {0}: cemetery.name
 #: src/features/map/CemeteryMap.tsx:65
+#: src/features/publish/PublishedView.tsx:145
 msgid "Map of {0}"
 msgstr "Map of {0}"
 
@@ -2234,6 +2323,10 @@ msgstr "Name as carved"
 msgid "Name, as carved"
 msgstr "Name, as carved"
 
+#: src/features/publish/PublishedView.tsx:110
+msgid "Names found"
+msgstr "Names found"
+
 #: src/features/stones/RelativePlacer.tsx:178
 msgid "NE"
 msgstr "NE"
@@ -2255,7 +2348,7 @@ msgstr "Needs revisit"
 msgid "Neighbours in the row"
 msgstr "Neighbours in the row"
 
-#: src/app/pages/HomePage.tsx:22
+#: src/app/pages/HomePage.tsx:23
 #: src/features/cemeteries/create/NewCemeteryPage.tsx:75
 msgid "New cemetery"
 msgstr "New cemetery"
@@ -2272,6 +2365,10 @@ msgstr "New section"
 #: src/features/capture/walk/WalkPanel.tsx:106
 msgid "Next stone"
 msgstr "Next stone"
+
+#: src/features/publish/CatalogView.tsx:41
+msgid "No cemeteries have been published yet."
+msgstr "No cemeteries have been published yet."
 
 #: src/features/cemeteries/CemeteryList.tsx:78
 msgid "No cemeteries on this device yet. Create one, or import a file."
@@ -2312,6 +2409,10 @@ msgstr "No names transcribed yet."
 #: src/features/people/index-import/PeoplePreview.tsx:20
 msgid "No names yet. Mark the column (or columns) that hold names."
 msgstr "No names yet. Mark the column (or columns) that hold names."
+
+#: src/features/publish/PublishedView.tsx:135
+msgid "No one by that name."
+msgstr "No one by that name."
 
 #: src/features/people/LinkPersonDialog.tsx:68
 msgid "No one else to link to yet."
@@ -2401,6 +2502,18 @@ msgstr "No text"
 #: src/features/photo-import/PhotoImportView.tsx:169
 msgid "No: every photo is a different stone"
 msgstr "No: every photo is a different stone"
+
+#: src/features/publish/hint-text.ts:7
+msgid "north"
+msgstr "north"
+
+#: src/features/publish/hint-text.ts:8
+msgid "north-east"
+msgstr "north-east"
+
+#: src/features/publish/hint-text.ts:14
+msgid "north-west"
+msgstr "north-west"
 
 #: src/features/duplicates/PairCards.tsx:37
 msgid "Not duplicates"
@@ -2676,6 +2789,10 @@ msgstr "Photo added"
 msgid "Photo deleted"
 msgstr "Photo deleted"
 
+#: src/features/publish/PublishedStone.tsx:75
+msgid "Photo of the stone"
+msgstr "Photo of the stone"
+
 #: src/features/settings/CemeteryDefaultsForm.tsx:35
 msgid "Photo quality"
 msgstr "Photo quality"
@@ -2788,12 +2905,13 @@ msgstr "Plan of section {name}"
 msgid "Plat maps and drone images"
 msgstr "Plat maps and drone images"
 
+#. placeholder {0}: hint.plot
 #. placeholder {0}: loc.plot
 #. placeholder {0}: m.address.plotLabel
-#. placeholder {0}: stone.address.plotLabel
 #: src/features/people/index-import/PeoplePreview.tsx:29
 #: src/features/people/match/useRecordLine.ts:14
 #: src/features/progress/RevisitChecklist.tsx:32
+#: src/features/publish/hint-text.ts:23
 #: src/features/stones/StoneSheet.tsx:79
 msgid "Plot {0}"
 msgstr "Plot {0}"
@@ -2889,6 +3007,12 @@ msgstr "Protect data"
 #: src/features/publish/PublishCard.tsx:57
 msgid "Publish on the StoneByStone site"
 msgstr "Publish on the StoneByStone site"
+
+#: src/app/pages/PublishedPages.tsx:38
+#: src/features/publish/CatalogView.tsx:20
+#: src/features/publish/PublishedView.tsx:94
+msgid "Published cemeteries"
+msgstr "Published cemeteries"
 
 #: src/features/people/match/RecordCard.tsx:134
 msgid "Put on {label}"
@@ -3055,13 +3179,14 @@ msgstr "Row"
 
 #. placeholder {0}: f.row
 #. placeholder {0}: g.row
-#. placeholder {0}: layout.labelOf(r)
+#. placeholder {0}: hint.row
 #: src/features/booklet/BookletSections.tsx:16
 #: src/features/booklet/BookletSections.tsx:118
 #: src/features/cemeteries/setup/RowItem.tsx:83
 #: src/features/people/index-import/PeoplePreview.tsx:28
 #: src/features/people/match/useRecordLine.ts:13
 #: src/features/photo-import/PhotoImportView.tsx:186
+#: src/features/publish/hint-text.ts:22
 msgid "Row {0}"
 msgstr "Row {0}"
 
@@ -3324,6 +3449,7 @@ msgstr "Section"
 #: src/features/people/index-import/PeoplePreview.tsx:27
 #: src/features/people/match/useRecordLine.ts:12
 #: src/features/progress/ProgressView.tsx:113
+#: src/features/publish/hint-text.ts:21
 msgid "Section {0}"
 msgstr "Section {0}"
 
@@ -3401,6 +3527,10 @@ msgstr "Share {0}"
 msgid "Share it"
 msgstr "Share it"
 
+#: src/features/publish/PublishedStone.tsx:98
+msgid "Share link"
+msgstr "Share link"
+
 #: src/features/export/PacketCard.tsx:78
 msgid "Share packet (changes only)"
 msgstr "Share packet (changes only)"
@@ -3450,6 +3580,18 @@ msgstr "Slate"
 #: src/features/capture/HoldStill.tsx:124
 msgid "Snapped onto the row line."
 msgstr "Snapped onto the row line."
+
+#: src/features/publish/hint-text.ts:11
+msgid "south"
+msgstr "south"
+
+#: src/features/publish/hint-text.ts:10
+msgid "south-east"
+msgstr "south-east"
+
+#: src/features/publish/hint-text.ts:12
+msgid "south-west"
+msgstr "south-west"
 
 #: src/features/transcribe/MilitaryFields.tsx:60
 msgid "Spanish–American War"
@@ -3503,6 +3645,8 @@ msgstr "stone"
 #: src/features/merge/describe.ts:41
 #: src/features/merge/describe.ts:48
 #: src/features/progress/RevisitChecklist.tsx:37
+#: src/features/publish/PublishedStone.tsx:53
+#: src/features/publish/PublishedView.tsx:88
 #: src/features/stones/detail/StoneDetail.tsx:49
 #: src/features/stones/RelativePlacer.tsx:56
 #: src/features/stones/StoneSheet.tsx:79
@@ -3539,6 +3683,18 @@ msgstr "Stone {n}"
 #: src/features/stones/detail/AttributesSection.tsx:66
 msgid "Stone {n} in the row"
 msgstr "Stone {n} in the row"
+
+#: src/features/publish/hint-text.ts:33
+msgid "stone {n} of {of} counting from the end"
+msgstr "stone {n} of {of} counting from the end"
+
+#: src/features/publish/hint-text.ts:35
+msgid "stone {n} of {of} counting from the start"
+msgstr "stone {n} of {of} counting from the start"
+
+#: src/features/publish/hint-text.ts:31
+msgid "stone {n} of {of} from the {end} end"
+msgstr "stone {n} of {of} from the {end} end"
 
 #: src/features/capture/walk/WalkPanel.tsx:130
 msgid "Stone {n} skipped"
@@ -3598,6 +3754,10 @@ msgstr "Stones to revisit"
 msgid "Stones you both have keep your position."
 msgstr "Stones you both have keep your position."
 
+#: src/features/publish/TakeMeThere.tsx:68
+msgid "Stop"
+msgstr "Stop"
+
 #: src/features/settings/StoragePanel.tsx:38
 msgid "Storage"
 msgstr "Storage"
@@ -3651,6 +3811,14 @@ msgstr "Sunlight (high contrast)"
 msgid "Surname"
 msgstr "Surname"
 
+#: src/features/publish/PublishedView.tsx:171
+msgid "Surveyed by {names}."
+msgstr "Surveyed by {names}."
+
+#: src/features/publish/CatalogView.tsx:23
+msgid "Surveys people have shared with everyone. Find a name, see the stone on the map, and get walking directions to it."
+msgstr "Surveys people have shared with everyone. Find a name, see the stone on the map, and get walking directions to it."
+
 #: src/features/stones/RelativePlacer.tsx:178
 msgid "SW"
 msgstr "SW"
@@ -3680,6 +3848,10 @@ msgstr "Tag"
 #: src/features/merge/describe.ts:31
 msgid "Tags"
 msgstr "Tags"
+
+#: src/features/publish/PublishedStone.tsx:90
+msgid "Take me there"
+msgstr "Take me there"
 
 #: src/features/capture/Camera.tsx:165
 msgid "Take photo"
@@ -3738,6 +3910,10 @@ msgstr "The data on this device was saved by a newer version of StoneByStone (da
 #: src/features/capture/Camera.tsx:81
 msgid "The in-app camera isn't available here. Use your phone's camera app."
 msgstr "The in-app camera isn't available here. Use your phone's camera app."
+
+#: src/features/publish/hint-text.ts:28
+msgid "the only stone in the row"
+msgstr "the only stone in the row"
 
 #: src/features/people/LinkPersonDialog.tsx:55
 msgid "The other person is their"
@@ -3804,6 +3980,10 @@ msgstr "These stones came from a v1 grid and aren't on the map yet."
 msgid "This app is out of date"
 msgstr "This app is out of date"
 
+#: src/app/pages/PublishedPages.tsx:27
+msgid "This cemetery is not published"
+msgstr "This cemetery is not published"
+
 #: src/features/map/LazyMap.tsx:14
 msgid "This device can't show the map. Sections and rows still work without it."
 msgstr "This device can't show the map. Sections and rows still work without it."
@@ -3815,6 +3995,10 @@ msgstr "This imagery can't be saved for offline use. The diagram works offline."
 #: src/features/people/LinkPersonDialog.tsx:50
 msgid "this person"
 msgstr "this person"
+
+#: src/features/publish/PublishedStone.tsx:94
+msgid "This stone has no position on the map."
+msgstr "This stone has no position on the map."
 
 #: src/features/capture/walk/WalkSummary.tsx:47
 msgid "This walk"
@@ -4002,6 +4186,8 @@ msgstr "Unnamed cemetery"
 msgid "Unnamed contributor"
 msgstr "Unnamed contributor"
 
+#: src/features/publish/PublishedStone.tsx:30
+#: src/features/publish/PublishedView.tsx:124
 #: src/features/stones/StoneSheet.tsx:57
 msgid "Unnamed person"
 msgstr "Unnamed person"
@@ -4017,6 +4203,10 @@ msgstr "Urn"
 #: src/features/people/index-import/ImportOptions.tsx:80
 msgid "Use a saved preset"
 msgstr "Use a saved preset"
+
+#: src/features/publish/TakeMeThere.tsx:123
+msgid "Use the compass"
+msgstr "Use the compass"
 
 #: src/features/capture/HoldStill.tsx:129
 msgid "Use this position"
@@ -4126,6 +4316,10 @@ msgstr "Web address name"
 msgid "Welcome! What’s your name?"
 msgstr "Welcome! What’s your name?"
 
+#: src/features/publish/hint-text.ts:13
+msgid "west"
+msgstr "west"
+
 #: src/features/share/ShareDialog.tsx:119
 msgid "What to send"
 msgstr "What to send"
@@ -4222,6 +4416,10 @@ msgstr "You both changed these since you last shared. The later change is chosen
 msgid "You have the latest version"
 msgstr "You have the latest version"
 
+#: src/features/publish/TakeMeThere.tsx:98
+msgid "You're there. Look around for the stone."
+msgstr "You're there. Look around for the stone."
+
 #: src/features/share/useBackup.ts:40
 msgid "Your backup is ready"
 msgstr "Your backup is ready"
@@ -4241,6 +4439,11 @@ msgstr "Your maps already agree, so lining them up isn’t needed."
 #: src/features/settings/ContributorForm.tsx:34
 msgid "Your name"
 msgstr "Your name"
+
+#. placeholder {0}: Math.round(fix.accuracyM)
+#: src/features/publish/TakeMeThere.tsx:116
+msgid "Your position is within about {0} m"
+msgstr "Your position is within about {0} m"
 
 #: src/features/stones/attribute-labels.ts:37
 msgid "Zinc (white bronze)"

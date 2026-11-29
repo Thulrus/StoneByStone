@@ -69,6 +69,25 @@ export default defineConfig({
         globIgnores: ['icon.png'],
         navigateFallback: `${base}index.html`,
         cleanupOutdatedCaches: true,
+        // Published cemeteries (plan §13.2) work offline once opened: the catalog and data are
+        // refreshed in the background, photos are kept.
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) =>
+              url.pathname.startsWith(`${base}data/`) && url.pathname.endsWith('.json'),
+            handler: 'StaleWhileRevalidate',
+            options: { cacheName: 'published-data' },
+          },
+          {
+            urlPattern: ({ url }) =>
+              url.pathname.startsWith(`${base}data/`) && url.pathname.endsWith('.jpg'),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'published-photos',
+              expiration: { maxEntries: 2000, purgeOnQuotaError: true },
+            },
+          },
+        ],
       },
       devOptions: { enabled: false },
     }),
