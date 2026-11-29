@@ -7,13 +7,27 @@ Update this file at the end of every session.
 
 **The plan was rewritten on 2026-11-29** (plan §26): M8 became **v2.x — Later** (post-release
 patches) and a new **M9 — v2.0 release** milestone holds what is left before `v2.0.0`.
-Next session: **WP16** (#81 per-section export, backup and share; read plan §14 and the
-notes below on `collectArchive`, packets and backups). Then WP17 (#82, #83), WP18 (#84).
-#73 is done: the code is MIT (`LICENSE`).
+WP16 (#81) is done. Next: **WP17** (#82 stone care guidance + setup permission note, #83
+accessibility pass), then WP18 (#84). #73 is done: the code is MIT (`LICENSE`).
 
 Owner checks are all gathered in **#85, the v2.0 release test event** (phone in the field,
 phone at home, desktop). Don't start v2.x issues until #85 passes and `v2.0.0` is tagged,
 unless the owner asks.
+
+Notes for WP17+ (from WP16, plan §14):
+
+- **Section files:** `data/format/sections.ts` (`filterSections`, `stoneSection`,
+  `SectionKey` = id or `null` for no section); `collectArchive`/`buildPacket` take
+  `sections`; manifest `sections`. `data/section-files.ts` (`sectionChoices`,
+  `estimateBytes`). UI: `features/share/SectionPicker.tsx` (+ `sections.ts` helpers), used by
+  `ShareDialog` and `features/export/SectionFileCard.tsx`.
+- **Backups:** `markBackedUp(store, id, mark, sections?)`; section marks live in
+  `backup:<id>:sections`; `cemeteryBackup` gives `unbacked` and `last`. Dexie live queries lose
+  track of reads made after a nested native `await` of another async helper; read settings in
+  parallel (`Promise.all`) at the top, as `cemeteryBackup` does (regression test in
+  `section-files.test.ts`).
+- **E2E:** match toasts by list item in the Notifications region, not page-wide `getByText`:
+  Radix's screen-reader copy of the toast matches too.
 
 Notes for WP15+ (from WP14, plan §13.2, §13.3, §16):
 
@@ -297,8 +311,8 @@ Status values: `todo` · `in-progress` · `done` · `blocked: check-in`
 | WP14  | M7        | #68–#72           | Privacy, publish bundle, viewer, deep links, navigation                                 | fast   | done              |
 | WP15  | M8 → M9   | #77               | GEDCOM export (built; import check is in #85); cloud-sync spike #79 done                | deep   | done              |
 | —     | M9        | #73               | Code license decision (owner)                                                           | —      | done              |
-| WP16  | M9        | #81               | Per-section export, backup and share                                                    | deep   | in-progress       |
-| WP17  | M9        | #82–#83           | Stone care guidance + setup permission note; accessibility pass                         | fast   | todo              |
+| WP16  | M9        | #81               | Per-section export, backup and share                                                    | deep   | done              |
+| WP17  | M9        | #82–#83           | Stone care guidance + setup permission note; accessibility pass                         | fast   | in-progress       |
 | WP18  | M9        | #84               | README for v2.0 and getting-started guide                                               | fast   | todo              |
 | —     | M9        | #85               | **v2.0 release test event** (owner), then tag `v2.0.0`                                  | —      | blocked: check-in |
 | later | v2.x      | #74–#76, #78, #80 | Post-release patches, one issue per session, after `v2.0.0`                             | varies | todo              |
@@ -340,3 +354,4 @@ One line per session: date · WP · what was done · what's left (if anything).
 - 2026-11-28 · WP15 (#77, #79) · GEDCOM 7 and 5.5.1 export on the Export page (names, dates, burial place with coordinates, families, survey source with inscriptions), grammar/pointer unit tests and e2e; open for a real import check (#77). Cloud sync spike: `docs/CLOUD_SYNC.md` recommends not building it now, and an encrypted packet relay if ever needed (#79). 931 unit tests.
 - 2026-11-29 · replan · Owner and Claude rewrote the rest of the plan: M8 → v2.x (later patches: #74–#76, #78, #80); new M9 v2.0 release with #81 per-section export, #82 stone care + permission note, #83 accessibility, #84 docs, #85 one release test event gathering every deferred check; #73 and #77 moved to M9. Ticked #28/#30 (passed at the M2 check-in).
 - 2026-11-29 · #73 · Owner chose MIT; added `LICENSE` (copyright Thulrus), `license` in package.json, README and plan updated.
+- 2026-11-29 · WP16 (#81) · Per-section `.sbs` files: section picker with size estimate on Export and print and in the Share dialog, `filterSections` + manifest `sections`, per-section backup marks, merge plan scoped to a section file's sections. Unit tests (rebuild + no-op re-import, backup marks, live count) and e2e (back up part by part, rebuild on a fresh profile). 939 unit tests.
