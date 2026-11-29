@@ -9,7 +9,7 @@ Update this file at the end of every session.
 patches) and a new **M9 — v2.0 release** milestone holds what is left before `v2.0.0`.
 Next session: **WP16** (#81 per-section export, backup and share; read plan §14 and the
 notes below on `collectArchive`, packets and backups). Then WP17 (#82, #83), WP18 (#84).
-**#73 (code license) is the owner's** and blocks the publish check in the test event (#85).
+#73 is done: the code is MIT (`LICENSE`).
 
 Owner checks are all gathered in **#85, the v2.0 release test event** (phone in the field,
 phone at home, desktop). Don't start v2.x issues until #85 passes and `v2.0.0` is tagged,
@@ -296,7 +296,7 @@ Status values: `todo` · `in-progress` · `done` · `blocked: check-in`
 | WP13  | M6        | #65–#67           | Alignment, Share button, merge e2e                                                      | deep   | done              |
 | WP14  | M7        | #68–#72           | Privacy, publish bundle, viewer, deep links, navigation                                 | fast   | done              |
 | WP15  | M8 → M9   | #77               | GEDCOM export (built; import check is in #85); cloud-sync spike #79 done                | deep   | done              |
-| —     | M9        | #73               | Code license decision (owner)                                                           | —      | todo              |
+| —     | M9        | #73               | Code license decision (owner)                                                           | —      | done              |
 | WP16  | M9        | #81               | Per-section export, backup and share                                                    | deep   | todo              |
 | WP17  | M9        | #82–#83           | Stone care guidance + setup permission note; accessibility pass                         | fast   | todo              |
 | WP18  | M9        | #84               | README for v2.0 and getting-started guide                                               | fast   | todo              |
@@ -339,3 +339,4 @@ One line per session: date · WP · what was done · what's left (if anything).
 - 2026-11-28 · WP14 · Owner deferred the M6 check-in. Privacy filters (possibly living, recent burials, withheld stones; on by default for CSV/GeoJSON/KML/booklet; "May be living" override) (#68). Publish bundle with rights confirmation, `npm run catalog` + CI check, docs/PUBLISHING.md (#69). Catalog `#/c` and read-only viewer from static files (#70), grave links `#/c/<slug>/<stoneId>` with Share link (#71), Take me there with GPS, compass and row hint (#72, device check open). 928 unit tests; publish e2e green on all 3 projects in CI. M7 complete; M7 check-in deferred with M6's.
 - 2026-11-28 · WP15 (#77, #79) · GEDCOM 7 and 5.5.1 export on the Export page (names, dates, burial place with coordinates, families, survey source with inscriptions), grammar/pointer unit tests and e2e; open for a real import check (#77). Cloud sync spike: `docs/CLOUD_SYNC.md` recommends not building it now, and an encrypted packet relay if ever needed (#79). 931 unit tests.
 - 2026-11-29 · replan · Owner and Claude rewrote the rest of the plan: M8 → v2.x (later patches: #74–#76, #78, #80); new M9 v2.0 release with #81 per-section export, #82 stone care + permission note, #83 accessibility, #84 docs, #85 one release test event gathering every deferred check; #73 and #77 moved to M9. Ticked #28/#30 (passed at the M2 check-in).
+- 2026-11-29 · #73 · Owner chose MIT; added `LICENSE` (copyright Thulrus), `license` in package.json, README and plan updated.

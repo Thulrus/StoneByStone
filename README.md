@@ -30,5 +30,6 @@ telemetry.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Default data license for published cemetery data: CC BY 4.0. The code license is not decided
-yet.
+## License
+
+The code is under the [MIT License](LICENSE). Published cemetery data defaults to CC BY 4.0.

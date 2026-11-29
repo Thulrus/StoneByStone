@@ -144,7 +144,7 @@ needs lives in the repo and the issues.
 | Undo                            | A session undo stack of inverse patches. A merge or import records a pre-change snapshot of every record it touched, under one history group, so it can be undone as a single operation.                                                                                                                                                   |
 | "Byte-for-byte equivalent" (M1) | Deep-equal after canonical JSON serialization (sorted keys). Photos compare by `sha256`.                                                                                                                                                                                                                                                   |
 | Node / CI                       | Node 22 LTS. Playwright runs Chromium and WebKit (as a stand-in for iOS Safari) in CI.                                                                                                                                                                                                                                                     |
-| Code license                    | Open: the repo has no LICENSE file yet. Needs an owner decision before M7 publishing.                                                                                                                                                                                                                                                      |
+| Code license                    | **Resolved (M9, #73):** MIT, copyright Thulrus; `LICENSE` at the repo root.                                                                                                                                                                                                                                                                |
 
 ---
 
@@ -1606,7 +1606,7 @@ visitor can navigate to a specific grave.
 Added 2026-11-29, when M0–M7 were done. Only what a first release needs: per-section export,
 backup and share (§14; #81), in-app stone care guidance and the setup permission note (§16;
 #82), an accessibility pass with axe in e2e (§17; #83), a README and getting-started guide for
-surveyors (#84), and the code license (#73). Every deferred owner check (device checks from
+surveyors (#84), and the code license (#73, resolved: MIT). Every deferred owner check (device checks from
 M2–M8, field trial #2, the GEDCOM import check #77) is gathered into one **release test event**
 (#85).
 **Done when:** #85 passes (or every failure is fixed) and `v2.0.0` is tagged with release
@@ -1641,7 +1641,7 @@ grid pinning should not slip (it's what makes v1 data useful).
 | **Open:** cloud sync for real-time collaboration?                           | Not needed now. Spike done (#79, `docs/CLOUD_SYNC.md`): if needed, an end-to-end-encrypted packet relay (Cloudflare Worker + Durable Object + R2) reusing packets and the merge; Supabase as the fallback; no CRDT library. |
 | **Open:** integrate with Find a Grave / BillionGraves / FamilySearch?       | No open write APIs; store external IDs/links only. Do not scrape.                                                                                                                                                           |
 | ~~Open: default license for published data~~                                | **Resolved:** CC BY 4.0 (§2).                                                                                                                                                                                               |
-| **Open:** license for the app's source code                                 | No LICENSE file exists. The owner decides in M9 (#73).                                                                                                                                                                      |
+| ~~Open: license for the app's source code~~                                 | **Resolved (#73):** MIT.                                                                                                                                                                                                    |
 | ~~Open: which imagery default outside the US~~                              | **Resolved (M2):** OpenStreetMap context, or Esri with the user's key; custom national sources. See §24.                                                                                                                    |
 
 ---
