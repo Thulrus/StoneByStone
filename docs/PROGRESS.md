@@ -297,7 +297,7 @@ Status values: `todo` · `in-progress` · `done` · `blocked: check-in`
 | WP14  | M7        | #68–#72           | Privacy, publish bundle, viewer, deep links, navigation                                 | fast   | done              |
 | WP15  | M8 → M9   | #77               | GEDCOM export (built; import check is in #85); cloud-sync spike #79 done                | deep   | done              |
 | —     | M9        | #73               | Code license decision (owner)                                                           | —      | done              |
-| WP16  | M9        | #81               | Per-section export, backup and share                                                    | deep   | todo              |
+| WP16  | M9        | #81               | Per-section export, backup and share                                                    | deep   | in-progress       |
 | WP17  | M9        | #82–#83           | Stone care guidance + setup permission note; accessibility pass                         | fast   | todo              |
 | WP18  | M9        | #84               | README for v2.0 and getting-started guide                                               | fast   | todo              |
 | —     | M9        | #85               | **v2.0 release test event** (owner), then tag `v2.0.0`                                  | —      | blocked: check-in |
