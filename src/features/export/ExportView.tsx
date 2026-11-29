@@ -6,6 +6,7 @@ import { applyPrivacy, type Cemetery, type Monument, type Person } from '../../d
 import { Button } from '../../ui/Button';
 import { download, fileSlug } from '../../ui/download';
 import type { Layout } from '../cemeteries/useLayout';
+import { PublishCard } from '../publish/PublishCard';
 import { PacketCard } from './PacketCard';
 
 /** Exports for other tools (plan §13.1): CSV, GeoJSON, KML, and the printable booklet. */
@@ -67,6 +68,7 @@ export function ExportView({
       </div>
       <ul className="flex flex-col gap-3">
         <PacketCard cemetery={cemetery} />
+        <PublishCard cemetery={cemetery} />
         <li>
           <label className="flex min-h-12 items-start gap-2">
             <input

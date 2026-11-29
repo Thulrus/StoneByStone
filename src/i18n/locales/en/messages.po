@@ -205,6 +205,14 @@ msgstr "{0} m. Tap to add a bend, or drag a point to adjust."
 msgid "{0} new, {1} updated, {2} unchanged."
 msgstr "{0} new, {1} updated, {2} unchanged."
 
+#. placeholder {0}: formatBytes(done.file.size)
+#. placeholder {1}: done.report.stones
+#. placeholder {2}: done.report.people
+#. placeholder {3}: done.report.photos
+#: src/features/publish/PublishCard.tsx:126
+msgid "{0}: {1, plural, one {# stone} other {# stones}}, {2, plural, one {# person} other {# people}}, {3, plural, one {# photo} other {# photos}}."
+msgstr "{0}: {1, plural, one {# stone} other {# stones}}, {2, plural, one {# person} other {# people}}, {3, plural, one {# photo} other {# photos}}."
+
 #: src/features/progress/ProgressView.tsx:60
 msgid "{done}% transcribed"
 msgstr "{done}% transcribed"
@@ -294,7 +302,7 @@ msgstr "{pct} transcribed"
 msgid "{peopleCount, plural, one {# person} other {# people}}"
 msgstr "{peopleCount, plural, one {# person} other {# people}}"
 
-#: src/features/export/ExportView.tsx:108
+#: src/features/export/ExportView.tsx:110
 msgid "{placed, plural, one {# placed stone} other {# placed stones}} as points with their names and text, for QGIS or other GIS software."
 msgstr "{placed, plural, one {# placed stone} other {# placed stones}} as points with their names and text, for QGIS or other GIS software."
 
@@ -395,6 +403,10 @@ msgstr "A new version of StoneByStone is available."
 #: src/features/stones/detail/labels.ts:11
 msgid "a plat or drone image"
 msgstr "a plat or drone image"
+
+#: src/features/publish/PublishCard.tsx:60
+msgid "A read-only copy for visitors, with small photos. People who may be living are always left out, and so are the text and photos of their stones. Add the bundle to the site with a pull request (see docs/PUBLISHING.md)."
+msgstr "A read-only copy for visitors, with small photos. People who may be living are always left out, and so are the text and photos of their stones. Add the bundle to the site with a pull request (see docs/PUBLISHING.md)."
 
 #: src/features/transcribe/ConventionsDialog.tsx:34
 msgid "a real line break (Enter)"
@@ -535,6 +547,10 @@ msgstr "All details"
 msgid "All stones"
 msgstr "All stones"
 
+#: src/features/publish/PublishCard.tsx:92
+msgid "Also leave out burials from the last"
+msgstr "Also leave out burials from the last"
+
 #: src/features/stones/detail/labels.ts:14
 msgid "an import"
 msgstr "an import"
@@ -600,7 +616,7 @@ msgstr "Back on the list"
 
 #. placeholder {0}: cemetery.name
 #: src/features/duplicates/DuplicatesView.tsx:81
-#: src/features/export/ExportView.tsx:56
+#: src/features/export/ExportView.tsx:57
 #: src/features/people/match/MatchView.tsx:92
 #: src/features/people/PeopleView.tsx:55
 #: src/features/photo-import/PhotoImportView.tsx:89
@@ -1003,6 +1019,10 @@ msgstr "Conventions"
 msgid "Could not import {0}"
 msgstr "Could not import {0}"
 
+#: src/features/publish/PublishCard.tsx:43
+msgid "Could not make the bundle"
+msgstr "Could not make the bundle"
+
 #. placeholder {0}: pending.fileName
 #: src/features/merge/MergeWizard.tsx:81
 msgid "Could not merge {0}"
@@ -1230,7 +1250,7 @@ msgstr "Download again"
 msgid "Download checklist (CSV)"
 msgstr "Download checklist (CSV)"
 
-#: src/features/export/ExportView.tsx:101
+#: src/features/export/ExportView.tsx:103
 msgid "Download CSV"
 msgstr "Download CSV"
 
@@ -1242,17 +1262,21 @@ msgstr "Download failed"
 msgid "Download for offline"
 msgstr "Download for offline"
 
-#: src/features/export/ExportView.tsx:119
+#: src/features/export/ExportView.tsx:121
 msgid "Download GeoJSON"
 msgstr "Download GeoJSON"
 
-#: src/features/export/ExportView.tsx:128
+#: src/features/export/ExportView.tsx:130
 msgid "Download KML"
 msgstr "Download KML"
 
 #: src/features/export/PacketCard.tsx:156
 msgid "Download packet"
 msgstr "Download packet"
+
+#: src/features/publish/PublishCard.tsx:122
+msgid "Download publish bundle"
+msgstr "Download publish bundle"
 
 #: src/features/map/OfflinePanel.tsx:103
 msgid "Downloading {done} of {total} tiles…"
@@ -1381,7 +1405,7 @@ msgid "Everything"
 msgstr "Everything"
 
 #: src/features/cemeteries/CemeteryMore.tsx:60
-#: src/features/export/ExportView.tsx:59
+#: src/features/export/ExportView.tsx:60
 msgid "Export and print"
 msgstr "Export and print"
 
@@ -1470,6 +1494,10 @@ msgstr "Flags"
 msgid "Flat marker"
 msgstr "Flat marker"
 
+#: src/features/publish/PublishCard.tsx:81
+msgid "Folder: public/data/{dir}/"
+msgstr "Folder: public/data/{dir}/"
+
 #: src/features/stones/attribute-labels.ts:14
 msgid "Footstone"
 msgstr "Footstone"
@@ -1486,11 +1514,11 @@ msgstr "For {name} (never shared: everything)"
 msgid "For example https://example.org/tiles/{z}/{x}/{y}.png"
 msgstr "For example https://example.org/tiles/{z}/{x}/{y}.png"
 
-#: src/features/export/ExportView.tsx:62
+#: src/features/export/ExportView.tsx:63
 msgid "For other people and programs. To keep or share everything, photos included, use Back up instead."
 msgstr "For other people and programs. To keep or share everything, photos included, use Back up instead."
 
-#: src/features/export/ExportView.tsx:83
+#: src/features/export/ExportView.tsx:85
 msgid "For the files below: people born in the last 100 years with no death date, and the text of their stones."
 msgstr "For the files below: people born in the last 100 years with no death date, and the text of their stones."
 
@@ -1581,7 +1609,7 @@ msgstr "Go to {label}"
 msgid "Good"
 msgstr "Good"
 
-#: src/features/export/ExportView.tsx:124
+#: src/features/export/ExportView.tsx:126
 msgid "Google Earth (KML)"
 msgstr "Google Earth (KML)"
 
@@ -1668,6 +1696,10 @@ msgstr "How far: {amount} {unit}"
 #: src/features/cemeteries/setup/AddRowsForm.tsx:46
 msgid "How many"
 msgstr "How many"
+
+#: src/features/publish/PublishCard.tsx:114
+msgid "I have the right to share this data and these photos publicly, and the cemetery's owner or sexton has no objection."
+msgstr "I have the right to share this data and these photos publicly, and the cemetery's owner or sexton has no objection."
 
 #: src/features/capture/walk/WalkStart.tsx:114
 msgid "I'm standing at the row start (GPS)"
@@ -1850,7 +1882,7 @@ msgid "Layer"
 msgstr "Layer"
 
 #: src/features/booklet/BookletView.tsx:151
-#: src/features/export/ExportView.tsx:80
+#: src/features/export/ExportView.tsx:82
 msgid "Leave out people who may be living"
 msgstr "Leave out people who may be living"
 
@@ -1861,6 +1893,10 @@ msgstr "Ledger"
 #: src/features/stones/RelativePlacer.tsx:173
 msgid "Left of the row"
 msgstr "Left of the row"
+
+#: src/features/publish/PublishCard.tsx:133
+msgid "Left out: {hiddenLiving, plural, one {# possibly living} other {# possibly living}}, {hiddenRecent, plural, one {# recent burial} other {# recent burials}}; {withheld, plural, one {# stone shown without its text} other {# stones shown without their text}}."
+msgstr "Left out: {hiddenLiving, plural, one {# possibly living} other {# possibly living}}, {hiddenRecent, plural, one {# recent burial} other {# recent burials}}; {withheld, plural, one {# stone shown without its text} other {# stones shown without their text}}."
 
 #: src/features/transcribe/viewer/FilterControls.tsx:152
 msgid "Left/right height"
@@ -1968,6 +2004,10 @@ msgstr "Main"
 msgid "Make packet"
 msgstr "Make packet"
 
+#: src/features/publish/PublishCard.tsx:122
+msgid "Making bundle…"
+msgstr "Making bundle…"
+
 #: src/features/export/PacketCard.tsx:165
 msgid "Making…"
 msgstr "Making…"
@@ -1994,7 +2034,7 @@ msgstr "Map not saved for offline yet. Use \"Download for offline\" below."
 msgid "Map of {0}"
 msgstr "Map of {0}"
 
-#: src/features/export/ExportView.tsx:106
+#: src/features/export/ExportView.tsx:108
 msgid "Map points (GeoJSON)"
 msgstr "Map points (GeoJSON)"
 
@@ -2507,7 +2547,7 @@ msgstr "On this device"
 msgid "On this stone"
 msgstr "On this stone"
 
-#: src/features/export/ExportView.tsx:94
+#: src/features/export/ExportView.tsx:96
 msgid "One line per person, with their stone's place, position and inscription. Opens in Excel, LibreOffice or Google Sheets."
 msgstr "One line per person, with their stone's place, position and inscription. Opens in Excel, LibreOffice or Google Sheets."
 
@@ -2527,7 +2567,7 @@ msgstr "Only {free} free. Back up and remove old cemeteries to make room."
 msgid "Opacity"
 msgstr "Opacity"
 
-#: src/features/export/ExportView.tsx:145
+#: src/features/export/ExportView.tsx:147
 msgid "Open booklet"
 msgstr "Open booklet"
 
@@ -2833,7 +2873,7 @@ msgstr "Print checklist"
 msgid "Print or save as PDF"
 msgstr "Print or save as PDF"
 
-#: src/features/export/ExportView.tsx:133
+#: src/features/export/ExportView.tsx:135
 msgid "Printable booklet"
 msgstr "Printable booklet"
 
@@ -2845,6 +2885,10 @@ msgstr "Progress"
 #: src/features/cemeteries/FieldChecklist.tsx:153
 msgid "Protect data"
 msgstr "Protect data"
+
+#: src/features/publish/PublishCard.tsx:57
+msgid "Publish on the StoneByStone site"
+msgstr "Publish on the StoneByStone site"
 
 #: src/features/people/match/RecordCard.tsx:134
 msgid "Put on {label}"
@@ -3415,7 +3459,7 @@ msgstr "Spanish–American War"
 msgid "Spouse"
 msgstr "Spouse"
 
-#: src/features/export/ExportView.tsx:92
+#: src/features/export/ExportView.tsx:94
 msgid "Spreadsheet (CSV)"
 msgstr "Spreadsheet (CSV)"
 
@@ -3703,7 +3747,7 @@ msgstr "The other person is their"
 msgid "The provider's terms allow saving tiles for offline use"
 msgstr "The provider's terms allow saving tiles for offline use"
 
-#: src/features/export/ExportView.tsx:125
+#: src/features/export/ExportView.tsx:127
 msgid "The same points, in a folder per row."
 msgstr "The same points, in a folder per row."
 
@@ -3792,7 +3836,7 @@ msgstr "Time to back up"
 msgid "Title (Mr., Rev., …)"
 msgstr "Title (Mr., Rev., …)"
 
-#: src/features/export/ExportView.tsx:135
+#: src/features/export/ExportView.tsx:137
 msgid "Title page, map, alphabetical index and row-by-row listings with photos, ready to print or save as PDF."
 msgstr "Title page, map, alphabetical index and row-by-row listings with photos, ready to print or save as PDF."
 
@@ -4074,6 +4118,10 @@ msgstr "Weathered"
 msgid "Weathered marble"
 msgstr "Weathered marble"
 
+#: src/features/publish/PublishCard.tsx:69
+msgid "Web address name"
+msgstr "Web address name"
+
 #: src/features/cemeteries/WelcomeCard.tsx:38
 msgid "Welcome! What’s your name?"
 msgstr "Welcome! What’s your name?"
@@ -4153,6 +4201,14 @@ msgstr "World War II"
 #: src/features/transcribe/ConventionsDialog.tsx:47
 msgid "Write"
 msgstr "Write"
+
+#: src/features/publish/PublishCard.tsx:104
+msgid "years"
+msgstr "years"
+
+#: src/features/publish/PublishCard.tsx:98
+msgid "Years"
+msgstr "Years"
 
 #: src/features/cemeteries/create/PlaceFinder.tsx:107
 msgid "You are here"

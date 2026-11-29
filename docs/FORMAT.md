@@ -78,6 +78,12 @@ Validated by `schema/v2/document.json`.
   point at records it does not hold (a person on an unchanged stone); the receiver already
   has those, or gets them in a later full file. Thumbnails always travel; full-size photos
   only when `photoQuality` is not `0`.
+- A `publish` archive (`cemetery.sbs.json` in a published folder, see
+  [PUBLISHING.md](PUBLISHING.md)) holds only live records: no tombstones, `history`,
+  `overlays`, `notes`, source notes or contributor `contact`, and no person the privacy
+  filter left out (possibly living, or optionally a recent burial). A stone naming such a
+  person has no `inscription` or `epitaph` and no photos. Photos are downscaled, and their
+  `width`, `height`, `bytes` and `sha256` describe the published file.
 - `photoQuality`: long edge in pixels of the included photos; `0` means none are included.
 - A reader must refuse a `formatVersion` it doesn't know rather than guess.
 

@@ -113,3 +113,33 @@ export async function processPhoto(file: Blob, { maxPx }: ProcessOptions): Promi
     bmp.close();
   }
 }
+
+/**
+ * A smaller JPEG for publishing (plan §13.2): long edge ≤ `maxPx` and ≤ `maxBytes`, trying
+ * lower quality, then a smaller size. A photo already within both limits is kept as it is.
+ */
+export async function shrinkJpeg(
+  file: Blob,
+  maxPx: number,
+  maxBytes: number,
+): Promise<{ blob: Blob; width: number; height: number }> {
+  const bmp = await createImageBitmap(file);
+  try {
+    if (file.size <= maxBytes && Math.max(bmp.width, bmp.height) <= maxPx) {
+      return { blob: file, width: bmp.width, height: bmp.height };
+    }
+    let best: { blob: Blob; width: number; height: number } | undefined;
+    for (const edge of [maxPx, Math.round(maxPx * 0.8), Math.round(maxPx * 0.6)]) {
+      const size = fit(bmp.width, bmp.height, edge);
+      const { c } = draw(bmp, size.w, size.h);
+      for (const q of [0.82, 0.72, 0.62, 0.5]) {
+        best = { blob: await encode(c, q), width: size.w, height: size.h };
+        if (best.blob.size <= maxBytes) return best;
+      }
+    }
+    if (!best) throw new Error('shrink failed');
+    return best;
+  } finally {
+    bmp.close();
+  }
+}

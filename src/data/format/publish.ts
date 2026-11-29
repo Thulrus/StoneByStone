@@ -76,6 +76,7 @@ export function publicArchive(
   for (const why of filtered.hidden.values()) hidden[why]++;
   const manifest = { ...archive.manifest, kind: 'publish' as const };
   delete manifest.since;
+  manifest.createdBy = { id: manifest.createdBy.id, displayName: manifest.createdBy.displayName };
   manifest.counts = Object.fromEntries(COLLECTION_NAMES.map((k) => [k, data[k].length]));
   manifest.photoQuality = out.photos.size ? PUBLISH_PHOTO_PX : 0;
   return {

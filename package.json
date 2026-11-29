@@ -20,6 +20,7 @@
     "e2e": "playwright test --reporter=dot",
     "i18n:extract": "lingui extract --clean",
     "i18n:compile": "lingui compile --typescript",
+    "catalog": "node scripts/catalog.ts",
     "prepare": "husky"
   },
   "lint-staged": {

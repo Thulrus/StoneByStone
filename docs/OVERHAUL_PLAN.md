@@ -777,6 +777,14 @@ photos, plus a catalog index. Initially this is a documented manual step (export
 "publish bundle", commit via PR). The app renders published cemeteries at a stable URL
 (`#/c/<slug>`). Watch GitHub repo size limits (keep published photos ≤ ~200 KB and
 consider a separate data repository if it grows).
+(M7, as built: **Export and print → Publish on the StoneByStone site** makes
+`<slug>-publish.zip` holding `data/<country>/<region>/<slug>/` (`data/publish-bundle.ts`):
+`cemetery.sbs.json` (the `.sbs.json` encoding with `kind: "publish"`, built by
+`data/format/publish.ts`), `photos/` at ≤ 1200 px and ≤ 200 KB (`shrinkJpeg` in the photo
+pipeline), `thumbs/` and `README.txt`. Folder parts are ASCII slugs of the country, the first
+admin area and the chosen web-address name (`data/format/catalog.ts`). `npm run catalog`
+(`scripts/catalog.ts`) rebuilds `public/data/catalog.json` from every published folder; CI
+runs it with `--check`. The process is in `docs/PUBLISHING.md`.)
 
 ### 13.3 Visitor mode
 
@@ -844,6 +852,13 @@ Built in from the start even though the first users are in the US.
   The app flags persons with a birth date and no death date within the last ~100 years as
   _possibly living_; they're excluded from public exports and published data by default.
 - **Recent burials** (configurable, e.g. last 25 years) can be excluded from publishing.
+- (M7, as built: `domain/privacy.ts`. Possibly living = a birth year (a range counts by its
+  later end) within 100 years and no death or burial date; `Person.possiblyLiving` overrides
+  the guess both ways and is set from the "May be living" box in stone detail. A stone that
+  names someone left out keeps its position and address but loses its inscription, epitaph
+  and photos; relations pointing at them are dropped. The publish bundle always applies the
+  filter, with recent burials off by default (25 years when on). CSV, GeoJSON, KML and the
+  booklet apply the living filter by default with a box to turn it off.)
 - **Permission:** a setup note about getting owner/sexton permission for active or private
   cemeteries; publishing asks the user to confirm they have the right to share.
 - **Licensing:** each cemetery has a license (default suggestion CC BY 4.0) and a
