@@ -11,8 +11,10 @@ import { importFile, skipWelcome, stubTiles } from './helpers';
  * Accepted exceptions:
  * - The map canvas (`.maplibregl-canvas`) is excluded: it is a picture of the map. Everything
  *   on it can also be reached as text (the diagram, the stone list, the stone sheet).
- * - `target-size` on a control that is only covered by the phone's sticky bottom bar at the
- *   current scroll position: the control is full size and scrolls clear of the bar.
+ * - `target-size` on a control that axe finds "partially obscured" by the phone's sticky bottom
+ *   bar at the current scroll position: the control is full size and scrolls clear of the bar.
+ *   (Axe then also measures the spacing from the sliver left visible, so it names the
+ *   control's ordinary neighbours as well; only the bar actually covers it.)
  */
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
@@ -29,9 +31,8 @@ async function scan(page: Page, screen: string) {
     const nodes = [];
     for (const n of v.nodes) {
       const covers = n.any.flatMap((c) => c.relatedNodes ?? []).map((r) => String(r.target[0]));
-      if (v.id === 'target-size' && covers.length > 0 && (await underBottomBar(page, covers))) {
-        continue;
-      }
+      const obscured = n.failureSummary?.includes('partially obscured') ?? false;
+      if (v.id === 'target-size' && obscured && (await underBottomBar(page, covers))) continue;
       nodes.push(n.target.join(' '));
     }
     if (nodes.length) bad.push({ screen, rule: v.id, help: v.help, nodes: nodes.slice(0, 3) });
@@ -39,10 +40,10 @@ async function scan(page: Page, screen: string) {
   expect(bad, JSON.stringify(bad, null, 2)).toEqual([]);
 }
 
-/** Whether every covering element is the phone's sticky bottom bar (or inside it). */
+/** Whether one of the related elements is the phone's sticky bottom bar (or inside it). */
 function underBottomBar(page: Page, selectors: string[]): Promise<boolean> {
   return page.evaluate(
-    (sels) => sels.every((s) => document.querySelector(s)?.closest('[data-bottom-bar]')),
+    (sels) => sels.some((s) => document.querySelector(s)?.closest('[data-bottom-bar]')),
     selectors,
   );
 }
