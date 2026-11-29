@@ -5,28 +5,46 @@ Update this file at the end of every session.
 
 ## Next session starts here
 
-**WP11 is done** (#57–#60 closed). **M5 (Corpus tools) is complete. WP12 is blocked on the
-M5 check-in**: the owner tries the items below, then unblocks WP12 (M6: packets, merge
-wizard, entity matching, cemetery aliasing).
+**WP12 is done** (#61–#64 closed). Next is **WP13** (#65–#67: alignment, Share button, merge
+e2e), which ends M6 with a check-in.
 
-What the owner can try (cemetery header → **More**):
+The owner deferred the M5 check-in on 2026-11-28; these are still open whenever they get to
+it: duplicates (#57), CSV/GeoJSON/KML (KML in Google Earth, #58), booklet with real photos
+(#59), photo import of 100+ camera photos (#60), a real society CSV (#55), and the Android
+device checks #33, #34, #32.
 
-- **Possible duplicates** (#57): people with alike names and dates, stones closer than 1 m
-  with alike text. Nothing is changed; "Not duplicates" hides a pair (device setting).
-- **Export and print** (#58): CSV (open it in a spreadsheet), GeoJSON, KML (**open it in
-  Google Earth**: #58's acceptance check was verified by parsing only).
-- **Export and print → Open booklet** (#59): Print or save as PDF. Try it on a real cemetery
-  with photos; the e2e only prints a 200-stone fixture without photos.
-- **Import photos** (#60): pick 100+ photos taken with the phone's own camera app; try both
-  "every photo is a stone" and "within 10 seconds", with and without a row.
-- Still open from WP10: **#55** (a real historical-society CSV through People → Import).
+New to try from WP12: **Export and print → Share packet** (changes since my last share /
+last share with a person / a date), and **Home → Import** of another person's file for a
+cemetery you have (or one with a similar name nearby): the merge wizard.
 
-Owner device checks still open (Android, installed app):
+Notes for WP13+ (from WP12, plan §12, §21.3–21.5):
 
-- **#33:** a photo is ready (stone appears, "Stone N saved") within about 1 s of the shutter.
-- **#34:** the in-app camera opens and shoots; "Phone camera" switches to the system camera
-  app and back.
-- **#32 (from M2):** plat overlay on the phone (Setup → "Add a plat map or drone image").
+- **Packets:** `collectArchive(..., { since })` filters to records with a newer stamp,
+  tombstone, creation, or local history entry (merged-in records with older stamps travel
+  too). `data/packet.ts`: `buildPacket` (returns `at`; call `noteShared(store, id, at, to?)`
+  once it is sent), `lastShared`, `shareLog` (setting `shared:<cemeteryId>`), `hlcAt(date)`.
+  UI: `features/export/PacketCard.tsx`. **#66 Share button** should reuse `buildPacket` +
+  `noteShared`, and replace or sit beside the packet card's Download button.
+- **Merge:** `data/merge/plan.ts` (`cemeteryFor`, `planMerge` → `MergePlan` with `idMap`,
+  `matches`, `conflicts`, `summary`), `apply.ts` (`applyMerge`, `finalIdMap`), `remap.ts`
+  (`remapArchive`: ids → local, old ids into `aliases`, every reference followed), `keys.ts`
+  (`conflictKey`, `Side`; kept apart so the UI doesn't load the merge code).
+  `importArchive` takes `{ op: 'merge', after }` for extra writes in the same undo step.
+- **#65 Alignment** (§21.4) needs accepted pairs with positions from both sides: they are in
+  `plan.matches` (accepted set in the wizard's state) plus `plan.idMap` monuments known by
+  alias. Apply the transform to incoming positions before `remapArchive`, as a wizard step
+  between matches and conflicts. `MergeWizard.tsx` is 207 lines: add the step as its own
+  component.
+- **Matching:** `domain/entity-match.ts` (`matchStones`, `scorePair`, `tierOf`,
+  `pairPeople`, `personNameSim`; thresholds `LIKELY_SCORE` 0.75 / `POSSIBLE_SCORE` 0.5;
+  likely also needs identity evidence ≥ 0.75). `domain/cemetery-match.ts`
+  (`suggestCemeteries`, `knownCemetery`). `domain/names/jaro-winkler.ts`.
+- **#67 merge e2e:** `src/data/test/survey.ts` (`survey(store, name, which, typo)`) builds
+  overlapping one-row surveys; `MergeWizard.test.tsx` drives the wizard in jsdom and shows
+  the button and test-id names (`merge-summary`, `merge-match`, `merge-conflict`). The
+  e2e `importFile` helper waits for an "Imported" toast; a merge toast says "Merged into …".
+- Not built (plan §12.3 "as built"): manual section/row mapping; matching loose index
+  records across ids.
 
 Notes for WP12+ (from WP11, plan §11, §13.1, §20.3):
 
@@ -267,3 +285,4 @@ One line per session: date · WP · what was done · what's left (if anything).
 - 2026-11-26 · WP11 · Duplicate review: alike people (Soundex blocks, compatible dates) and stones <1 m with alike text, review only (#57). CSV/GeoJSON/KML exports on a new Export and print page (#58). Printable booklet: title, SVG plan maps, A–Z index, row listings with thumbnails, convention, contributors, license (#59). Bulk photo import ordered/placed by EXIF, optional grouping and row, one undo step; 121-photo e2e (#60). 873 unit + 90 e2e (all 3 projects) green. M5 complete; WP12 blocked on the M5 check-in.
 - 2026-11-27 · CI fix · CI had been red since WP10 (WebKit only), so nothing deployed. Blocked the service worker in e2e, 2 CI workers and longer WebKit timeouts, HTML report + traces uploaded on failure, cemetery header kept to two lines on phones, row-drawing card compacted, "Importing…" status on photo import, 5 s Testing Library waits. Plan §2.1.1 and CLAUDE.md now require green CI. CI green (91 e2e, no retries) and deployed.
 - 2026-11-28 · M5 check-in · Owner deferred the M5 checks (#55, #57–#60 items, #32–#34 device checks) and unblocked WP12. The checks are still open.
+- 2026-11-28 · WP12 · Share packets: changes since the last share (per recipient) or a date, thumbnails unless full photos asked, on Export and print (#61). Merge wizard: cemetery confirm → summary → matches (side by side, Accept all likely) → conflicts (mine/theirs) → one undoable merge group (#62). Cross-ID stone matching by distance/row/Jaro–Winkler+phonetic/dates/pHash, tested on synthetic overlapping surveys (#63). Cemetery suggestions by name and < 1 km, ids aliased so the next file merges automatically (#64). 898 unit + 61 Chromium e2e green.
