@@ -3,8 +3,18 @@ import type { Store } from '../store';
 
 const NAMES = ['Root', 'Whitcomb', 'Pettigrew', 'Lovejoy', 'Hapgood', 'Spaulding'];
 
-/** A cemetery with one row; stone i is 2.5 m east of stone i−1. */
-export async function survey(store: Store, name: string, which: number[], typo = false) {
+/**
+ * A cemetery with one row; stone i is 2.5 m east of stone i−1. `typo` misspells one name and
+ * moves every stone 0.8 m east; `offset` (east, north metres) moves them further, like a
+ * second phone whose GPS is off.
+ */
+export async function survey(
+  store: Store,
+  name: string,
+  which: number[],
+  typo = false,
+  offset: [number, number] = [0, 0],
+) {
   const cem = await store.cemeteries.create({
     name,
     location: { lng: -72.5, lat: 43.6 },
@@ -19,8 +29,8 @@ export async function survey(store: Store, name: string, which: number[], typo =
       cemeteryId: cem.id,
       kind: 'headstone',
       position: {
-        lng: -72.5 + (i * 2.5 + (typo ? 0.8 : 0)) / 80_000,
-        lat: 43.6,
+        lng: -72.5 + (i * 2.5 + (typo ? 0.8 : 0) + offset[0]) / 80_000,
+        lat: 43.6 + offset[1] / 111_000,
         accuracyM: 3,
         source: 'gps',
       },

@@ -8,7 +8,7 @@ msgstr ""
 "Language: en\n"
 
 #. placeholder {0}: pending.archive.cemetery.name
-#: src/features/merge/MergeWizard.tsx:130
+#: src/features/merge/MergeWizard.tsx:149
 msgid "“{0}” looks like a cemetery you already have. Is it the same one?"
 msgstr "“{0}” looks like a cemetery you already have. Is it the same one?"
 
@@ -57,7 +57,7 @@ msgid "{0, plural, one {# change} other {# changes}}"
 msgstr "{0, plural, one {# change} other {# changes}}"
 
 #. placeholder {0}: s.conflicts
-#: src/features/merge/MergeWizard.tsx:191
+#: src/features/merge/MergeWizard.tsx:215
 msgid "{0, plural, one {# conflict} other {# conflicts}}"
 msgstr "{0, plural, one {# conflict} other {# conflicts}}"
 
@@ -77,7 +77,7 @@ msgid "{0, plural, one {# month} other {# months}}"
 msgstr "{0, plural, one {# month} other {# months}}"
 
 #. placeholder {0}: s.newStones
-#: src/features/merge/MergeWizard.tsx:163
+#: src/features/merge/MergeWizard.tsx:182
 msgid "{0, plural, one {# new stone} other {# new stones}}"
 msgstr "{0, plural, one {# new stone} other {# new stones}}"
 
@@ -97,12 +97,12 @@ msgid "{0, plural, one {# place} other {# places}}"
 msgstr "{0, plural, one {# place} other {# places}}"
 
 #. placeholder {0}: s.possible
-#: src/features/merge/MergeWizard.tsx:177
+#: src/features/merge/MergeWizard.tsx:196
 msgid "{0, plural, one {# possible match} other {# possible matches}}"
 msgstr "{0, plural, one {# possible match} other {# possible matches}}"
 
 #. placeholder {0}: s.known
-#: src/features/merge/MergeWizard.tsx:183
+#: src/features/merge/MergeWizard.tsx:202
 msgid "{0, plural, one {# record you both have, brought up to date} other {# records you both have, brought up to date}}"
 msgstr "{0, plural, one {# record you both have, brought up to date} other {# records you both have, brought up to date}}"
 
@@ -132,7 +132,7 @@ msgid "{0, plural, one {# stone is not backed up} other {# stones are not backed
 msgstr "{0, plural, one {# stone is not backed up} other {# stones are not backed up}}"
 
 #. placeholder {0}: s.likely
-#: src/features/merge/MergeWizard.tsx:168
+#: src/features/merge/MergeWizard.tsx:187
 msgid "{0, plural, one {# stone likely recorded by both of you} other {# stones likely recorded by both of you}}"
 msgstr "{0, plural, one {# stone likely recorded by both of you} other {# stones likely recorded by both of you}}"
 
@@ -171,7 +171,7 @@ msgid "{0}"
 msgstr "{0}"
 
 #. placeholder {0}: accepted.size
-#: src/features/merge/MergeWizard.tsx:172
+#: src/features/merge/MergeWizard.tsx:191
 msgid "{0} accepted"
 msgstr "{0} accepted"
 
@@ -188,7 +188,7 @@ msgstr "{0} m apart"
 #. placeholder {0}: Math.round(c.distanceM)
 #. placeholder {0}: i18n.number(Math.round(sg.distanceKm * 1000))
 #: src/features/cemeteries/create/PlaceFinder.tsx:108
-#: src/features/merge/MergeWizard.tsx:149
+#: src/features/merge/MergeWizard.tsx:168
 msgid "{0} m away"
 msgstr "{0} m away"
 
@@ -201,7 +201,7 @@ msgstr "{0} m. Tap to add a bend, or drag a point to adjust."
 #. placeholder {1}: r.updated
 #. placeholder {2}: r.unchanged
 #: src/features/cemeteries/ImportButton.tsx:53
-#: src/features/merge/MergeWizard.tsx:59
+#: src/features/merge/MergeWizard.tsx:73
 msgid "{0} new, {1} updated, {2} unchanged."
 msgstr "{0} new, {1} updated, {2} unchanged."
 
@@ -426,6 +426,10 @@ msgstr "About this record"
 msgid "Accept all likely ({0})"
 msgstr "Accept all likely ({0})"
 
+#: src/features/merge/AlignReview.tsx:30
+msgid "Accept at least two matched stones with positions to line their map up with yours."
+msgstr "Accept at least two matched stones with positions to line their map up with yours."
+
 #: src/features/merge/describe.ts:14
 msgid "Access notes"
 msgstr "Access notes"
@@ -442,7 +446,7 @@ msgstr "Add a plat map or drone image"
 msgid "Add another person"
 msgstr "Add another person"
 
-#: src/features/merge/MergeWizard.tsx:97
+#: src/features/merge/MergeWizard.tsx:111
 msgid "Add as a new cemetery"
 msgstr "Add as a new cemetery"
 
@@ -621,7 +625,7 @@ msgstr "Back to Export and print"
 msgid "Back to its row position"
 msgstr "Back to its row position"
 
-#: src/features/merge/MergeWizard.tsx:78
+#: src/features/merge/MergeWizard.tsx:92
 msgid "Back to summary"
 msgstr "Back to summary"
 
@@ -936,11 +940,11 @@ msgid "Column {column}"
 msgstr "Column {column}"
 
 #. placeholder {0}: pending.fileName
-#: src/features/merge/MergeWizard.tsx:88
+#: src/features/merge/MergeWizard.tsx:102
 msgid "Combine {0}"
 msgstr "Combine {0}"
 
-#: src/features/merge/MergeWizard.tsx:158
+#: src/features/merge/MergeWizard.tsx:177
 msgid "Comparing…"
 msgstr "Comparing…"
 
@@ -991,7 +995,7 @@ msgid "Could not import {0}"
 msgstr "Could not import {0}"
 
 #. placeholder {0}: pending.fileName
-#: src/features/merge/MergeWizard.tsx:67
+#: src/features/merge/MergeWizard.tsx:81
 msgid "Could not merge {0}"
 msgstr "Could not merge {0}"
 
@@ -1396,6 +1400,14 @@ msgstr "Field checklist"
 msgid "Fieldstone"
 msgstr "Fieldstone"
 
+#: src/features/merge/AlignReview.tsx:117
+msgid "Filled: your stones. Rings: theirs, as recorded."
+msgstr "Filled: your stones. Rings: theirs, as recorded."
+
+#: src/features/merge/AlignReview.tsx:115
+msgid "Filled: your stones. Rings: theirs, lined up."
+msgstr "Filled: your stones. Rings: theirs, lined up."
+
 #: src/features/people/PeopleFiltersPanel.tsx:50
 msgid "Filters"
 msgstr "Filters"
@@ -1682,7 +1694,7 @@ msgstr "Imported"
 #. placeholder {0}: file.name
 #. placeholder {0}: pending.fileName
 #: src/features/cemeteries/ImportButton.tsx:52
-#: src/features/merge/MergeWizard.tsx:58
+#: src/features/merge/MergeWizard.tsx:72
 #: src/features/people/index-import/IndexImport.tsx:100
 msgid "Imported {0}"
 msgstr "Imported {0}"
@@ -1855,6 +1867,10 @@ msgstr "Likely the same"
 msgid "Limestone"
 msgstr "Limestone"
 
+#: src/features/merge/AlignReview.tsx:65
+msgid "Line their positions up with mine"
+msgstr "Line their positions up with mine"
+
 #: src/features/people/LinkPersonDialog.tsx:52
 msgid "Link {who} to…"
 msgstr "Link {who} to…"
@@ -2003,7 +2019,7 @@ msgstr "Matched {0}"
 msgid "Matched records"
 msgstr "Matched records"
 
-#: src/features/merge/MergeWizard.tsx:196
+#: src/features/merge/MergeWizard.tsx:220
 msgid "Matches you don’t accept are added as new stones."
 msgstr "Matches you don’t accept are added as new stones."
 
@@ -2014,7 +2030,7 @@ msgstr "Matches you don’t accept are added as new stones."
 msgid "Material"
 msgstr "Material"
 
-#: src/features/merge/MergeWizard.tsx:119
+#: src/features/merge/MergeWizard.tsx:138
 msgid "Merge"
 msgstr "Merge"
 
@@ -2022,11 +2038,11 @@ msgstr "Merge"
 msgid "Merged"
 msgstr "Merged"
 
-#: src/features/merge/MergeWizard.tsx:58
+#: src/features/merge/MergeWizard.tsx:72
 msgid "Merged into {name}"
 msgstr "Merged into {name}"
 
-#: src/features/merge/MergeWizard.tsx:119
+#: src/features/merge/MergeWizard.tsx:138
 msgid "Merging…"
 msgstr "Merging…"
 
@@ -2433,6 +2449,10 @@ msgstr "Offline map: no imagery chosen."
 #: src/features/cemeteries/setup/RowItem.tsx:53
 msgid "on map"
 msgstr "on map"
+
+#: src/features/merge/AlignReview.tsx:43
+msgid "On the {n} stones you both recorded, their positions are {before} m from yours. Lined up, they are {after} m apart."
+msgstr "On the {n} stones you both recorded, their positions are {before} m from yours. Lined up, they are {after} m apart."
 
 #. placeholder {0}: fmt(err)
 #: src/features/overlays/OverlaysPanel.tsx:66
@@ -2912,11 +2932,15 @@ msgstr "Reset"
 msgid "Reverse direction"
 msgstr "Reverse direction"
 
-#: src/features/merge/MergeWizard.tsx:115
+#: src/features/merge/MergeWizard.tsx:129
+msgid "Review alignment"
+msgstr "Review alignment"
+
+#: src/features/merge/MergeWizard.tsx:134
 msgid "Review conflicts"
 msgstr "Review conflicts"
 
-#: src/features/merge/MergeWizard.tsx:110
+#: src/features/merge/MergeWizard.tsx:124
 msgid "Review matches"
 msgstr "Review matches"
 
@@ -3064,7 +3088,7 @@ msgstr "Rows without a section"
 msgid "S"
 msgstr "S"
 
-#: src/features/merge/MergeWizard.tsx:103
+#: src/features/merge/MergeWizard.tsx:117
 msgid "Same cemetery"
 msgstr "Same cemetery"
 
@@ -3446,6 +3470,10 @@ msgstr "Stones row by row"
 msgid "Stones to revisit"
 msgstr "Stones to revisit"
 
+#: src/features/merge/AlignReview.tsx:56
+msgid "Stones you both have keep your position."
+msgstr "Stones you both have keep your position."
+
 #: src/features/settings/StoragePanel.tsx:38
 msgid "Storage"
 msgstr "Storage"
@@ -3619,6 +3647,19 @@ msgstr "the v1 grid"
 msgid "The WMS service address, without GetMap parameters"
 msgstr "The WMS service address, without GetMap parameters"
 
+#. placeholder {0}: i18n.number(alignment.beforeM, { maximumFractionDigits: 1 })
+#: src/features/merge/MergeWizard.tsx:210
+msgid "Their positions will be lined up with yours ({0} m off)."
+msgstr "Their positions will be lined up with yours ({0} m off)."
+
+#: src/features/merge/AlignReview.tsx:97
+msgid "Their stones after lining up"
+msgstr "Their stones after lining up"
+
+#: src/features/merge/AlignReview.tsx:97
+msgid "Their stones as recorded"
+msgstr "Their stones as recorded"
+
 #: src/features/merge/ConflictReview.tsx:56
 msgid "Theirs:"
 msgstr "Theirs:"
@@ -3743,6 +3784,12 @@ msgstr "Turn left"
 msgid "Turn right"
 msgstr "Turn right"
 
+#. placeholder {0}: m(alignment.rotationDeg)
+#. placeholder {1}: i18n.number(alignment.scale, { maximumFractionDigits: 3 })
+#: src/features/merge/AlignReview.tsx:55
+msgid "Turned {0}°, scaled ×{1}."
+msgstr "Turned {0}°, scaled ×{1}."
+
 #: src/features/capture/walk/QuickTray.tsx:29
 #: src/features/map/CustomSourceForm.tsx:55
 #: src/features/stones/detail/AttributesSection.tsx:22
@@ -3771,7 +3818,7 @@ msgstr "Uncertain position"
 #: src/features/cemeteries/ImportButton.tsx:54
 #: src/features/cemeteries/setup/RowItem.tsx:34
 #: src/features/cemeteries/setup/SectionBlock.tsx:37
-#: src/features/merge/MergeWizard.tsx:60
+#: src/features/merge/MergeWizard.tsx:74
 #: src/features/overlays/GridActions.tsx:17
 #: src/features/overlays/GridPinWorkspace.tsx:33
 #: src/features/overlays/ImagePinWorkspace.tsx:36
@@ -3931,7 +3978,7 @@ msgid "War of 1812"
 msgstr "War of 1812"
 
 #: src/features/cemeteries/ImportButton.tsx:56
-#: src/features/merge/MergeWizard.tsx:62
+#: src/features/merge/MergeWizard.tsx:76
 msgid "Warning"
 msgstr "Warning"
 
@@ -4042,6 +4089,10 @@ msgstr "Your backup is ready"
 #: src/app/StoreGate.tsx:52
 msgid "Your data could not be opened"
 msgstr "Your data could not be opened"
+
+#: src/features/merge/AlignReview.tsx:50
+msgid "Your maps already agree, so lining them up isn’t needed."
+msgstr "Your maps already agree, so lining them up isn’t needed."
 
 #: src/features/settings/ContributorForm.tsx:34
 msgid "Your name"

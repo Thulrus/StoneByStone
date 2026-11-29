@@ -1253,6 +1253,14 @@ from incoming → local; show residuals and a before/after preview; apply to all
 positions not already matched (`source: 'aligned'`). Optional; skipped when residuals
 suggest no systematic offset.
 
+As built (WP13): control pairs are the accepted matches plus incoming stones known by alias,
+each with a position on both sides. The fit falls back to rigid when the scale is more than
+5 % from 1. It is suggested (and on by default) when the pairs are ≥ 1 m apart (RMS) and the
+fit at least halves that. Matched stones keep the local position; moved positions, and kept
+ones whose incoming stamp was newer, get a fresh local stamp so a re-import of the same file
+changes nothing. New sections', rows' and features' geometry is moved too; records known by
+the same id are left alone.
+
 ### 21.5 Cemetery matching
 
 If the incoming cemetery ID is unknown, suggest local cemeteries by name similarity and

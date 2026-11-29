@@ -1,13 +1,15 @@
 import { Plural, Trans, useLingui } from '@lingui/react/macro';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useStore } from '../../app/store-context';
 import type { Cemetery, CemeterySuggestion, ID } from '../../domain';
 import type { Archive, Binaries } from '../../data/format/archive';
+import { alignmentPairs, fitAlignment } from '../../data/merge/align';
 import type { Side } from '../../data/merge/keys';
 import type { MergePlan } from '../../data/merge/plan';
 import { Button } from '../../ui/Button';
 import { Dialog } from '../../ui/Dialog';
 import { toast } from '../../ui/toast-store';
+import { AlignReview } from './AlignReview';
 import { ConflictReview } from './ConflictReview';
 import { MatchReview } from './MatchReview';
 
@@ -22,10 +24,11 @@ export interface PendingMerge {
   plan?: MergePlan | undefined;
 }
 
-type Step = 'cemetery' | 'summary' | 'matches' | 'conflicts';
+type Step = 'cemetery' | 'summary' | 'matches' | 'align' | 'conflicts';
 
 /**
- * The merge wizard (plan §12.3): which cemetery → summary → matches → conflicts → apply.
+ * The merge wizard (plan §12.3): which cemetery → summary → matches → alignment (§21.4) →
+ * conflicts → apply.
  * The merge is one undoable step and is logged in history.
  */
 export function MergeWizard({ pending, onDone }: { pending: PendingMerge; onDone: () => void }) {
@@ -39,6 +42,13 @@ export function MergeWizard({ pending, onDone }: { pending: PendingMerge; onDone
   const [accepted, setAccepted] = useState<Set<ID>>(new Set());
   const [keep, setKeep] = useState<Map<string, Side>>(new Map());
   const [busy, setBusy] = useState(false);
+  /** The user's choice; until they make one, alignment is on when it is suggested. */
+  const [alignChoice, setAlignChoice] = useState<boolean>();
+  const alignment = useMemo(
+    () => (plan?.target ? fitAlignment(alignmentPairs(plan, accepted)) : undefined),
+    [plan, accepted],
+  );
+  const alignOn = alignment !== undefined && (alignChoice ?? alignment.suggested);
 
   const load = async (id: ID | undefined) => {
     const { planMerge } = await import('../../data/merge/plan');
@@ -52,7 +62,11 @@ export function MergeWizard({ pending, onDone }: { pending: PendingMerge; onDone
     setBusy(true);
     try {
       const { applyMerge } = await import('../../data/merge/apply');
-      const r = await applyMerge(store, p, { accepted, keep });
+      const r = await applyMerge(store, p, {
+        accepted,
+        keep,
+        alignment: alignOn ? alignment : undefined,
+      });
       const name = p.target?.name ?? pending.archive.cemetery.name;
       toast({
         title: p.target ? t`Merged into ${name}` : t`Imported ${pending.fileName}`,
@@ -108,6 +122,11 @@ export function MergeWizard({ pending, onDone }: { pending: PendingMerge; onDone
             {matchCount > 0 ? (
               <Button variant="secondary" onClick={() => setStep('matches')}>
                 <Trans>Review matches</Trans>
+              </Button>
+            ) : null}
+            {matchCount > 0 || alignment ? (
+              <Button variant="secondary" onClick={() => setStep('align')}>
+                <Trans>Review alignment</Trans>
               </Button>
             ) : null}
             {s && s.conflicts > 0 ? (
@@ -186,6 +205,11 @@ export function MergeWizard({ pending, onDone }: { pending: PendingMerge; onDone
               />
             </li>
           ) : null}
+          {alignOn ? (
+            <li>
+              {t`Their positions will be lined up with yours (${i18n.number(alignment.beforeM, { maximumFractionDigits: 1 })} m off).`}
+            </li>
+          ) : null}
           {s.conflicts > 0 ? (
             <li>
               <Plural value={s.conflicts} one="# conflict" other="# conflicts" />
@@ -199,6 +223,8 @@ export function MergeWizard({ pending, onDone }: { pending: PendingMerge; onDone
         </ul>
       ) : step === 'matches' ? (
         <MatchReview plan={plan} accepted={accepted} onChange={setAccepted} />
+      ) : step === 'align' ? (
+        <AlignReview plan={plan} alignment={alignment} on={alignOn} onChange={setAlignChoice} />
       ) : (
         <ConflictReview plan={plan} keep={keep} onChange={setKeep} />
       )}

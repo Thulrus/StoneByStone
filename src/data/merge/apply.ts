@@ -12,6 +12,7 @@ import type { Store } from '../store';
 import type { MergePlan, RecordConflicts } from './plan';
 import { conflictKey, type Side } from './keys';
 import { remapArchive, remapBinaries } from './remap';
+import { alignArchive, newestStamp, type Alignment } from './align';
 
 export { conflictKey, type Side } from './keys';
 
@@ -20,6 +21,8 @@ export interface MergeDecisions {
   accepted: ReadonlySet<ID>;
   /** `conflictKey(...)` → the side to keep, where the user chose. */
   keep?: ReadonlyMap<string, Side>;
+  /** Move their positions onto ours (§21.4), from `fitAlignment`. */
+  alignment?: Alignment | undefined;
 }
 
 /** The plan's id map plus the accepted matches and the people and photos on them. */
@@ -52,7 +55,15 @@ export async function applyMerge(
   const { archive, target } = plan;
   const targetId = target?.id ?? archive.cemetery.id;
   const map = finalIdMap(plan, decisions.accepted);
-  const remapped = remapArchive(archive, map, targetId);
+  let incoming = archive;
+  if (decisions.alignment && target) {
+    const clock = store.device.clock;
+    const newest = newestStamp(archive);
+    if (newest !== undefined) clock.receive(newest);
+    const stamp = { hlc: clock.now(), by: store.device.contributorId };
+    incoming = alignArchive(archive, decisions.alignment, plan, map, stamp);
+  }
+  const remapped = remapArchive(incoming, map, targetId);
   const binaries = remapBinaries(plan.binaries, map);
   const name = target?.name ?? archive.cemetery.name;
 

@@ -68,6 +68,10 @@ export interface MergePlan {
   /** Local people and photos per stone, for pairing people of accepted matches. */
   localPeople: ReadonlyMap<ID, readonly Person[]>;
   localPhotos: ReadonlyMap<ID, readonly Photo[]>;
+  /** Every local record id in the target cemetery (any table). */
+  localIds: ReadonlySet<ID>;
+  /** Local stones by id, for alignment (§21.4). */
+  localStones: ReadonlyMap<ID, Monument>;
 }
 
 const fold = (s: string | undefined) =>
@@ -171,6 +175,8 @@ export async function planMerge(
     },
     localPeople: new Map(),
     localPhotos: new Map(),
+    localIds: new Set(),
+    localStones: new Map(),
   };
   if (!target) return empty;
 
@@ -293,5 +299,7 @@ export async function planMerge(
     },
     localPeople,
     localPhotos,
+    localIds: new Set(localById.keys()),
+    localStones: byId(monuments),
   };
 }
