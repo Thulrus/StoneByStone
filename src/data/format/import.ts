@@ -1,6 +1,7 @@
 /**
  * Apply a v2 archive to the store: every record is merged by id (§21.2), the whole import is
- * one history group and one undo step. Cross-ID matching (M6) is not done here.
+ * one history group and one undo step. Cross-ID matching happens before this, in the merge
+ * plan (`data/merge/`), which rewrites the archive's ids and then calls this.
  */
 import type { ID, MergeableRecord } from '../../domain';
 import { toBlobRow } from '../blobs';
@@ -51,7 +52,16 @@ export async function importArchive(
   store: Store,
   archive: Archive,
   binaries: Binaries = emptyBinaries(),
-  { label = `Import ${archive.cemetery.name}` } = {},
+  {
+    label = `Import ${archive.cemetery.name}`,
+    op = 'import',
+    after,
+  }: {
+    label?: string;
+    op?: 'import' | 'merge';
+    /** More writes in the same group (one undo step), after the records are merged. */
+    after?: (ctx: OpContext) => Promise<void>;
+  } = {},
 ): Promise<ImportSummary> {
   const summary: ImportSummary = {
     cemeteryId: archive.cemetery.id,
@@ -76,7 +86,7 @@ export async function importArchive(
     rows(binaries.overlays),
   ]);
 
-  await store.group(label, 'import', async (ctx) => {
+  await store.group(label, op, async (ctx) => {
     const count = (r: 'created' | 'updated' | 'unchanged') => summary[r]++;
     for (const c of archive.data.contributors) {
       const existing = await store.db.contributors.get(c.id);
@@ -107,6 +117,7 @@ export async function importArchive(
       archive.cemetery,
       ...ORDER.flatMap((k) => archive.data[k] as MergeableRecord[]),
     ]);
+    if (after) await after(ctx);
   });
   return summary;
 }

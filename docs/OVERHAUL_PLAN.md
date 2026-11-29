@@ -700,6 +700,15 @@ someone else's partial data to make a more complete map."_
 Summary first ("142 new stones, 37 likely duplicates, 4 conflicts"), then focused review
 queues, then apply. Every merge is a single undoable operation and is logged in history.
 
+As built (WP12): Import sends a file to the wizard when its cemetery is here by id or alias,
+or when a local cemetery looks like it (§21.5; the user confirms or adds it as a new one).
+Sections and rows with the same name (and, for rows, the same section) are mapped
+automatically; there is no manual section/row mapping step yet. Matches are not accepted
+until the user ticks them or taps "Accept all likely". Conflicts default to the merge's own
+choice (the later write); the cemetery's contributor list is combined, never a conflict.
+People are paired only on accepted stones; loose index records (no stone) from two
+independent imports are not matched across ids.
+
 ### 12.4 Nearby sync (nice-to-have, unscheduled)
 
 **Not part of any milestone.** Think about it only once M0–M7 are done. The Share button

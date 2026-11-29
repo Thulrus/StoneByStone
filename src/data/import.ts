@@ -2,6 +2,8 @@
  * One entry point for importing a file (plan §20.3, §22.2): detects `.sbs` (zip),
  * `.sbs.json`, or a v1 `.cem.json` by content, not by file name.
  */
+import type { Archive, Binaries } from './format/archive';
+import { emptyBinaries } from './format/archive';
 import type { ImportSummary } from './format/import';
 import { importArchive } from './format/import';
 import { readSbsJson } from './format/parse';
@@ -41,6 +43,25 @@ export async function importFile(
       return { kind, ...(await importArchive(store, readSbsJson(await file.text()))) };
     case 'v1':
       return { kind, ...(await importV1(store, JSON.parse(await file.text()))) };
+    default:
+      throw new FormatError([
+        'this file is not a StoneByStone archive (.sbs, .sbs.json) or a v1 .cem.json file',
+      ]);
+  }
+}
+
+/** A parsed v2 file, before anything is written (for the merge flow, plan §12.3). */
+export async function readArchiveFile(
+  file: Blob,
+): Promise<{ kind: 'sbs' | 'sbs.json'; archive: Archive; binaries: Binaries } | { kind: 'v1' }> {
+  const kind = await detectFileKind(file);
+  switch (kind) {
+    case 'sbs':
+      return { kind, ...(await readSbs(file)) };
+    case 'sbs.json':
+      return { kind, archive: readSbsJson(await file.text()), binaries: emptyBinaries() };
+    case 'v1':
+      return { kind };
     default:
       throw new FormatError([
         'this file is not a StoneByStone archive (.sbs, .sbs.json) or a v1 .cem.json file',

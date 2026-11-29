@@ -7,6 +7,11 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
+#. placeholder {0}: pending.archive.cemetery.name
+#: src/features/merge/MergeWizard.tsx:130
+msgid "“{0}” looks like a cemetery you already have. Is it the same one?"
+msgstr "“{0}” looks like a cemetery you already have. Is it the same one?"
+
 #: src/features/transcribe/date-preview.ts:40
 msgid "\"inst.\" means this month and \"ult.\" last month: add the month and year if the stone gives them."
 msgstr "\"inst.\" means this month and \"ult.\" last month: add the month and year if the stone gives them."
@@ -51,6 +56,11 @@ msgstr "{0, plural, one {…and # more} other {…and # more}}"
 msgid "{0, plural, one {# change} other {# changes}}"
 msgstr "{0, plural, one {# change} other {# changes}}"
 
+#. placeholder {0}: s.conflicts
+#: src/features/merge/MergeWizard.tsx:191
+msgid "{0, plural, one {# conflict} other {# conflicts}}"
+msgstr "{0, plural, one {# conflict} other {# conflicts}}"
+
 #. placeholder {0}: age.d
 #: src/features/transcribe/date-preview.ts:101
 msgid "{0, plural, one {# day} other {# days}}"
@@ -66,6 +76,11 @@ msgstr "{0, plural, one {# is already in this cemetery and is skipped} other {# 
 msgid "{0, plural, one {# month} other {# months}}"
 msgstr "{0, plural, one {# month} other {# months}}"
 
+#. placeholder {0}: s.newStones
+#: src/features/merge/MergeWizard.tsx:163
+msgid "{0, plural, one {# new stone} other {# new stones}}"
+msgstr "{0, plural, one {# new stone} other {# new stones}}"
+
 #. placeholder {0}: status.unbacked
 #: src/features/share/BackupBanner.tsx:45
 msgid "{0, plural, one {# not backed up} other {# not backed up}}"
@@ -80,6 +95,16 @@ msgstr "{0, plural, one {# photo} other {# photos}}"
 #: src/features/cemeteries/create/PlaceFinder.tsx:123
 msgid "{0, plural, one {# place} other {# places}}"
 msgstr "{0, plural, one {# place} other {# places}}"
+
+#. placeholder {0}: s.possible
+#: src/features/merge/MergeWizard.tsx:177
+msgid "{0, plural, one {# possible match} other {# possible matches}}"
+msgstr "{0, plural, one {# possible match} other {# possible matches}}"
+
+#. placeholder {0}: s.known
+#: src/features/merge/MergeWizard.tsx:183
+msgid "{0, plural, one {# record you both have, brought up to date} other {# records you both have, brought up to date}}"
+msgstr "{0, plural, one {# record you both have, brought up to date} other {# records you both have, brought up to date}}"
 
 #. placeholder {0}: skipped.length
 #: src/features/people/index-import/PeoplePreview.tsx:58
@@ -105,6 +130,11 @@ msgstr "{0, plural, one {# stone captured} other {# stones captured}}"
 #: src/features/share/BackupBanner.tsx:17
 msgid "{0, plural, one {# stone is not backed up} other {# stones are not backed up}}"
 msgstr "{0, plural, one {# stone is not backed up} other {# stones are not backed up}}"
+
+#. placeholder {0}: s.likely
+#: src/features/merge/MergeWizard.tsx:168
+msgid "{0, plural, one {# stone likely recorded by both of you} other {# stones likely recorded by both of you}}"
+msgstr "{0, plural, one {# stone likely recorded by both of you} other {# stones likely recorded by both of you}}"
 
 #. placeholder {0}: counts.total
 #. placeholder {0}: progress.total
@@ -140,13 +170,25 @@ msgstr "{0, plural, one {Show more (# left)} other {Show more (# left)}}"
 msgid "{0}"
 msgstr "{0}"
 
+#. placeholder {0}: accepted.size
+#: src/features/merge/MergeWizard.tsx:172
+msgid "{0} accepted"
+msgstr "{0} accepted"
+
 #. placeholder {0}: f.name
 #: src/features/people/index-import/IndexImport.tsx:70
 msgid "{0} has no rows"
 msgstr "{0} has no rows"
 
+#. placeholder {0}: d.toFixed(1)
+#: src/features/merge/MatchReview.tsx:86
+msgid "{0} m apart"
+msgstr "{0} m apart"
+
 #. placeholder {0}: Math.round(c.distanceM)
+#. placeholder {0}: i18n.number(Math.round(sg.distanceKm * 1000))
 #: src/features/cemeteries/create/PlaceFinder.tsx:108
+#: src/features/merge/MergeWizard.tsx:149
 msgid "{0} m away"
 msgstr "{0} m away"
 
@@ -158,7 +200,8 @@ msgstr "{0} m. Tap to add a bend, or drag a point to adjust."
 #. placeholder {0}: r.created
 #. placeholder {1}: r.updated
 #. placeholder {2}: r.unchanged
-#: src/features/cemeteries/ImportButton.tsx:29
+#: src/features/cemeteries/ImportButton.tsx:53
+#: src/features/merge/MergeWizard.tsx:59
 msgid "{0} new, {1} updated, {2} unchanged."
 msgstr "{0} new, {1} updated, {2} unchanged."
 
@@ -378,6 +421,15 @@ msgstr "About this app"
 msgid "About this record"
 msgstr "About this record"
 
+#. placeholder {0}: likely.length
+#: src/features/merge/MatchReview.tsx:42
+msgid "Accept all likely ({0})"
+msgstr "Accept all likely ({0})"
+
+#: src/features/merge/describe.ts:14
+msgid "Access notes"
+msgstr "Access notes"
+
 #: src/features/map/ImageryPicker.tsx:104
 msgid "Add a custom source"
 msgstr "Add a custom source"
@@ -389,6 +441,10 @@ msgstr "Add a plat map or drone image"
 #: src/features/transcribe/TranscribeForm.tsx:245
 msgid "Add another person"
 msgstr "Add another person"
+
+#: src/features/merge/MergeWizard.tsx:97
+msgid "Add as a new cemetery"
+msgstr "Add as a new cemetery"
 
 #: src/features/stones/detail/PeopleSection.tsx:78
 msgid "Add person"
@@ -453,6 +509,7 @@ msgstr "After a letter or word you're unsure of (Ctrl+.)"
 msgid "After stone {0}"
 msgstr "After stone {0}"
 
+#: src/features/merge/describe.ts:36
 #: src/features/people/index-import/field-labels.ts:17
 #: src/features/transcribe/PersonFields.tsx:50
 msgid "Age"
@@ -564,6 +621,10 @@ msgstr "Back to Export and print"
 msgid "Back to its row position"
 msgstr "Back to its row position"
 
+#: src/features/merge/MergeWizard.tsx:78
+msgid "Back to summary"
+msgstr "Back to summary"
+
 #: src/features/transcribe/TranscribeView.tsx:150
 msgid "Back to the first stone"
 msgstr "Back to the first stone"
@@ -638,10 +699,15 @@ msgstr "Black point"
 msgid "Booklet"
 msgstr "Booklet"
 
+#: src/features/merge/describe.ts:33
 #: src/features/people/index-import/field-labels.ts:14
 #: src/features/transcribe/PersonFields.tsx:48
 msgid "Born"
 msgstr "Born"
+
+#: src/features/merge/describe.ts:12
+msgid "Boundary"
+msgstr "Boundary"
 
 #: src/features/cemeteries/create/PlaceFinder.tsx:110
 msgid "boundary available"
@@ -687,6 +753,7 @@ msgstr "Building"
 msgid "Built"
 msgstr "Built"
 
+#: src/features/merge/describe.ts:35
 #: src/features/people/index-import/field-labels.ts:16
 msgid "Buried"
 msgstr "Buried"
@@ -732,6 +799,10 @@ msgstr "Can't check:"
 msgid "Cancel"
 msgstr "Cancel"
 
+#: src/features/merge/describe.ts:26
+msgid "Carver"
+msgstr "Carver"
+
 #: src/features/transcribe/StoneFields.tsx:82
 msgid "Carver's signature"
 msgstr "Carver's signature"
@@ -753,6 +824,7 @@ msgstr "Cemeteries near me"
 msgid "Cemeteries on this device"
 msgstr "Cemeteries on this device"
 
+#: src/features/merge/describe.ts:45
 #: src/features/settings/StoragePanel.tsx:90
 msgid "Cemetery"
 msgstr "Cemetery"
@@ -863,6 +935,15 @@ msgstr "Column {0}"
 msgid "Column {column}"
 msgstr "Column {column}"
 
+#. placeholder {0}: pending.fileName
+#: src/features/merge/MergeWizard.tsx:88
+msgid "Combine {0}"
+msgstr "Combine {0}"
+
+#: src/features/merge/MergeWizard.tsx:158
+msgid "Comparing…"
+msgstr "Comparing…"
+
 #: src/features/booklet/BookletView.tsx:154
 msgid "Compiled with StoneByStone, {today}"
 msgstr "Compiled with StoneByStone, {today}"
@@ -872,6 +953,7 @@ msgid "Concrete"
 msgstr "Concrete"
 
 #: src/features/capture/walk/QuickTray.tsx:31
+#: src/features/merge/describe.ts:24
 #: src/features/stones/detail/AttributesSection.tsx:24
 msgid "Condition"
 msgstr "Condition"
@@ -893,6 +975,7 @@ msgid "Contrast"
 msgstr "Contrast"
 
 #: src/features/booklet/BookletView.tsx:192
+#: src/features/merge/describe.ts:17
 msgid "Contributors"
 msgstr "Contributors"
 
@@ -902,10 +985,15 @@ msgstr "Conventions"
 
 #. placeholder {0}: file.fileName
 #. placeholder {0}: file.name
-#: src/features/cemeteries/ImportButton.tsx:36
+#: src/features/cemeteries/ImportButton.tsx:60
 #: src/features/people/index-import/IndexImport.tsx:106
 msgid "Could not import {0}"
 msgstr "Could not import {0}"
+
+#. placeholder {0}: pending.fileName
+#: src/features/merge/MergeWizard.tsx:67
+msgid "Could not merge {0}"
+msgstr "Could not merge {0}"
 
 #: src/features/settings/AboutPanel.tsx:34
 msgid "Couldn't check for updates. Are you online?"
@@ -996,6 +1084,10 @@ msgstr "dataset alignment"
 msgid "Date"
 msgstr "Date"
 
+#: src/features/merge/MatchReview.tsx:87
+msgid "dates disagree"
+msgstr "dates disagree"
+
 #: src/features/people/index-import/ImportOptions.tsx:66
 msgid "Dates like 3/4/1890 mean"
 msgstr "Dates like 3/4/1890 mean"
@@ -1059,6 +1151,10 @@ msgstr "Deleted row {0}"
 msgid "Deleted section {0}. Its rows are now unsectioned."
 msgstr "Deleted section {0}. Its rows are now unsectioned."
 
+#: src/features/merge/describe.ts:13
+msgid "Description"
+msgstr "Description"
+
 #: src/features/capture/labels.ts:11
 #: src/features/transcribe/viewer/FilterControls.tsx:120
 msgid "Detail"
@@ -1077,6 +1173,7 @@ msgstr "Details"
 msgid "Diagram"
 msgstr "Diagram"
 
+#: src/features/merge/describe.ts:34
 #: src/features/people/index-import/field-labels.ts:15
 #: src/features/transcribe/PersonFields.tsx:49
 msgid "Died"
@@ -1183,6 +1280,10 @@ msgstr "e.g. County historical society"
 msgid "e.g. Smith, Wm Peck, blacksmith"
 msgstr "e.g. Smith, Wm Peck, blacksmith"
 
+#: src/features/merge/MatchReview.tsx:31
+msgid "Each pair may be one stone recorded by both of you. Accepted pairs become one stone; the rest are added as new stones."
+msgstr "Each pair may be one stone recorded by both of you. Accepted pairs become one stone; the rest are added as new stones."
+
 #: src/features/stones/detail/AttributesSection.tsx:73
 msgid "Earlier"
 msgstr "Earlier"
@@ -1228,6 +1329,7 @@ msgstr "Enter in a one-line field: save & next. Ctrl+Enter: add another person. 
 msgid "Enter the WMS layer name."
 msgstr "Enter the WMS layer name."
 
+#: src/features/merge/describe.ts:28
 #: src/features/transcribe/TranscribeForm.tsx:216
 msgid "Epitaph"
 msgstr "Epitaph"
@@ -1323,6 +1425,7 @@ msgid "Flag holder"
 msgstr "Flag holder"
 
 #: src/features/capture/walk/QuickTray.tsx:32
+#: src/features/merge/describe.ts:30
 #: src/features/progress/RevisitChecklist.tsx:45
 #: src/features/stones/detail/AttributesSection.tsx:25
 msgid "Flags"
@@ -1544,7 +1647,7 @@ msgstr "Illegible"
 msgid "Imagery"
 msgstr "Imagery"
 
-#: src/features/cemeteries/ImportButton.tsx:59
+#: src/features/cemeteries/ImportButton.tsx:83
 msgid "Import"
 msgstr "Import"
 
@@ -1577,12 +1680,14 @@ msgstr "Imported"
 
 #. placeholder {0}: file.fileName
 #. placeholder {0}: file.name
-#: src/features/cemeteries/ImportButton.tsx:28
+#. placeholder {0}: pending.fileName
+#: src/features/cemeteries/ImportButton.tsx:52
+#: src/features/merge/MergeWizard.tsx:58
 #: src/features/people/index-import/IndexImport.tsx:100
 msgid "Imported {0}"
 msgstr "Imported {0}"
 
-#: src/features/cemeteries/ImportButton.tsx:59
+#: src/features/cemeteries/ImportButton.tsx:83
 #: src/features/photo-import/PhotoImportView.tsx:197
 msgid "Importing…"
 msgstr "Importing…"
@@ -1591,6 +1696,10 @@ msgstr "Importing…"
 msgid "In Safari, tap the Share button, then “Add to Home Screen”. Your survey data is only safe from automatic clean-up once the app is on your home screen."
 msgstr "In Safari, tap the Share button, then “Add to Home Screen”. Your survey data is only safe from automatic clean-up once the app is on your home screen."
 
+#: src/features/merge/MatchReview.tsx:100
+msgid "In the file"
+msgstr "In the file"
+
 #: src/features/capture/Camera.tsx:109
 msgid "In-app camera"
 msgstr "In-app camera"
@@ -1598,6 +1707,10 @@ msgstr "In-app camera"
 #: src/features/booklet/BookletView.tsx:172
 msgid "Index of names"
 msgstr "Index of names"
+
+#: src/features/merge/describe.ts:27
+msgid "Inscription"
+msgstr "Inscription"
 
 #: src/features/transcribe/TranscribeForm.tsx:184
 msgid "Inscription, as carved"
@@ -1651,9 +1764,17 @@ msgstr "Keep my data"
 msgid "Kept as typed."
 msgstr "Kept as typed."
 
+#: src/features/merge/describe.ts:20
+msgid "Kind"
+msgstr "Kind"
+
 #: src/features/transcribe/MilitaryFields.tsx:63
 msgid "Korean War"
 msgstr "Korean War"
+
+#: src/features/merge/describe.ts:18
+msgid "Label"
+msgstr "Label"
 
 #: src/features/stones/attribute-labels.ts:89
 msgid "Lamb"
@@ -1706,6 +1827,7 @@ msgid "Letters or words that can't be read (Ctrl+I)"
 msgstr "Letters or words that can't be read (Ctrl+I)"
 
 #: src/features/booklet/BookletView.tsx:200
+#: src/features/merge/describe.ts:15
 msgid "License"
 msgstr "License"
 
@@ -1724,6 +1846,10 @@ msgstr "Light from (degrees)"
 #: src/features/people/match/RecordCard.tsx:59
 msgid "Likely stones for {name}"
 msgstr "Likely stones for {name}"
+
+#: src/features/merge/MatchReview.tsx:82
+msgid "Likely the same"
+msgstr "Likely the same"
 
 #: src/features/stones/attribute-labels.ts:36
 msgid "Limestone"
@@ -1760,6 +1886,10 @@ msgstr "Local contrast"
 #: src/features/stones/labels.ts:6
 msgid "Located"
 msgstr "Located"
+
+#: src/features/merge/describe.ts:11
+msgid "Location"
+msgstr "Location"
 
 #: src/features/people/match/RecordCard.tsx:51
 msgid "Look for a stone again"
@@ -1798,6 +1928,10 @@ msgstr "Map"
 #: src/features/map/ImageryPicker.tsx:49
 msgid "Map background for this cemetery"
 msgstr "Map background for this cemetery"
+
+#: src/features/merge/describe.ts:50
+msgid "Map feature"
+msgstr "Map feature"
 
 #: src/features/cemeteries/FieldChecklist.tsx:136
 msgid "Map not saved for offline yet. Use \"Download for offline\" below."
@@ -1869,15 +2003,32 @@ msgstr "Matched {0}"
 msgid "Matched records"
 msgstr "Matched records"
 
+#: src/features/merge/MergeWizard.tsx:196
+msgid "Matches you don’t accept are added as new stones."
+msgstr "Matches you don’t accept are added as new stones."
+
 #: src/features/capture/walk/QuickTray.tsx:30
+#: src/features/merge/describe.ts:23
 #: src/features/people/PeopleFiltersPanel.tsx:122
 #: src/features/stones/detail/AttributesSection.tsx:23
 msgid "Material"
 msgstr "Material"
 
+#: src/features/merge/MergeWizard.tsx:119
+msgid "Merge"
+msgstr "Merge"
+
 #: src/features/stones/detail/labels.ts:21
 msgid "Merged"
 msgstr "Merged"
+
+#: src/features/merge/MergeWizard.tsx:58
+msgid "Merged into {name}"
+msgstr "Merged into {name}"
+
+#: src/features/merge/MergeWizard.tsx:119
+msgid "Merging…"
+msgstr "Merging…"
 
 #: src/features/settings/CemeteryDefaultsForm.tsx:30
 msgid "Metres"
@@ -1891,10 +2042,18 @@ msgstr "Mexican–American War"
 msgid "Middle name(s)"
 msgstr "Middle name(s)"
 
+#: src/features/merge/describe.ts:38
+msgid "Military"
+msgstr "Military"
+
 #: src/features/people/index-import/field-labels.ts:23
 #: src/features/transcribe/MilitaryFields.tsx:26
 msgid "Military service"
 msgstr "Military service"
+
+#: src/features/merge/ConflictReview.tsx:56
+msgid "Mine:"
+msgstr "Mine:"
 
 #: src/features/stones/attribute-labels.ts:56
 msgid "Missing"
@@ -1962,6 +2121,7 @@ msgstr "N"
 #: src/features/cemeteries/create/NewCemeteryPage.tsx:80
 #: src/features/cemeteries/WelcomeCard.tsx:42
 #: src/features/map/CustomSourceForm.tsx:64
+#: src/features/merge/describe.ts:9
 #: src/features/settings/ContributorForm.tsx:37
 msgid "Name"
 msgstr "Name"
@@ -2138,6 +2298,10 @@ msgstr "No stones look like duplicates."
 msgid "No stones yet"
 msgstr "No stones yet"
 
+#: src/features/merge/MatchReview.tsx:155
+msgid "No text"
+msgstr "No text"
+
 #: src/features/photo-import/PhotoImportView.tsx:169
 msgid "No: every photo is a different stone"
 msgstr "No: every photo is a different stone"
@@ -2187,6 +2351,7 @@ msgstr "not tagged as a cemetery"
 msgid "Not transcribed"
 msgstr "Not transcribed"
 
+#: src/features/merge/describe.ts:32
 #: src/features/people/index-import/field-labels.ts:25
 #: src/features/progress/RevisitChecklist.tsx:45
 msgid "Notes"
@@ -2274,6 +2439,10 @@ msgstr "on map"
 msgid "On the map, average error {0} m"
 msgstr "On the map, average error {0} m"
 
+#: src/features/merge/MatchReview.tsx:101
+msgid "On this device"
+msgstr "On this device"
+
 #: src/features/people/match/RecordCard.tsx:136
 msgid "On this stone"
 msgstr "On this stone"
@@ -2319,6 +2488,10 @@ msgstr "Original size (largest files)"
 #: src/features/stones/attribute-labels.ts:42
 msgid "Other"
 msgstr "Other"
+
+#: src/features/merge/describe.ts:10
+msgid "Other names"
+msgstr "Other names"
 
 #: src/features/people/relation-labels.ts:11
 msgid "Other relation"
@@ -2369,6 +2542,10 @@ msgstr "People or stones recorded twice"
 msgid "person"
 msgstr "person"
 
+#: src/features/merge/describe.ts:49
+msgid "Person"
+msgstr "Person"
+
 #: src/features/stones/detail/PeopleSection.tsx:26
 #: src/features/transcribe/PersonFields.tsx:39
 msgid "Person {n}"
@@ -2385,6 +2562,10 @@ msgstr "Phone camera"
 #: src/features/stones/detail/HistorySection.tsx:25
 msgid "photo"
 msgstr "photo"
+
+#: src/features/merge/MatchReview.tsx:151
+msgid "Photo"
+msgstr "Photo"
 
 #: src/features/capture/useSavePhoto.ts:56
 #: src/features/capture/walk/WalkCamera.tsx:93
@@ -2446,6 +2627,14 @@ msgstr "Pin {name} to the map"
 #: src/features/cemeteries/create/NewCemeteryPage.tsx:112
 msgid "Pin placed. Tap the map to move it."
 msgstr "Pin placed. Tap the map to move it."
+
+#: src/features/merge/describe.ts:22
+msgid "Place"
+msgstr "Place"
+
+#: src/features/merge/MatchReview.tsx:141
+msgid "place {place}"
+msgstr "place {place}"
 
 #: src/features/overlays/GridActions.tsx:23
 msgid "Place grid on map"
@@ -2531,6 +2720,7 @@ msgstr "Point {num}: off by {0} m"
 msgid "point on the image"
 msgstr "point on the image"
 
+#: src/features/merge/describe.ts:21
 #: src/features/stones/detail/PositionSection.tsx:37
 msgid "Position"
 msgstr "Position"
@@ -2552,6 +2742,10 @@ msgstr "Possible duplicate stones"
 #: src/features/duplicates/DuplicatesView.tsx:84
 msgid "Possible duplicates"
 msgstr "Possible duplicates"
+
+#: src/features/merge/MatchReview.tsx:84
+msgid "Possibly the same"
+msgstr "Possibly the same"
 
 #: src/features/settings/StoragePanel.tsx:122
 #: src/features/share/BackupBanner.tsx:26
@@ -2642,6 +2836,7 @@ msgstr "Records"
 msgid "Records with no stone found: likely unmarked or lost graves. They stay in the People index."
 msgstr "Records with no stone found: likely unmarked or lost graves. They stay in the People index."
 
+#: src/features/merge/describe.ts:39
 #: src/features/transcribe/PersonFields.tsx:51
 msgid "Relationship"
 msgstr "Relationship"
@@ -2649,6 +2844,10 @@ msgstr "Relationship"
 #: src/features/people/index-import/field-labels.ts:19
 msgid "Relationship (wife of …)"
 msgstr "Relationship (wife of …)"
+
+#: src/features/merge/describe.ts:40
+msgid "Relatives"
+msgstr "Relatives"
 
 #: src/app/UpdatePrompt.tsx:48
 msgid "Reload"
@@ -2713,6 +2912,14 @@ msgstr "Reset"
 msgid "Reverse direction"
 msgstr "Reverse direction"
 
+#: src/features/merge/MergeWizard.tsx:115
+msgid "Review conflicts"
+msgstr "Review conflicts"
+
+#: src/features/merge/MergeWizard.tsx:110
+msgid "Review matches"
+msgstr "Review matches"
+
 #: src/features/transcribe/MilitaryFields.tsx:55
 msgid "Revolutionary War"
 msgstr "Revolutionary War"
@@ -2730,6 +2937,7 @@ msgid "Rose / rosebud"
 msgstr "Rose / rosebud"
 
 #: src/features/capture/walk/WalkStart.tsx:86
+#: src/features/merge/describe.ts:47
 #: src/features/people/index-import/field-labels.ts:21
 #: src/features/progress/ProgressView.tsx:92
 #: src/features/stones/detail/AttributesSection.tsx:48
@@ -2761,6 +2969,10 @@ msgstr "Row {name} ({n} stones)"
 #: src/features/schematic/SchematicView.tsx:55
 msgid "Row {name}, stone {n}"
 msgstr "Row {name}, stone {n}"
+
+#: src/features/merge/MatchReview.tsx:140
+msgid "row {row}"
+msgstr "row {row}"
 
 #: src/features/stones/detail/StoneDetail.tsx:47
 #: src/features/stones/StoneSheet.tsx:64
@@ -2815,6 +3027,10 @@ msgstr "Row end set; stones re-spaced"
 msgid "Row label"
 msgstr "Row label"
 
+#: src/features/merge/describe.ts:19
+msgid "Row line"
+msgstr "Row line"
+
 #: src/features/capture/walk/WalkStart.tsx:101
 msgid "Row name"
 msgstr "Row name"
@@ -2848,6 +3064,10 @@ msgstr "Rows without a section"
 msgid "S"
 msgstr "S"
 
+#: src/features/merge/MergeWizard.tsx:103
+msgid "Same cemetery"
+msgstr "Same cemetery"
+
 #: src/features/people/match/RecordCard.tsx:94
 msgid "same name"
 msgstr "same name"
@@ -2867,6 +3087,10 @@ msgstr "same person as {on}"
 #: src/features/people/match/RecordCard.tsx:98
 msgid "same place"
 msgstr "same place"
+
+#: src/features/merge/MatchReview.tsx:96
+msgid "Same stone"
+msgstr "Same stone"
 
 #: src/features/capture/walk/QuickName.tsx:59
 msgid "Same surname: {lastSurname}"
@@ -2973,6 +3197,7 @@ msgid "Searching OpenStreetMap…"
 msgstr "Searching OpenStreetMap…"
 
 #: src/features/cemeteries/setup/RowItem.tsx:96
+#: src/features/merge/describe.ts:46
 #: src/features/people/index-import/field-labels.ts:20
 #: src/features/people/PeopleFiltersPanel.tsx:72
 msgid "Section"
@@ -2993,6 +3218,10 @@ msgstr "Section {0}"
 msgid "Section {name}"
 msgstr "Section {name}"
 
+#: src/features/merge/MatchReview.tsx:139
+msgid "Section {section}"
+msgstr "Section {section}"
+
 #: src/features/cemeteries/setup/SectionBlock.tsx:99
 msgid "Section name"
 msgstr "Section name"
@@ -3012,6 +3241,7 @@ msgstr "Set the cemetery's location or draw a row line first."
 
 #: src/app/Layout.tsx:48
 #: src/app/pages/SettingsPage.tsx:29
+#: src/features/merge/describe.ts:16
 msgid "Settings"
 msgstr "Settings"
 
@@ -3023,6 +3253,7 @@ msgstr "Setup"
 msgid "Several photos of one stone?"
 msgstr "Several photos of one stone?"
 
+#: src/features/merge/describe.ts:37
 #: src/features/people/index-import/field-labels.ts:18
 msgid "Sex"
 msgstr "Sex"
@@ -3121,6 +3352,8 @@ msgid "stone"
 msgstr "stone"
 
 #: src/features/booklet/BookletSections.tsx:111
+#: src/features/merge/describe.ts:41
+#: src/features/merge/describe.ts:48
 #: src/features/progress/RevisitChecklist.tsx:37
 #: src/features/stones/detail/StoneDetail.tsx:49
 #: src/features/stones/RelativePlacer.tsx:56
@@ -3274,6 +3507,7 @@ msgstr "SW"
 msgid "Symbol"
 msgstr "Symbol"
 
+#: src/features/merge/describe.ts:25
 #: src/features/transcribe/StoneFields.tsx:54
 #: src/features/transcribe/StoneFields.tsx:56
 msgid "Symbols"
@@ -3286,6 +3520,14 @@ msgstr "Table / altar"
 #: src/features/stones/attribute-labels.ts:15
 msgid "Tablet"
 msgstr "Tablet"
+
+#: src/features/merge/describe.ts:51
+msgid "Tag"
+msgstr "Tag"
+
+#: src/features/merge/describe.ts:31
+msgid "Tags"
+msgstr "Tags"
 
 #: src/features/capture/Camera.tsx:165
 msgid "Take photo"
@@ -3376,6 +3618,10 @@ msgstr "the v1 grid"
 #: src/features/map/CustomSourceForm.tsx:70
 msgid "The WMS service address, without GetMap parameters"
 msgstr "The WMS service address, without GetMap parameters"
+
+#: src/features/merge/ConflictReview.tsx:56
+msgid "Theirs:"
+msgstr "Theirs:"
 
 #: src/app/pages/SettingsPage.tsx:33
 msgid "Theme"
@@ -3522,9 +3768,10 @@ msgstr "Uncertain position"
 #: src/features/capture/walk/WalkPanel.tsx:78
 #: src/features/capture/walk/WalkPanel.tsx:131
 #: src/features/cemeteries/CemeteryList.tsx:60
-#: src/features/cemeteries/ImportButton.tsx:30
+#: src/features/cemeteries/ImportButton.tsx:54
 #: src/features/cemeteries/setup/RowItem.tsx:34
 #: src/features/cemeteries/setup/SectionBlock.tsx:37
+#: src/features/merge/MergeWizard.tsx:60
 #: src/features/overlays/GridActions.tsx:17
 #: src/features/overlays/GridPinWorkspace.tsx:33
 #: src/features/overlays/ImagePinWorkspace.tsx:36
@@ -3627,6 +3874,7 @@ msgstr "v1 grid row {r}, column {c}"
 msgid "v1 grid, {rows} rows by {cols} columns"
 msgstr "v1 grid, {rows} rows by {cols} columns"
 
+#: src/features/merge/describe.ts:29
 #: src/features/stones/labels.ts:9
 #: src/features/transcribe/FilterSelect.tsx:10
 msgid "Verified"
@@ -3682,7 +3930,8 @@ msgstr "Wall"
 msgid "War of 1812"
 msgstr "War of 1812"
 
-#: src/features/cemeteries/ImportButton.tsx:32
+#: src/features/cemeteries/ImportButton.tsx:56
+#: src/features/merge/MergeWizard.tsx:62
 msgid "Warning"
 msgstr "Warning"
 
@@ -3777,6 +4026,10 @@ msgstr "Write"
 #: src/features/cemeteries/create/PlaceFinder.tsx:107
 msgid "You are here"
 msgstr "You are here"
+
+#: src/features/merge/ConflictReview.tsx:23
+msgid "You both changed these since you last shared. The later change is chosen; pick the other one where it is right."
+msgstr "You both changed these since you last shared. The later change is chosen; pick the other one where it is right."
 
 #: src/features/settings/AboutPanel.tsx:31
 msgid "You have the latest version"
