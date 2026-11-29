@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Cemetery } from '../../domain';
+import { unbackedStones } from '../../data/backup';
 import { lastShared } from '../../data/packet';
 import { readSbs } from '../../data/format/sbs';
 import { survey } from '../../data/test/survey';
@@ -46,13 +47,15 @@ function Harness({ cemetery, onClose }: { cemetery: Cemetery; onClose: () => voi
 
 async function open(onClose = vi.fn()) {
   const store = await testStore();
-  const { cem } = await survey(store, 'Oak Hill', [0, 1, 2]);
+  const { cem, stones } = await survey(store, 'Oak Hill', [0, 1, 2]);
+  // Stone 3 stands outside section A.
+  await store.monuments.update(stones[2]!, { address: {} });
   await renderWithStore(<Harness cemetery={cem} onClose={onClose} />, store);
   const dialog = await screen.findByRole('dialog');
   await waitFor(() =>
     expect(within(dialog).getByTestId('share-size')).toHaveTextContent(/File size: \d/),
   );
-  return { store, cem, dialog, onClose };
+  return { store, cem, stones, dialog, onClose };
 }
 
 describe('share dialog', () => {
@@ -74,6 +77,32 @@ describe('share dialog', () => {
     expect(archive.data.monuments).toHaveLength(3);
     expect(await lastShared(store, cem.id)).toBeDefined();
     expect(await screen.findByText('Shared Oak Hill')).toBeInTheDocument();
+  });
+
+  it('sends one section, which backs it up but is not a share of the cemetery', async () => {
+    const share = vi.fn(() => Promise.resolve());
+    nav.canShare = () => true;
+    nav.share = share;
+    const { store, cem, stones, dialog } = await open();
+    expect(await unbackedStones(store, cem.id)).toBe(3);
+    await userEvent.click(within(dialog).getByRole('radio', { name: 'Some sections' }));
+    expect(within(dialog).getByText('Choose at least one section.')).toBeInTheDocument();
+    expect(within(dialog).getByRole('button', { name: 'Send' })).toBeDisabled();
+    await userEvent.click(within(dialog).getByRole('checkbox', { name: 'A (2 stones)' }));
+    expect(
+      within(dialog).getByRole('checkbox', { name: 'No section (1 stone)' }),
+    ).not.toBeChecked();
+    await waitFor(() =>
+      expect(within(dialog).getByTestId('share-size')).toHaveTextContent(/File size: \d/),
+    );
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Send' }));
+    await waitFor(() => expect(share).toHaveBeenCalled());
+    const sent = (share.mock.calls[0] as unknown as [{ files: File[] }])[0].files[0]!;
+    expect(sent.name).toMatch(/^oak-hill-a-\d{4}-\d{2}-\d{2}\.sbs$/);
+    const { archive } = await readSbs(sent);
+    expect(archive.data.monuments.map((m) => m.id).sort()).toEqual([stones[0]!, stones[1]!].sort());
+    await waitFor(async () => expect(await unbackedStones(store, cem.id)).toBe(1));
+    expect(await lastShared(store, cem.id)).toBeUndefined();
   });
 
   it('downloads with a hint where files cannot be shared', async () => {

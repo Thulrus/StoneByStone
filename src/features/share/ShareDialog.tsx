@@ -9,12 +9,15 @@ import { fileSlug } from '../../ui/download';
 import { toast } from '../../ui/toast-store';
 import { formatBytes } from '../settings/storage';
 import { needsFreshTap, sendFile } from './send';
+import { SectionPicker } from './SectionPicker';
+import { sectionsSlug, selectionKey, type SectionSelection } from './sections';
 
 type What = 'all' | 'changes';
 
 /**
  * Share a cemetery through the OS share sheet (plan §12.1): everything, or the changes since
- * this device last shared it, with or without full-size photos. The file is built as soon as
+ * this device last shared it, of the whole cemetery or some sections (plan §14), with or
+ * without full-size photos. Everything with photos also counts as a backup. The file is built as soon as
  * the choice changes, so its size shows before sending and the Send tap still counts as the
  * user's gesture.
  */
@@ -24,8 +27,10 @@ export function ShareDialog({ cemetery, onClose }: { cemetery: Cemetery; onClose
   const [last, setLast] = useState<HLC | null>();
   const [what, setWhat] = useState<What>('all');
   const [photos, setPhotos] = useState(true);
+  const [sections, setSections] = useState<SectionSelection>();
   const [built, setBuilt] = useState<{ key: string; packet: Packet }>();
-  const key = `${what}|${String(photos)}|${last ?? ''}`;
+  const key = `${what}|${String(photos)}|${last ?? ''}|${selectionKey(sections)}`;
+  const empty = sections?.length === 0;
   const packet = built?.key === key ? built.packet : undefined;
 
   useEffect(() => {
@@ -40,29 +45,40 @@ export function ShareDialog({ cemetery, onClose }: { cemetery: Cemetery; onClose
   }, [store, cemetery.id]);
 
   useEffect(() => {
-    if (last === undefined) return;
+    if (last === undefined || empty) return;
     let live = true;
     void import('../../data/packet').then(async ({ buildPacket }) => {
       const since = what === 'changes' && last ? last : undefined;
-      const p = await buildPacket(store, cemetery.id, { since, photos });
+      const p = await buildPacket(store, cemetery.id, { since, photos, sections });
       if (live) setBuilt({ key, packet: p });
     });
     return () => {
       live = false;
     };
-  }, [store, cemetery.id, last, what, photos, key]);
+    // `key` covers `sections`, whose array identity changes on every pick.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [store, cemetery.id, last, what, photos, key, empty]);
 
   const send = async (p: Packet) => {
     const day = new Date().toISOString().slice(0, 10);
     // eslint-disable-next-line lingui/no-unlocalized-strings -- part of a file name
     const kind = what === 'changes' ? '-changes' : '';
-    const name = `${fileSlug(cemetery.name)}${kind}-${day}.sbs`;
+    const name = `${fileSlug(cemetery.name)}${sectionsSlug(p.archive)}${kind}-${day}.sbs`;
     const file = new File([p.blob], name, { type: 'application/zip' });
     try {
       const r = await sendFile(file, cemetery.name);
       if (r === 'cancelled') return;
-      const { noteShared } = await import('../../data/packet');
-      await noteShared(store, cemetery.id, p.at);
+      const parts = p.archive.manifest.sections;
+      // A part is not a share of the cemetery: "changes since I last shared" must still
+      // include the other sections.
+      if (!parts) {
+        const { noteShared } = await import('../../data/packet');
+        await noteShared(store, cemetery.id, p.at);
+      }
+      if (what === 'all' && photos) {
+        const { markAt, markBackedUp } = await import('../../data/backup');
+        await markBackedUp(store, cemetery.id, markAt(p.at), parts ?? undefined);
+      }
       toast(
         r === 'shared'
           ? { title: t`Shared ${cemetery.name}` }
@@ -107,7 +123,7 @@ export function ShareDialog({ cemetery, onClose }: { cemetery: Cemetery; onClose
           <Button variant="secondary" onClick={onClose}>
             <Trans>Cancel</Trans>
           </Button>
-          <Button disabled={!packet} onClick={() => packet && void send(packet)}>
+          <Button disabled={!packet || empty} onClick={() => packet && void send(packet)}>
             <Trans>Send</Trans>
           </Button>
         </>
@@ -138,8 +154,17 @@ export function ShareDialog({ cemetery, onClose }: { cemetery: Cemetery; onClose
           />
           <Trans>Full-size photos (thumbnails always go)</Trans>
         </label>
+        <SectionPicker
+          cemeteryId={cemetery.id}
+          value={sections}
+          onChange={setSections}
+          photos={photos}
+          name="share-sections"
+        />
         <p className="text-sm text-fg-muted" data-testid="share-size" aria-live="polite">
-          {packet ? (
+          {empty ? (
+            <Trans>Choose at least one section.</Trans>
+          ) : packet ? (
             <Trans>File size: {formatBytes(packet.blob.size, i18n.locale)}</Trans>
           ) : (
             <Trans>Preparing…</Trans>

@@ -855,6 +855,18 @@ Losing a weekend of fieldwork must be nearly impossible.
   remembered folder (`backupFolder` handle) via File System Access, else a download. If the
   export outlasts the tap's user activation, a toast offers a fresh tap to deliver it.
   `navigator.storage.persist()` is requested once a cemetery exists (and after create/import).
+- **Per-section files (M9, as built):** Export and print ("StoneByStone file, whole or by
+  section") and the Share dialog offer the whole cemetery or some sections, "No section"
+  included, with an estimate from photo `bytes` plus ~20 KB per thumbnail and the records'
+  JSON. `collectArchive(..., { sections })` runs `filterSections` (`data/format/sections.ts`);
+  the manifest lists `sections` (FORMAT.md). A stone counts under its address's section;
+  "No section" also takes people on no stone. A stone's row in another section travels with
+  it; cross-section relations stay as references. Features, overlays and tags go in every
+  file. Marks for section files (full-size photos, everything) are stored in
+  `backup:<cemeteryId>:sections` (`none` for no section); a stone is backed up by the newer
+  of the whole-cemetery mark and its section's. A section share does not update the share
+  log. The merge plan compares a section file of the same cemetery only with local stones in
+  those sections, so rebuilding part by part never offers matches across a boundary.
 - **DB namespacing:** v2's IndexedDB is named `stonebystone` (not generic), because all
   GitHub Pages projects under `thulrus.github.io` share one origin.
 

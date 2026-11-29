@@ -47,6 +47,8 @@ export interface Manifest {
   createdAt: string;
   createdBy: Contributor;
   since?: HLC;
+  /** Set when the file holds only some sections (`null` = stones with no section). */
+  sections?: (ID | null)[];
   counts: Partial<Record<keyof ArchiveData, number>>;
   /** Long edge (px) of included photos; 0 when photos are left out. */
   photoQuality?: number;

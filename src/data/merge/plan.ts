@@ -30,6 +30,7 @@ import {
   type Section,
 } from '../../domain';
 import type { Archive, Binaries } from '../format/archive';
+import { stoneSection } from '../format/sections';
 import type { Store } from '../store';
 import { remapArchive } from './remap';
 
@@ -278,9 +279,14 @@ export async function planMerge(
   const localRows = byId(rows);
   const inSections = byId(d.sections);
   const inRows = byId(d.rows);
+  // A section file of this same cemetery (plan §14) only competes with stones in its sections,
+  // so rebuilding a cemetery part by part doesn't pair stones across a section boundary.
+  const parts = archive.cemetery.id === target.id ? archive.manifest.sections : undefined;
+  const sectionIds = new Set(sections.map((x) => x.id));
+  const inParts = (m: Monument) => !parts || parts.includes(stoneSection(m, sectionIds));
   const matches = matchStones(
     monuments
-      .filter((m) => !m.deleted && !claimed.has(m.id))
+      .filter((m) => !m.deleted && !claimed.has(m.id) && inParts(m))
       .map((m) => matchStone(m, localPeople, localPhotos, localSections, localRows)),
     unknown.map((m) => matchStone(m, inPeople, inPhotos, inSections, inRows)),
   );

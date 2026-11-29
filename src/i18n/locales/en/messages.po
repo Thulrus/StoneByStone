@@ -152,6 +152,7 @@ msgstr "{0, plural, one {# stone likely recorded by both of you} other {# stones
 #: src/features/progress/ProgressView.tsx:59
 #: src/features/progress/RevisitChecklist.tsx:61
 #: src/features/publish/CatalogView.tsx:54
+#: src/features/share/SectionPicker.tsx:83
 msgid "{0, plural, one {# stone} other {# stones}}"
 msgstr "{0, plural, one {# stone} other {# stones}}"
 
@@ -312,7 +313,7 @@ msgstr "{pct} transcribed"
 msgid "{peopleCount, plural, one {# person} other {# people}}"
 msgstr "{peopleCount, plural, one {# person} other {# people}}"
 
-#: src/features/export/ExportView.tsx:126
+#: src/features/export/ExportView.tsx:131
 msgid "{placed, plural, one {# placed stone} other {# placed stones}} as points with their names and text, for QGIS or other GIS software."
 msgstr "{placed, plural, one {# placed stone} other {# placed stones}} as points with their names and text, for QGIS or other GIS software."
 
@@ -425,6 +426,10 @@ msgstr "a real line break (Enter)"
 #: src/features/export/PacketCard.tsx:81
 msgid "A small StoneByStone file with just what changed, to email or message to someone who already has this cemetery. They open it with Import."
 msgstr "A small StoneByStone file with just what changed, to email or message to someone who already has this cemetery. They open it with Import."
+
+#: src/features/share/SectionPicker.tsx:92
+msgid "About {size}"
+msgstr "About {size}"
 
 #: src/features/transcribe/date-preview.ts:52
 msgid "about {start}"
@@ -630,7 +635,7 @@ msgstr "Back on the list"
 
 #. placeholder {0}: cemetery.name
 #: src/features/duplicates/DuplicatesView.tsx:81
-#: src/features/export/ExportView.tsx:73
+#: src/features/export/ExportView.tsx:77
 #: src/features/people/match/MatchView.tsx:92
 #: src/features/people/PeopleView.tsx:55
 #: src/features/photo-import/PhotoImportView.tsx:89
@@ -837,7 +842,7 @@ msgstr "Can't get your position here."
 #: src/features/overlays/PinPanel.tsx:68
 #: src/features/people/index-import/IndexImport.tsx:144
 #: src/features/people/index-import/IndexImport.tsx:182
-#: src/features/share/ShareDialog.tsx:108
+#: src/features/share/ShareDialog.tsx:124
 #: src/features/stones/PlaceOnMap.tsx:39
 msgid "Cancel"
 msgstr "Cancel"
@@ -897,11 +902,11 @@ msgstr "Changes"
 msgid "Changes since"
 msgstr "Changes since"
 
-#: src/features/share/ShareDialog.tsx:126
+#: src/features/share/ShareDialog.tsx:142
 msgid "Changes since I last shared ({when})"
 msgstr "Changes since I last shared ({when})"
 
-#: src/features/share/ShareDialog.tsx:128
+#: src/features/share/ShareDialog.tsx:144
 msgid "Changes since I last shared (not shared yet)"
 msgstr "Changes since I last shared (not shared yet)"
 
@@ -940,6 +945,10 @@ msgstr "Choose a CSV file"
 #: src/features/people/index-import/IndexImport.tsx:179
 msgid "Choose another file"
 msgstr "Choose another file"
+
+#: src/features/share/ShareDialog.tsx:166
+msgid "Choose at least one section."
+msgstr "Choose at least one section."
 
 #: src/features/photo-import/PhotoImportView.tsx:120
 msgid "Choose other photos"
@@ -1057,13 +1066,21 @@ msgstr "Could not load the published data"
 msgid "Could not make the bundle"
 msgstr "Could not make the bundle"
 
+#: src/features/export/SectionFileCard.tsx:37
+msgid "Could not make the file"
+msgstr "Could not make the file"
+
 #. placeholder {0}: pending.fileName
 #: src/features/merge/MergeWizard.tsx:81
 msgid "Could not merge {0}"
 msgstr "Could not merge {0}"
 
+#: src/features/export/SectionFileCard.tsx:64
+msgid "Could not save the file"
+msgstr "Could not save the file"
+
 #. placeholder {0}: cemetery.name
-#: src/features/share/ShareDialog.tsx:86
+#: src/features/share/ShareDialog.tsx:102
 msgid "Could not share {0}"
 msgstr "Could not share {0}"
 
@@ -1292,7 +1309,7 @@ msgstr "Download again"
 msgid "Download checklist (CSV)"
 msgstr "Download checklist (CSV)"
 
-#: src/features/export/ExportView.tsx:119
+#: src/features/export/ExportView.tsx:124
 msgid "Download CSV"
 msgstr "Download CSV"
 
@@ -1304,15 +1321,15 @@ msgstr "Download failed"
 msgid "Download for offline"
 msgstr "Download for offline"
 
-#: src/features/export/ExportView.tsx:165
+#: src/features/export/ExportView.tsx:170
 msgid "Download GEDCOM 7"
 msgstr "Download GEDCOM 7"
 
-#: src/features/export/ExportView.tsx:137
+#: src/features/export/ExportView.tsx:142
 msgid "Download GeoJSON"
 msgstr "Download GeoJSON"
 
-#: src/features/export/ExportView.tsx:146
+#: src/features/export/ExportView.tsx:151
 msgid "Download KML"
 msgstr "Download KML"
 
@@ -1450,16 +1467,20 @@ msgstr "Every grid stone is already in a row"
 msgid "Every record is matched or set aside."
 msgstr "Every record is matched or set aside."
 
-#: src/features/export/ExportView.tsx:153
+#: src/features/export/ExportView.tsx:158
 msgid "Everyone with their dates, burial here (with the stone's position), families and the inscription, for genealogy programs. Use 5.5.1 if a program can't read GEDCOM 7."
 msgstr "Everyone with their dates, burial here (with the stone's position), families and the inscription, for genealogy programs. Use 5.5.1 if a program can't read GEDCOM 7."
 
-#: src/features/share/ShareDialog.tsx:122
+#: src/features/share/ShareDialog.tsx:138
 msgid "Everything"
 msgstr "Everything"
 
+#: src/features/export/SectionFileCard.tsx:76
+msgid "Everything, photos included, for a backup or another device. A big cemetery can go one section at a time; open the files one after another to put it back together."
+msgstr "Everything, photos included, for a backup or another device. A big cemetery can go one section at a time; open the files one after another to put it back together."
+
 #: src/features/cemeteries/CemeteryMore.tsx:60
-#: src/features/export/ExportView.tsx:76
+#: src/features/export/ExportView.tsx:80
 msgid "Export and print"
 msgstr "Export and print"
 
@@ -1479,7 +1500,7 @@ msgstr "Fallen"
 msgid "Family plot"
 msgstr "Family plot"
 
-#: src/features/export/ExportView.tsx:151
+#: src/features/export/ExportView.tsx:156
 msgid "Family tree (GEDCOM)"
 msgstr "Family tree (GEDCOM)"
 
@@ -1501,7 +1522,7 @@ msgid "Fieldstone"
 msgstr "Fieldstone"
 
 #. placeholder {0}: formatBytes(packet.blob.size, i18n.locale)
-#: src/features/share/ShareDialog.tsx:143
+#: src/features/share/ShareDialog.tsx:168
 msgid "File size: {0}"
 msgstr "File size: {0}"
 
@@ -1585,11 +1606,11 @@ msgstr "For {name} (never shared: everything)"
 msgid "For example https://example.org/tiles/{z}/{x}/{y}.png"
 msgstr "For example https://example.org/tiles/{z}/{x}/{y}.png"
 
-#: src/features/export/ExportView.tsx:79
-msgid "For other people and programs. To keep or share everything, photos included, use Back up instead."
-msgstr "For other people and programs. To keep or share everything, photos included, use Back up instead."
+#: src/features/export/ExportView.tsx:83
+msgid "For other people and programs, and StoneByStone files of the whole cemetery or a few sections at a time."
+msgstr "For other people and programs, and StoneByStone files of the whole cemetery or a few sections at a time."
 
-#: src/features/export/ExportView.tsx:101
+#: src/features/export/ExportView.tsx:106
 msgid "For the files below: people born in the last 100 years with no death date, and the text of their stones."
 msgstr "For the files below: people born in the last 100 years with no death date, and the text of their stones."
 
@@ -1637,7 +1658,11 @@ msgstr "Full name"
 msgid "Full-size photos"
 msgstr "Full-size photos"
 
-#: src/features/share/ShareDialog.tsx:139
+#: src/features/export/SectionFileCard.tsx:96
+msgid "Full-size photos (needed for a backup)"
+msgstr "Full-size photos (needed for a backup)"
+
+#: src/features/share/ShareDialog.tsx:155
 msgid "Full-size photos (thumbnails always go)"
 msgstr "Full-size photos (thumbnails always go)"
 
@@ -1664,7 +1689,7 @@ msgstr "GAR star"
 msgid "Gate"
 msgstr "Gate"
 
-#: src/features/export/ExportView.tsx:172
+#: src/features/export/ExportView.tsx:177
 msgid "GEDCOM 5.5.1"
 msgstr "GEDCOM 5.5.1"
 
@@ -1684,7 +1709,7 @@ msgstr "Go to {label}"
 msgid "Good"
 msgstr "Good"
 
-#: src/features/export/ExportView.tsx:142
+#: src/features/export/ExportView.tsx:147
 msgid "Google Earth (KML)"
 msgstr "Google Earth (KML)"
 
@@ -1969,7 +1994,7 @@ msgid "Layer"
 msgstr "Layer"
 
 #: src/features/booklet/BookletView.tsx:151
-#: src/features/export/ExportView.tsx:98
+#: src/features/export/ExportView.tsx:103
 msgid "Leave out people who may be living"
 msgstr "Leave out people who may be living"
 
@@ -2104,6 +2129,10 @@ msgstr "Maiden / birth surname"
 msgid "Main"
 msgstr "Main"
 
+#: src/features/export/SectionFileCard.tsx:110
+msgid "Make file"
+msgstr "Make file"
+
 #: src/features/export/PacketCard.tsx:165
 msgid "Make packet"
 msgstr "Make packet"
@@ -2113,6 +2142,7 @@ msgid "Making bundle…"
 msgstr "Making bundle…"
 
 #: src/features/export/PacketCard.tsx:165
+#: src/features/export/SectionFileCard.tsx:110
 msgid "Making…"
 msgstr "Making…"
 
@@ -2139,7 +2169,7 @@ msgstr "Map not saved for offline yet. Use \"Download for offline\" below."
 msgid "Map of {0}"
 msgstr "Map of {0}"
 
-#: src/features/export/ExportView.tsx:124
+#: src/features/export/ExportView.tsx:129
 msgid "Map points (GeoJSON)"
 msgstr "Map points (GeoJSON)"
 
@@ -2480,6 +2510,7 @@ msgstr "No rows yet. Add them on the Setup tab."
 
 #: src/features/cemeteries/setup/RowItem.tsx:102
 #: src/features/people/PeopleFiltersPanel.tsx:84
+#: src/features/share/SectionPicker.tsx:81
 msgid "No section"
 msgstr "No section"
 
@@ -2676,7 +2707,7 @@ msgstr "On this device"
 msgid "On this stone"
 msgstr "On this stone"
 
-#: src/features/export/ExportView.tsx:112
+#: src/features/export/ExportView.tsx:117
 msgid "One line per person, with their stone's place, position and inscription. Opens in Excel, LibreOffice or Google Sheets."
 msgstr "One line per person, with their stone's place, position and inscription. Opens in Excel, LibreOffice or Google Sheets."
 
@@ -2696,7 +2727,7 @@ msgstr "Only {free} free. Back up and remove old cemeteries to make room."
 msgid "Opacity"
 msgstr "Opacity"
 
-#: src/features/export/ExportView.tsx:190
+#: src/features/export/ExportView.tsx:195
 msgid "Open booklet"
 msgstr "Open booklet"
 
@@ -2983,7 +3014,7 @@ msgstr "Possibly the same"
 
 #: src/features/settings/StoragePanel.tsx:122
 #: src/features/share/BackupBanner.tsx:26
-#: src/features/share/ShareDialog.tsx:145
+#: src/features/share/ShareDialog.tsx:170
 msgid "Preparing…"
 msgstr "Preparing…"
 
@@ -3007,7 +3038,7 @@ msgstr "Print checklist"
 msgid "Print or save as PDF"
 msgstr "Print or save as PDF"
 
-#: src/features/export/ExportView.tsx:178
+#: src/features/export/ExportView.tsx:183
 msgid "Printable booklet"
 msgstr "Printable booklet"
 
@@ -3363,6 +3394,11 @@ msgstr "Save"
 msgid "Save & next"
 msgstr "Save & next"
 
+#: src/features/export/SectionFileCard.tsx:105
+msgid "Save file"
+msgstr "Save file"
+
+#: src/features/export/SectionFileCard.tsx:60
 #: src/features/share/useBackup.ts:41
 msgid "Save it"
 msgstr "Save it"
@@ -3391,7 +3427,12 @@ msgstr "Save these columns as a preset"
 msgid "Saved"
 msgstr "Saved"
 
-#: src/features/share/ShareDialog.tsx:70
+#. placeholder {0}: f.file.name
+#: src/features/export/SectionFileCard.tsx:54
+msgid "Saved {0}"
+msgstr "Saved {0}"
+
+#: src/features/share/ShareDialog.tsx:86
 msgid "Saved {name}"
 msgstr "Saved {name}"
 
@@ -3481,7 +3522,7 @@ msgstr "Section {section}"
 msgid "Section name"
 msgstr "Section name"
 
-#: src/features/share/ShareDialog.tsx:111
+#: src/features/share/ShareDialog.tsx:127
 msgid "Send"
 msgstr "Send"
 
@@ -3489,11 +3530,11 @@ msgstr "Send"
 msgid "Send {name} to the other person."
 msgstr "Send {name} to the other person."
 
-#: src/features/share/ShareDialog.tsx:100
+#: src/features/share/ShareDialog.tsx:116
 msgid "Send it to another device or person. They open it in StoneByStone, and it combines with what they have."
 msgstr "Send it to another device or person. They open it in StoneByStone, and it combines with what they have."
 
-#: src/features/share/ShareDialog.tsx:71
+#: src/features/share/ShareDialog.tsx:87
 msgid "Send this file to the other device and open it in StoneByStone."
 msgstr "Send this file to the other device and open it in StoneByStone."
 
@@ -3535,11 +3576,11 @@ msgstr "Share"
 
 #. placeholder {0}: cemetery.name
 #: src/features/cemeteries/CemeteryList.tsx:43
-#: src/features/share/ShareDialog.tsx:98
+#: src/features/share/ShareDialog.tsx:114
 msgid "Share {0}"
 msgstr "Share {0}"
 
-#: src/features/share/ShareDialog.tsx:79
+#: src/features/share/ShareDialog.tsx:95
 msgid "Share it"
 msgstr "Share it"
 
@@ -3552,7 +3593,7 @@ msgid "Share packet (changes only)"
 msgstr "Share packet (changes only)"
 
 #. placeholder {0}: cemetery.name
-#: src/features/share/ShareDialog.tsx:68
+#: src/features/share/ShareDialog.tsx:84
 msgid "Shared {0}"
 msgstr "Shared {0}"
 
@@ -3597,6 +3638,10 @@ msgstr "Slate"
 msgid "Snapped onto the row line."
 msgstr "Snapped onto the row line."
 
+#: src/features/share/SectionPicker.tsx:67
+msgid "Some sections"
+msgstr "Some sections"
+
 #: src/features/publish/hint-text.ts:11
 msgid "south"
 msgstr "south"
@@ -3617,7 +3662,7 @@ msgstr "Spanish–American War"
 msgid "Spouse"
 msgstr "Spouse"
 
-#: src/features/export/ExportView.tsx:110
+#: src/features/export/ExportView.tsx:115
 msgid "Spreadsheet (CSV)"
 msgstr "Spreadsheet (CSV)"
 
@@ -3744,6 +3789,10 @@ msgstr "Stone placed relative to {0}"
 #: src/features/people/PeopleFiltersPanel.tsx:88
 msgid "Stone status"
 msgstr "Stone status"
+
+#: src/features/export/SectionFileCard.tsx:73
+msgid "StoneByStone file, whole or by section"
+msgstr "StoneByStone file, whole or by section"
 
 #: src/features/duplicates/DuplicatesView.tsx:121
 #: src/features/progress/ProgressView.tsx:95
@@ -3939,7 +3988,7 @@ msgstr "The other person is their"
 msgid "The provider's terms allow saving tiles for offline use"
 msgstr "The provider's terms allow saving tiles for offline use"
 
-#: src/features/export/ExportView.tsx:143
+#: src/features/export/ExportView.tsx:148
 msgid "The same points, in a folder per row."
 msgstr "The same points, in a folder per row."
 
@@ -4036,7 +4085,7 @@ msgstr "Time to back up"
 msgid "Title (Mr., Rev., …)"
 msgstr "Title (Mr., Rev., …)"
 
-#: src/features/export/ExportView.tsx:180
+#: src/features/export/ExportView.tsx:185
 msgid "Title page, map, alphabetical index and row-by-row listings with photos, ready to print or save as PDF."
 msgstr "Title page, map, alphabetical index and row-by-row listings with photos, ready to print or save as PDF."
 
@@ -4336,7 +4385,7 @@ msgstr "Welcome! What’s your name?"
 msgid "west"
 msgstr "west"
 
-#: src/features/share/ShareDialog.tsx:119
+#: src/features/share/ShareDialog.tsx:135
 msgid "What to send"
 msgstr "What to send"
 
@@ -4360,6 +4409,10 @@ msgstr "Where is the row?"
 msgid "Where the stone is broken off"
 msgstr "Where the stone is broken off"
 
+#: src/features/share/SectionPicker.tsx:47
+msgid "Which part"
+msgstr "Which part"
+
 #: src/features/stones/RelativePlacer.tsx:167
 msgid "Which way"
 msgstr "Which way"
@@ -4369,6 +4422,7 @@ msgid "White point"
 msgstr "White point"
 
 #: src/features/progress/ProgressView.tsx:56
+#: src/features/share/SectionPicker.tsx:57
 msgid "Whole cemetery"
 msgstr "Whole cemetery"
 
@@ -4444,7 +4498,8 @@ msgstr "Your backup is ready"
 msgid "Your data could not be opened"
 msgstr "Your data could not be opened"
 
-#: src/features/share/ShareDialog.tsx:78
+#: src/features/export/SectionFileCard.tsx:59
+#: src/features/share/ShareDialog.tsx:94
 msgid "Your file is ready"
 msgstr "Your file is ready"
 

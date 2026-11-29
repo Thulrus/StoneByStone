@@ -8,6 +8,7 @@ import { formatHlc, type HLC, type ID } from '../domain';
 import type { Archive } from './format/archive';
 import { collectArchive } from './format/export';
 import { writeSbs } from './format/sbs';
+import type { SectionKey } from './format/sections';
 import { getSetting, setSetting } from './settings';
 import type { Store } from './store';
 
@@ -53,18 +54,27 @@ export interface Packet {
 
 /**
  * A `.sbs` packet of the changes after `since` (everything when `since` is undefined, which
- * is then a full export). Thumbnails always travel; full-size photos only with `photos`.
+ * is then a full export), optionally of some sections only. Thumbnails always travel; full-size photos only with `photos`.
  */
 export async function buildPacket(
   store: Store,
   cemeteryId: ID,
-  { since, photos = false }: { since?: HLC | undefined; photos?: boolean } = {},
+  {
+    since,
+    photos = false,
+    sections,
+  }: {
+    since?: HLC | undefined;
+    photos?: boolean;
+    sections?: readonly SectionKey[] | undefined;
+  } = {},
 ): Promise<Packet> {
   // Taken first, so anything written while the packet is built goes in the next one.
   const at = store.device.clock.now();
   const { archive, binaries } = await collectArchive(store, cemeteryId, {
     photos,
     ...(since === undefined ? {} : { since }),
+    ...(sections === undefined ? {} : { sections }),
   });
   const { data } = archive;
   const records =

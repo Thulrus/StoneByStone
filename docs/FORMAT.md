@@ -84,6 +84,13 @@ Validated by `schema/v2/document.json`.
   filter left out (possibly living, or optionally a recent burial). A stone naming such a
   person has no `inscription` or `epitaph` and no photos. Photos are downscaled, and their
   `width`, `height`, `bytes` and `sha256` describe the published file.
+- `sections`: present when the file holds only some sections (a per-section file, made so a
+  big cemetery can be backed up and moved one part at a time). It lists the section ids;
+  `null` stands for stones and rows with no section, and people on no stone. Such a file holds
+  those sections, their rows and stones, the people and photos on those stones, the history of
+  all of them, and the cemetery-wide map features, overlays and tags. Like a packet's, its
+  records can point at records in other sections (a spouse buried elsewhere); importing the
+  other sections' files joins them up.
 - `photoQuality`: long edge in pixels of the included photos; `0` means none are included.
 - A reader must refuse a `formatVersion` it doesn't know rather than guess.
 

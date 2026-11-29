@@ -126,5 +126,10 @@ test('combine two partial surveys: duplicates resolved, positions aligned, re-im
   const download = page.waitForEvent('download');
   await share.getByRole('button', { name: 'Send' }).click();
   expect((await download).suggestedFilename()).toMatch(/^oak-hill-.*\.sbs$/);
-  await expect(page.getByText('Send this file to the other device')).toBeVisible();
+  await expect(
+    page
+      .getByRole('region', { name: /Notifications/ })
+      .getByRole('listitem')
+      .filter({ hasText: 'Send this file to the other device' }),
+  ).toBeVisible();
 });

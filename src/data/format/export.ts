@@ -2,6 +2,7 @@
 import { canonicalJson, type HLC, type ID, type MergeableRecord } from '../../domain';
 import type { Store } from '../store';
 import { rowBlob } from '../blobs';
+import { filterSections, type SectionKey } from './sections';
 import {
   APP_VERSION,
   COLLECTION_NAMES,
@@ -34,6 +35,8 @@ export interface ExportOptions {
    * catches records merged in from someone else, whose stamps can be older).
    */
   since?: HLC;
+  /** Only these sections (`null` = no section); see `filterSections`. Default: all. */
+  sections?: readonly SectionKey[];
 }
 
 function changedAfter(r: MergeableRecord, since: HLC, touched: ReadonlySet<ID>): boolean {
@@ -47,14 +50,14 @@ function changedAfter(r: MergeableRecord, since: HLC, touched: ReadonlySet<ID>):
 export async function collectArchive(
   store: Store,
   cemeteryId: ID,
-  { photos = true, now = new Date(), since }: ExportOptions = {},
+  { photos = true, now = new Date(), since, sections }: ExportOptions = {},
 ): Promise<{ archive: Archive; binaries: Binaries }> {
   const db = store.db;
   return db.transaction('r', db.tables, async () => {
     const cemetery = await db.cemeteries.get(cemeteryId);
     if (!cemetery) throw new Error(`Cemetery ${cemeteryId} not found`);
     const where = { includeDeleted: true };
-    const data: ArchiveData = {
+    let data: ArchiveData = {
       sections: await store.sections.listByCemetery(cemeteryId, where),
       rows: await store.rows.listByCemetery(cemeteryId, where),
       monuments: await store.monuments.listByCemetery(cemeteryId, where),
@@ -66,6 +69,7 @@ export async function collectArchive(
       contributors: [],
       history: await db.history.where('cemeteryId').equals(cemeteryId).toArray(),
     };
+    if (sections !== undefined) data = filterSections(data, sections);
     if (since !== undefined) {
       data.history = data.history.filter((h) => h.at > since);
       const touched = new Set(data.history.map((h) => h.entityId));
@@ -119,6 +123,7 @@ export async function collectArchive(
         kind: since === undefined ? 'full' : 'packet',
         cemeteryId,
         ...(since === undefined ? {} : { since }),
+        ...(sections === undefined ? {} : { sections: [...sections] }),
         createdAt: now.toISOString(),
         createdBy: me,
         counts,

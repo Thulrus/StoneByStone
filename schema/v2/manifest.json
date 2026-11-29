@@ -30,6 +30,13 @@
     "since": {
       "$ref": "common.json#/definitions/hlc"
     },
+    "sections": {
+      "type": "array",
+      "description": "Present when the file holds only these sections; null = stones with no section.",
+      "items": {
+        "anyOf": [{ "$ref": "common.json#/definitions/id" }, { "type": "null" }]
+      }
+    },
     "counts": {
       "type": "object",
       "properties": {

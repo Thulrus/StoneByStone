@@ -9,8 +9,12 @@ import { download, fileSlug } from '../../ui/download';
 import type { Layout } from '../cemeteries/useLayout';
 import { PublishCard } from '../publish/PublishCard';
 import { PacketCard } from './PacketCard';
+import { SectionFileCard } from './SectionFileCard';
 
-/** Exports for other tools (plan §13.1): CSV, GeoJSON, KML, and the printable booklet. */
+/**
+ * Exports (plan §13.1, §14): whole or per-section `.sbs` files, packets, publishing, CSV,
+ * GeoJSON, KML, GEDCOM and the printable booklet.
+ */
 export function ExportView({
   cemetery,
   layout,
@@ -77,12 +81,13 @@ export function ExportView({
         </h1>
         <p className="text-fg-muted">
           <Trans>
-            For other people and programs. To keep or share everything, photos included, use Back up
-            instead.
+            For other people and programs, and StoneByStone files of the whole cemetery or a few
+            sections at a time.
           </Trans>
         </p>
       </div>
       <ul className="flex flex-col gap-3">
+        <SectionFileCard cemetery={cemetery} />
         <PacketCard cemetery={cemetery} />
         <PublishCard cemetery={cemetery} />
         <li>
