@@ -63,3 +63,10 @@
 .maplibregl-ctrl.maplibregl-ctrl-attrib a {
   text-decoration: underline;
 }
+
+/* Checkboxes and radios are at least 24 × 24 px (WCAG 2.2 target size, plan §17). */
+input[type='checkbox'],
+input[type='radio'] {
+  min-width: 24px;
+  min-height: 24px;
+}
