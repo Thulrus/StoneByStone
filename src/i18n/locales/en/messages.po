@@ -290,11 +290,11 @@ msgstr "{name}: about {count} tiles, roughly {size}."
 msgid "{pct} transcribed"
 msgstr "{pct} transcribed"
 
-#: src/features/booklet/BookletView.tsx:145
+#: src/features/booklet/BookletView.tsx:172
 msgid "{peopleCount, plural, one {# person} other {# people}}"
 msgstr "{peopleCount, plural, one {# person} other {# people}}"
 
-#: src/features/export/ExportView.tsx:79
+#: src/features/export/ExportView.tsx:108
 msgid "{placed, plural, one {# placed stone} other {# placed stones}} as points with their names and text, for QGIS or other GIS software."
 msgstr "{placed, plural, one {# placed stone} other {# placed stones}} as points with their names and text, for QGIS or other GIS software."
 
@@ -324,7 +324,7 @@ msgstr "{start} (calculated)"
 msgid "{stoneCount, plural, one {# stone to add} other {# stones to add}}"
 msgstr "{stoneCount, plural, one {# stone to add} other {# stones to add}}"
 
-#: src/features/booklet/BookletView.tsx:144
+#: src/features/booklet/BookletView.tsx:171
 msgid "{stoneCount, plural, one {# stone} other {# stones}}"
 msgstr "{stoneCount, plural, one {# stone} other {# stones}}"
 
@@ -417,7 +417,7 @@ msgstr "About ±{0} m from {n} fixes"
 msgid "About this app"
 msgstr "About this app"
 
-#: src/features/booklet/BookletView.tsx:186
+#: src/features/booklet/BookletView.tsx:213
 msgid "About this record"
 msgstr "About this record"
 
@@ -450,7 +450,7 @@ msgstr "Add another person"
 msgid "Add as a new cemetery"
 msgstr "Add as a new cemetery"
 
-#: src/features/stones/detail/PeopleSection.tsx:78
+#: src/features/stones/detail/PeopleSection.tsx:89
 msgid "Add person"
 msgstr "Add person"
 
@@ -600,7 +600,7 @@ msgstr "Back on the list"
 
 #. placeholder {0}: cemetery.name
 #: src/features/duplicates/DuplicatesView.tsx:81
-#: src/features/export/ExportView.tsx:48
+#: src/features/export/ExportView.tsx:56
 #: src/features/people/match/MatchView.tsx:92
 #: src/features/people/PeopleView.tsx:55
 #: src/features/photo-import/PhotoImportView.tsx:89
@@ -617,7 +617,7 @@ msgstr "Back to {0}"
 msgid "Back to cemeteries"
 msgstr "Back to cemeteries"
 
-#: src/features/booklet/BookletView.tsx:110
+#: src/features/booklet/BookletView.tsx:128
 msgid "Back to Export and print"
 msgstr "Back to Export and print"
 
@@ -698,8 +698,8 @@ msgstr "between {start} and {end}"
 msgid "Black point"
 msgstr "Black point"
 
-#: src/features/booklet/BookletView.tsx:113
-#: src/features/booklet/BookletView.tsx:132
+#: src/features/booklet/BookletView.tsx:131
+#: src/features/booklet/BookletView.tsx:159
 msgid "Booklet"
 msgstr "Booklet"
 
@@ -957,7 +957,7 @@ msgstr "Combine {0}"
 msgid "Comparing…"
 msgstr "Comparing…"
 
-#: src/features/booklet/BookletView.tsx:154
+#: src/features/booklet/BookletView.tsx:181
 msgid "Compiled with StoneByStone, {today}"
 msgstr "Compiled with StoneByStone, {today}"
 
@@ -987,7 +987,7 @@ msgstr "Context"
 msgid "Contrast"
 msgstr "Contrast"
 
-#: src/features/booklet/BookletView.tsx:192
+#: src/features/booklet/BookletView.tsx:219
 #: src/features/merge/describe.ts:17
 msgid "Contributors"
 msgstr "Contributors"
@@ -1230,7 +1230,7 @@ msgstr "Download again"
 msgid "Download checklist (CSV)"
 msgstr "Download checklist (CSV)"
 
-#: src/features/export/ExportView.tsx:72
+#: src/features/export/ExportView.tsx:101
 msgid "Download CSV"
 msgstr "Download CSV"
 
@@ -1242,11 +1242,11 @@ msgstr "Download failed"
 msgid "Download for offline"
 msgstr "Download for offline"
 
-#: src/features/export/ExportView.tsx:90
+#: src/features/export/ExportView.tsx:119
 msgid "Download GeoJSON"
 msgstr "Download GeoJSON"
 
-#: src/features/export/ExportView.tsx:99
+#: src/features/export/ExportView.tsx:128
 msgid "Download KML"
 msgstr "Download KML"
 
@@ -1360,7 +1360,7 @@ msgstr "Esri API key"
 msgid "Esri World Imagery needs your own ArcGIS key. It stays on this device."
 msgstr "Esri World Imagery needs your own ArcGIS key. It stays on this device."
 
-#: src/features/booklet/BookletView.tsx:138
+#: src/features/booklet/BookletView.tsx:165
 msgid "Established {established}"
 msgstr "Established {established}"
 
@@ -1381,7 +1381,7 @@ msgid "Everything"
 msgstr "Everything"
 
 #: src/features/cemeteries/CemeteryMore.tsx:60
-#: src/features/export/ExportView.tsx:51
+#: src/features/export/ExportView.tsx:59
 msgid "Export and print"
 msgstr "Export and print"
 
@@ -1486,9 +1486,13 @@ msgstr "For {name} (never shared: everything)"
 msgid "For example https://example.org/tiles/{z}/{x}/{y}.png"
 msgstr "For example https://example.org/tiles/{z}/{x}/{y}.png"
 
-#: src/features/export/ExportView.tsx:54
+#: src/features/export/ExportView.tsx:62
 msgid "For other people and programs. To keep or share everything, photos included, use Back up instead."
 msgstr "For other people and programs. To keep or share everything, photos included, use Back up instead."
+
+#: src/features/export/ExportView.tsx:83
+msgid "For the files below: people born in the last 100 years with no death date, and the text of their stones."
+msgstr "For the files below: people born in the last 100 years with no death date, and the text of their stones."
 
 #: src/features/stones/attribute-labels.ts:26
 msgid "Fragment"
@@ -1577,7 +1581,7 @@ msgstr "Go to {label}"
 msgid "Good"
 msgstr "Good"
 
-#: src/features/export/ExportView.tsx:95
+#: src/features/export/ExportView.tsx:124
 msgid "Google Earth (KML)"
 msgstr "Google Earth (KML)"
 
@@ -1743,7 +1747,7 @@ msgstr "In the file"
 msgid "In-app camera"
 msgstr "In-app camera"
 
-#: src/features/booklet/BookletView.tsx:172
+#: src/features/booklet/BookletView.tsx:199
 msgid "Index of names"
 msgstr "Index of names"
 
@@ -1845,6 +1849,11 @@ msgstr "Later"
 msgid "Layer"
 msgstr "Layer"
 
+#: src/features/booklet/BookletView.tsx:151
+#: src/features/export/ExportView.tsx:80
+msgid "Leave out people who may be living"
+msgstr "Leave out people who may be living"
+
 #: src/features/stones/attribute-labels.ts:17
 msgid "Ledger"
 msgstr "Ledger"
@@ -1865,7 +1874,7 @@ msgstr "Less"
 msgid "Letters or words that can't be read (Ctrl+I)"
 msgstr "Letters or words that can't be read (Ctrl+I)"
 
-#: src/features/booklet/BookletView.tsx:200
+#: src/features/booklet/BookletView.tsx:227
 #: src/features/merge/describe.ts:15
 msgid "License"
 msgstr "License"
@@ -1963,7 +1972,7 @@ msgstr "Make packet"
 msgid "Making…"
 msgstr "Making…"
 
-#: src/features/booklet/BookletView.tsx:159
+#: src/features/booklet/BookletView.tsx:186
 #: src/features/cemeteries/CemeteryTabs.tsx:105
 msgid "Map"
 msgstr "Map"
@@ -1985,7 +1994,7 @@ msgstr "Map not saved for offline yet. Use \"Download for offline\" below."
 msgid "Map of {0}"
 msgstr "Map of {0}"
 
-#: src/features/export/ExportView.tsx:77
+#: src/features/export/ExportView.tsx:106
 msgid "Map points (GeoJSON)"
 msgstr "Map points (GeoJSON)"
 
@@ -2056,6 +2065,10 @@ msgstr "Matches you don’t accept are added as new stones."
 #: src/features/stones/detail/AttributesSection.tsx:23
 msgid "Material"
 msgstr "Material"
+
+#: src/features/stones/detail/PeopleSection.tsx:56
+msgid "May be living (kept out of public exports)"
+msgstr "May be living (kept out of public exports)"
 
 #: src/features/merge/MergeWizard.tsx:138
 msgid "Merge"
@@ -2224,7 +2237,7 @@ msgstr "Next stone"
 msgid "No cemeteries on this device yet. Create one, or import a file."
 msgstr "No cemeteries on this device yet. Create one, or import a file."
 
-#: src/features/booklet/BookletView.tsx:196
+#: src/features/booklet/BookletView.tsx:223
 msgid "No contributor names recorded."
 msgstr "No contributor names recorded."
 
@@ -2240,7 +2253,7 @@ msgstr "No GPS fixes came in. Check that location is on, then try again."
 msgid "No index records yet. Import a burial index on the <0>People</0> page, then match its records to stones here."
 msgstr "No index records yet. Import a burial index on the <0>People</0> page, then match its records to stones here."
 
-#: src/features/booklet/BookletView.tsx:202
+#: src/features/booklet/BookletView.tsx:229
 msgid "No license chosen yet."
 msgstr "No license chosen yet."
 
@@ -2252,7 +2265,7 @@ msgstr "No likely stone yet. It may be an unmarked or lost grave."
 msgid "no line"
 msgstr "no line"
 
-#: src/features/booklet/BookletView.tsx:175
+#: src/features/booklet/BookletView.tsx:202
 msgid "No names transcribed yet."
 msgstr "No names transcribed yet."
 
@@ -2494,7 +2507,7 @@ msgstr "On this device"
 msgid "On this stone"
 msgstr "On this stone"
 
-#: src/features/export/ExportView.tsx:65
+#: src/features/export/ExportView.tsx:94
 msgid "One line per person, with their stone's place, position and inscription. Opens in Excel, LibreOffice or Google Sheets."
 msgstr "One line per person, with their stone's place, position and inscription. Opens in Excel, LibreOffice or Google Sheets."
 
@@ -2514,7 +2527,7 @@ msgstr "Only {free} free. Back up and remove old cemeteries to make room."
 msgid "Opacity"
 msgstr "Opacity"
 
-#: src/features/export/ExportView.tsx:116
+#: src/features/export/ExportView.tsx:145
 msgid "Open booklet"
 msgstr "Open booklet"
 
@@ -2577,7 +2590,7 @@ msgstr "Pedestal / die-on-base"
 #: src/features/people/LinkPersonDialog.tsx:71
 #: src/features/people/PeopleView.tsx:58
 #: src/features/people/PeopleView.tsx:120
-#: src/features/stones/detail/PeopleSection.tsx:60
+#: src/features/stones/detail/PeopleSection.tsx:71
 msgid "People"
 msgstr "People"
 
@@ -2640,7 +2653,7 @@ msgstr "Photographed"
 msgid "Photographed, not transcribed"
 msgstr "Photographed, not transcribed"
 
-#: src/features/booklet/BookletView.tsx:124
+#: src/features/booklet/BookletView.tsx:142
 #: src/features/settings/StoragePanel.tsx:96
 #: src/features/stones/detail/PhotosSection.tsx:72
 #: src/features/transcribe/PhotoPane.tsx:49
@@ -2723,11 +2736,11 @@ msgid "placing on the map"
 msgstr "placing on the map"
 
 #. placeholder {0}: cemetery.name
-#: src/features/booklet/BookletView.tsx:160
+#: src/features/booklet/BookletView.tsx:187
 msgid "Plan of {0}"
 msgstr "Plan of {0}"
 
-#: src/features/booklet/BookletView.tsx:166
+#: src/features/booklet/BookletView.tsx:193
 msgid "Plan of section {name}"
 msgstr "Plan of section {name}"
 
@@ -2816,11 +2829,11 @@ msgstr "Previous"
 msgid "Print checklist"
 msgstr "Print checklist"
 
-#: src/features/booklet/BookletView.tsx:127
+#: src/features/booklet/BookletView.tsx:154
 msgid "Print or save as PDF"
 msgstr "Print or save as PDF"
 
-#: src/features/export/ExportView.tsx:104
+#: src/features/export/ExportView.tsx:133
 msgid "Printable booklet"
 msgstr "Printable booklet"
 
@@ -3270,7 +3283,7 @@ msgstr "Section"
 msgid "Section {0}"
 msgstr "Section {0}"
 
-#: src/features/booklet/BookletView.tsx:164
+#: src/features/booklet/BookletView.tsx:191
 msgid "Section {name}"
 msgstr "Section {name}"
 
@@ -3402,7 +3415,7 @@ msgstr "Spanish–American War"
 msgid "Spouse"
 msgstr "Spouse"
 
-#: src/features/export/ExportView.tsx:63
+#: src/features/export/ExportView.tsx:92
 msgid "Spreadsheet (CSV)"
 msgstr "Spreadsheet (CSV)"
 
@@ -3529,7 +3542,7 @@ msgstr "Stones in no row"
 msgid "Stones in order"
 msgstr "Stones in order"
 
-#: src/features/booklet/BookletView.tsx:182
+#: src/features/booklet/BookletView.tsx:209
 msgid "Stones row by row"
 msgstr "Stones row by row"
 
@@ -3690,7 +3703,7 @@ msgstr "The other person is their"
 msgid "The provider's terms allow saving tiles for offline use"
 msgstr "The provider's terms allow saving tiles for offline use"
 
-#: src/features/export/ExportView.tsx:96
+#: src/features/export/ExportView.tsx:125
 msgid "The same points, in a folder per row."
 msgstr "The same points, in a folder per row."
 
@@ -3779,7 +3792,7 @@ msgstr "Time to back up"
 msgid "Title (Mr., Rev., …)"
 msgstr "Title (Mr., Rev., …)"
 
-#: src/features/export/ExportView.tsx:106
+#: src/features/export/ExportView.tsx:135
 msgid "Title page, map, alphabetical index and row-by-row listings with photos, ready to print or save as PDF."
 msgstr "Title page, map, alphabetical index and row-by-row listings with photos, ready to print or save as PDF."
 
@@ -3822,7 +3835,7 @@ msgstr "Transcribed, not verified"
 msgid "Transcription"
 msgstr "Transcription"
 
-#: src/features/booklet/BookletView.tsx:188
+#: src/features/booklet/BookletView.tsx:215
 msgid "Transcription convention"
 msgstr "Transcription convention"
 

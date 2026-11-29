@@ -3,7 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { useState } from 'react';
 import { useStore } from '../../../app/store-context';
 import { removePerson } from '../../../data/people';
-import { parseName, type ID, type Monument, type Person } from '../../../domain';
+import { isPossiblyLiving, parseName, type ID, type Monument, type Person } from '../../../domain';
 import { Button } from '../../../ui/Button';
 import { RelationsList } from '../../people/RelationsList';
 
@@ -44,6 +44,17 @@ function PersonRow({ person, n, whereOf }: { person: Person; n: number; whereOf:
           <Trans>Remove</Trans>
         </Button>
       </div>
+      <label className="flex min-h-11 items-center gap-2 text-sm">
+        <input
+          type="checkbox"
+          className="size-5 accent-primary"
+          checked={isPossiblyLiving(person, new Date())}
+          onChange={(e) =>
+            void store.persons.update(person.id, { possiblyLiving: e.currentTarget.checked })
+          }
+        />
+        <Trans>May be living (kept out of public exports)</Trans>
+      </label>
       {person.relationshipText ? <p className="text-fg-muted">{person.relationshipText}</p> : null}
       <RelationsList personId={person.id} whereOf={whereOf} />
     </li>

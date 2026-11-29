@@ -3,6 +3,7 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { exportPath } from '../../app/paths';
 import {
+  applyPrivacy,
   conventionOf,
   formatDate,
   type Cemetery,
@@ -66,9 +67,26 @@ export function BookletView({
 }) {
   const { t, i18n } = useLingui();
   const [photos, setPhotos] = useState(true);
+  const [privacy, setPrivacy] = useState(true);
+  const shown = useMemo(
+    () => (privacy ? applyPrivacy({ stones, people }, { now: new Date() }) : undefined),
+    [privacy, stones, people],
+  );
+  const shownCovers = useMemo(
+    () =>
+      shown ? new Map([...covers].filter(([stoneId]) => !shown.withheld.has(stoneId))) : covers,
+    [shown, covers],
+  );
   const booklet = useMemo(
-    () => buildBooklet({ cemetery, sections: layout.sections, rows: layout.rows, stones, people }),
-    [cemetery, layout, stones, people],
+    () =>
+      buildBooklet({
+        cemetery,
+        sections: layout.sections,
+        rows: layout.rows,
+        stones: shown?.stones ?? stones,
+        people: shown?.people ?? people,
+      }),
+    [cemetery, layout, stones, people, shown],
   );
   const maps = useMemo(() => {
     const point = (m: Monument) =>
@@ -122,6 +140,15 @@ export function BookletView({
               className="size-5"
             />
             <Trans>Photos</Trans>
+          </label>
+          <label className="flex min-h-11 items-center gap-2">
+            <input
+              type="checkbox"
+              checked={privacy}
+              onChange={(e) => setPrivacy(e.target.checked)}
+              className="size-5"
+            />
+            <Trans>Leave out people who may be living</Trans>
           </label>
           <Button onClick={() => window.print()}>
             <Trans>Print or save as PDF</Trans>
@@ -180,7 +207,7 @@ export function BookletView({
         </Part>
 
         <Part title={<Trans>Stones row by row</Trans>}>
-          <RowListings groups={booklet.groups} covers={covers} photos={photos} />
+          <RowListings groups={booklet.groups} covers={shownCovers} photos={photos} />
         </Part>
 
         <Part title={<Trans>About this record</Trans>}>

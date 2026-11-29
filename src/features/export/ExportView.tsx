@@ -1,8 +1,8 @@
 import { Plural, Trans } from '@lingui/react/macro';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { bookletPath, cemeteryPath } from '../../app/paths';
-import type { Cemetery, Monument, Person } from '../../domain';
+import { applyPrivacy, type Cemetery, type Monument, type Person } from '../../domain';
 import { Button } from '../../ui/Button';
 import { download, fileSlug } from '../../ui/download';
 import type { Layout } from '../cemeteries/useLayout';
@@ -22,10 +22,18 @@ export function ExportView({
 }) {
   const placed = stones.filter((m) => !m.deleted && m.position).length;
   const slug = fileSlug(cemetery.name);
+  const [privacy, setPrivacy] = useState(true);
 
   const save = async (kind: 'csv' | 'geojson' | 'kml') => {
     const flat = await import('../../data/format/flat');
-    const input = { cemetery, sections: layout.sections, rows: layout.rows, stones, people };
+    const shown = privacy ? applyPrivacy({ stones, people }, { now: new Date() }) : undefined;
+    const input = {
+      cemetery,
+      sections: layout.sections,
+      rows: layout.rows,
+      stones: shown?.stones ?? stones,
+      people: shown?.people ?? people,
+    };
     /* eslint-disable lingui/no-unlocalized-strings -- file names and media types */
     if (kind === 'csv') {
       // The byte-order mark makes spreadsheet apps read the file as UTF-8.
@@ -59,6 +67,27 @@ export function ExportView({
       </div>
       <ul className="flex flex-col gap-3">
         <PacketCard cemetery={cemetery} />
+        <li>
+          <label className="flex min-h-12 items-start gap-2">
+            <input
+              type="checkbox"
+              className="mt-1 size-5 accent-primary"
+              checked={privacy}
+              onChange={(e) => setPrivacy(e.currentTarget.checked)}
+            />
+            <span className="flex flex-col">
+              <span className="font-medium">
+                <Trans>Leave out people who may be living</Trans>
+              </span>
+              <span className="text-sm text-fg-muted">
+                <Trans>
+                  For the files below: people born in the last 100 years with no death date, and the
+                  text of their stones.
+                </Trans>
+              </span>
+            </span>
+          </label>
+        </li>
         <Choice
           title={<Trans>Spreadsheet (CSV)</Trans>}
           hint={
