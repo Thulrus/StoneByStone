@@ -4,6 +4,7 @@
  */
 import * as maplibre from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
+import './map.css';
 // MapLibre 6 looks for its worker next to its own module, which bundling breaks: point it at
 // the emitted asset. Without the worker, GeoJSON layers (boundaries, rows) never render.
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';

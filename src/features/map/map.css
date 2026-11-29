@@ -1,0 +1,6 @@
+/* Loaded with the map, not the app shell (scripts/check-bundle.mjs keeps MapLibre lazy). */
+
+/* Attribution links: underlined, so they don't rely on color alone (plan §17, WCAG 1.4.1). */
+.maplibregl-ctrl.maplibregl-ctrl-attrib a {
+  text-decoration: underline;
+}
