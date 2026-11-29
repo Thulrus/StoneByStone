@@ -905,6 +905,10 @@ Built in from the start even though the first users are in the US.
   booklet apply the living filter by default with a box to turn it off.)
 - **Permission:** a setup note about getting owner/sexton permission for active or private
   cemeteries; publishing asks the user to confirm they have the right to share.
+  (M9, as built: creating a cemetery sets the device setting `permissionNote:<id>` to
+  `pending`; the cemetery page shows the note until "Got it". Imported cemeteries never show
+  it. The note and the stone care guidance also live on the Help page, `#/help`, linked from
+  Settings; the field checklist has a "Caring for the stones" disclosure.)
 - **Licensing:** each cemetery has a license (default suggestion CC BY 4.0) and a
   contributor list, carried through all exports.
 - **Stone care guidance in-app:** do not use chalk, shaving cream, flour, wire brushes, or

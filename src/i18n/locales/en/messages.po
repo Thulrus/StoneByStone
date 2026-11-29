@@ -228,7 +228,7 @@ msgstr "{0}: {1, plural, one {# stone} other {# stones}}, {2, plural, one {# per
 msgid "{done}% transcribed"
 msgstr "{done}% transcribed"
 
-#: src/features/cemeteries/FieldChecklist.tsx:122
+#: src/features/cemeteries/FieldChecklist.tsx:128
 msgid "{free} free for photos"
 msgstr "{free} free for photos"
 
@@ -248,7 +248,7 @@ msgstr "{metres} m"
 msgid "{metres} m apart · text {alike}% alike"
 msgstr "{metres} m apart · text {alike}% alike"
 
-#: src/features/cemeteries/FieldChecklist.tsx:163
+#: src/features/cemeteries/FieldChecklist.tsx:169
 msgid "{n, plural, one {# row planned} other {# rows planned}}"
 msgstr "{n, plural, one {# row planned} other {# rows planned}}"
 
@@ -274,7 +274,7 @@ msgstr "{n} fixes, about ±{0} m so far"
 msgid "{n} people added, not yet matched to stones."
 msgstr "{n} people added, not yet matched to stones."
 
-#: src/app/pages/SettingsPage.tsx:50
+#: src/app/pages/SettingsPage.tsx:52
 msgid "{n} seconds"
 msgstr "{n} seconds"
 
@@ -363,7 +363,7 @@ msgstr "{total, plural, one {# person found} other {# people found}}"
 msgid "{total, plural, one {# person} other {# people}}"
 msgstr "{total, plural, one {# person} other {# people}}"
 
-#: src/features/cemeteries/FieldChecklist.tsx:165
+#: src/features/cemeteries/FieldChecklist.tsx:171
 msgid "{withLine, plural, one {# with a line on the map} other {# with a line on the map}}"
 msgstr "{withLine, plural, one {# with a line on the map} other {# with a line on the map}}"
 
@@ -693,15 +693,15 @@ msgstr "Backup saved"
 msgid "Bar"
 msgstr "Bar"
 
-#: src/features/cemeteries/FieldChecklist.tsx:114
+#: src/features/cemeteries/FieldChecklist.tsx:120
 msgid "Battery {pct}%"
 msgstr "Battery {pct}%"
 
-#: src/features/cemeteries/FieldChecklist.tsx:112
+#: src/features/cemeteries/FieldChecklist.tsx:118
 msgid "Battery {pct}%, charging"
 msgstr "Battery {pct}%, charging"
 
-#: src/features/cemeteries/FieldChecklist.tsx:110
+#: src/features/cemeteries/FieldChecklist.tsx:116
 msgid "Battery: this browser can't tell. Charge the phone before you go."
 msgstr "Battery: this browser can't tell. Charge the phone before you go."
 
@@ -717,9 +717,13 @@ msgstr "Before 1752 the year began in March, so January to March may belong to t
 msgid "Before stone 1"
 msgstr "Before stone 1"
 
-#: src/features/cemeteries/FieldChecklist.tsx:100
+#: src/features/cemeteries/FieldChecklist.tsx:106
 msgid "Before you go out"
 msgstr "Before you go out"
+
+#: src/features/cemeteries/PermissionNote.tsx:23
+msgid "Before you survey: permission"
+msgstr "Before you survey: permission"
 
 #: src/features/stones/attribute-labels.ts:77
 msgid "Bench"
@@ -752,7 +756,7 @@ msgstr "Boundary"
 msgid "boundary available"
 msgstr "boundary available"
 
-#: src/features/cemeteries/create/NewCemeteryPage.tsx:110
+#: src/features/cemeteries/create/NewCemeteryPage.tsx:112
 msgid "Boundary from OpenStreetMap. Tap the map to move the pin."
 msgstr "Boundary from OpenStreetMap. Tap the map to move the pin."
 
@@ -826,7 +830,7 @@ msgstr "Camera preview"
 msgid "can be saved for offline use"
 msgstr "can be saved for offline use"
 
-#: src/features/cemeteries/FieldChecklist.tsx:84
+#: src/features/cemeteries/FieldChecklist.tsx:90
 msgid "Can't check:"
 msgstr "Can't check:"
 
@@ -835,7 +839,7 @@ msgid "Can't get your position here."
 msgstr "Can't get your position here."
 
 #: src/features/cemeteries/CemeteryList.tsx:98
-#: src/features/cemeteries/create/NewCemeteryPage.tsx:127
+#: src/features/cemeteries/create/NewCemeteryPage.tsx:129
 #: src/features/cemeteries/setup/TextPrompt.tsx:44
 #: src/features/map/OfflinePanel.tsx:109
 #: src/features/map/RowDrawer.tsx:77
@@ -846,6 +850,15 @@ msgstr "Can't get your position here."
 #: src/features/stones/PlaceOnMap.tsx:39
 msgid "Cancel"
 msgstr "Cancel"
+
+#: src/app/pages/HelpPage.tsx:14
+#: src/features/cemeteries/FieldChecklist.tsx:181
+msgid "Caring for the stones"
+msgstr "Caring for the stones"
+
+#: src/app/pages/SettingsPage.tsx:62
+msgid "Caring for the stones, and asking permission"
+msgstr "Caring for the stones, and asking permission"
 
 #: src/features/merge/describe.ts:26
 msgid "Carver"
@@ -890,6 +903,10 @@ msgstr "Cemetery or place"
 msgid "Cemetery pages"
 msgstr "Cemetery pages"
 
+#: src/features/help/StoneCare.tsx:21
+msgid "Chalk, shaving cream, flour or paint to bring out the letters. They stay in the stone and wear it away."
+msgstr "Chalk, shaving cream, flour or paint to bring out the letters. They stay in the stone and wear it away."
+
 #: src/features/stones/detail/labels.ts:19
 msgid "Changed"
 msgstr "Changed"
@@ -910,7 +927,7 @@ msgstr "Changes since I last shared ({when})"
 msgid "Changes since I last shared (not shared yet)"
 msgstr "Changes since I last shared (not shared yet)"
 
-#: src/features/cemeteries/FieldChecklist.tsx:103
+#: src/features/cemeteries/FieldChecklist.tsx:109
 msgid "Check again"
 msgstr "Check again"
 
@@ -977,6 +994,10 @@ msgstr "Clasped hands"
 #: src/features/people/PeopleFiltersPanel.tsx:148
 msgid "Clear filters"
 msgstr "Clear filters"
+
+#: src/features/help/StoneCare.tsx:47
+msgid "Clear grass clippings or leaves with your hand or a soft brush. Plain water at most."
+msgstr "Clear grass clippings or leaves with your hand or a soft brush. Plain water at most."
 
 #: src/ui/Dialog.tsx:59
 msgid "Close"
@@ -1140,7 +1161,7 @@ msgstr "Couldn't save that stone"
 msgid "Cracked"
 msgstr "Cracked"
 
-#: src/features/cemeteries/create/NewCemeteryPage.tsx:130
+#: src/features/cemeteries/create/NewCemeteryPage.tsx:132
 msgid "Create"
 msgstr "Create"
 
@@ -1153,7 +1174,7 @@ msgstr "Created"
 msgid "Cross"
 msgstr "Cross"
 
-#: src/app/pages/SettingsPage.tsx:17
+#: src/app/pages/SettingsPage.tsx:19
 msgid "Dark"
 msgstr "Dark"
 
@@ -1165,7 +1186,7 @@ msgstr "Dashes for lost text, (?) for doubt"
 msgid "Data"
 msgstr "Data"
 
-#: src/features/cemeteries/FieldChecklist.tsx:144
+#: src/features/cemeteries/FieldChecklist.tsx:150
 msgid "Data protected from browser clean-up"
 msgstr "Data protected from browser clean-up"
 
@@ -1261,7 +1282,7 @@ msgstr "Detail type"
 msgid "Details"
 msgstr "Details"
 
-#: src/features/cemeteries/CemeteryTabs.tsx:106
+#: src/features/cemeteries/CemeteryTabs.tsx:107
 #: src/features/schematic/SchematicView.tsx:80
 msgid "Diagram"
 msgstr "Diagram"
@@ -1365,7 +1386,7 @@ msgstr "Draw line"
 msgid "Drawing {rowName}"
 msgstr "Drawing {rowName}"
 
-#: src/features/cemeteries/create/NewCemeteryPage.tsx:118
+#: src/features/cemeteries/create/NewCemeteryPage.tsx:120
 msgid "Drop a pin on the map"
 msgstr "Drop a pin on the map"
 
@@ -1421,7 +1442,7 @@ msgstr "Enhance"
 msgid "Enhance (on)"
 msgstr "Enhance (on)"
 
-#: src/features/cemeteries/create/NewCemeteryPage.tsx:63
+#: src/features/cemeteries/create/NewCemeteryPage.tsx:64
 #: src/features/cemeteries/setup/TextPrompt.tsx:23
 msgid "Enter a name."
 msgstr "Enter a name."
@@ -1512,7 +1533,7 @@ msgstr "Feet and inches"
 msgid "Fence"
 msgstr "Fence"
 
-#: src/features/cemeteries/FieldChecklist.tsx:106
+#: src/features/cemeteries/FieldChecklist.tsx:112
 msgid "Field checklist"
 msgstr "Field checklist"
 
@@ -1622,7 +1643,7 @@ msgstr "Fragment"
 msgid "Fraktur (blackletter)"
 msgstr "Fraktur (blackletter)"
 
-#: src/features/cemeteries/FieldChecklist.tsx:120
+#: src/features/cemeteries/FieldChecklist.tsx:126
 msgid "Free space: this browser can't tell."
 msgstr "Free space: this browser can't tell."
 
@@ -1713,6 +1734,10 @@ msgstr "Good"
 msgid "Google Earth (KML)"
 msgstr "Google Earth (KML)"
 
+#: src/features/cemeteries/PermissionNote.tsx:28
+msgid "Got it"
+msgstr "Got it"
+
 #: src/features/stones/attribute-labels.ts:24
 msgid "Government / military"
 msgstr "Government / military"
@@ -1729,7 +1754,7 @@ msgstr "Government-issue headstone"
 msgid "GPS"
 msgstr "GPS"
 
-#: src/app/pages/SettingsPage.tsx:47
+#: src/app/pages/SettingsPage.tsx:49
 msgid "GPS \"Hold still\" time"
 msgstr "GPS \"Hold still\" time"
 
@@ -1784,6 +1809,15 @@ msgstr "Headstone"
 msgid "Hebrew date. Kept as typed; conversion comes later."
 msgstr "Hebrew date. Kept as typed; conversion comes later."
 
+#: src/app/pages/HelpPage.tsx:10
+#: src/app/pages/SettingsPage.tsx:59
+msgid "Help"
+msgstr "Help"
+
+#: src/features/cemeteries/FieldChecklist.tsx:186
+msgid "Help and permission"
+msgstr "Help and permission"
+
 #: src/features/map/CustomSourceForm.tsx:90
 msgid "Highest zoom level"
 msgstr "Highest zoom level"
@@ -1809,6 +1843,10 @@ msgstr "How far: {amount} {unit}"
 msgid "How many"
 msgstr "How many"
 
+#: src/features/cemeteries/PermissionNote.tsx:31
+msgid "How to care for the stones"
+msgstr "How to care for the stones"
+
 #: src/features/publish/PublishCard.tsx:114
 msgid "I have the right to share this data and these photos publicly, and the cemetery's owner or sexton has no objection."
 msgstr "I have the right to share this data and these photos publicly, and the cemetery's owner or sexton has no objection."
@@ -1820,6 +1858,10 @@ msgstr "I'm standing at the row start (GPS)"
 #: src/features/share/BackupBanner.tsx:22
 msgid "If this device is lost or the browser clears its data, they are gone."
 msgstr "If this device is lost or the browser clears its data, they are gone."
+
+#: src/features/help/StoneCare.tsx:58
+msgid "If you can't read it, mark it illegible and come back in other light."
+msgstr "If you can't read it, mark it illegible and come back in other light."
 
 #: src/features/stones/attribute-labels.ts:96
 msgid "IHS"
@@ -1923,6 +1965,10 @@ msgstr "Install StoneByStone"
 msgid "Install the app so it opens offline and keeps your survey data safe."
 msgstr "Install the app so it opens offline and keeps your survey data safe."
 
+#: src/features/help/StoneCare.tsx:37
+msgid "Instead"
+msgstr "Instead"
+
 #: src/features/transcribe/viewer/FilterControls.tsx:112
 msgid "Invert"
 msgstr "Invert"
@@ -1971,7 +2017,7 @@ msgstr "Lamb"
 msgid "Landmark"
 msgstr "Landmark"
 
-#: src/app/pages/SettingsPage.tsx:40
+#: src/app/pages/SettingsPage.tsx:42
 #: src/features/transcribe/StoneFields.tsx:90
 msgid "Language"
 msgstr "Language"
@@ -1992,6 +2038,10 @@ msgstr "Later"
 #: src/features/map/CustomSourceForm.tsx:81
 msgid "Layer"
 msgstr "Layer"
+
+#: src/features/help/StoneCare.tsx:33
+msgid "Leaning on, lifting or resetting a stone, even a fallen one."
+msgstr "Leaning on, lifting or resetting a stone, even a fallen one."
 
 #: src/features/booklet/BookletView.tsx:151
 #: src/features/export/ExportView.tsx:103
@@ -2036,13 +2086,17 @@ msgstr "License: {0}."
 msgid "Lichen / growth"
 msgstr "Lichen / growth"
 
-#: src/app/pages/SettingsPage.tsx:16
+#: src/app/pages/SettingsPage.tsx:18
 msgid "Light"
 msgstr "Light"
 
 #: src/features/transcribe/viewer/FilterControls.tsx:125
 msgid "Light from (degrees)"
 msgstr "Light from (degrees)"
+
+#: src/features/help/StoneCare.tsx:41
+msgid "Light from the side. Use a mirror or a reflector to throw sunlight across the face, so the carving casts shadows."
+msgstr "Light from the side. Use a mirror or a reflector to throw sunlight across the face, so the carving casts shadows."
 
 #: src/features/people/match/RecordCard.tsx:59
 msgid "Likely stones for {name}"
@@ -2147,7 +2201,7 @@ msgid "Making…"
 msgstr "Making…"
 
 #: src/features/booklet/BookletView.tsx:186
-#: src/features/cemeteries/CemeteryTabs.tsx:105
+#: src/features/cemeteries/CemeteryTabs.tsx:106
 msgid "Map"
 msgstr "Map"
 
@@ -2159,7 +2213,7 @@ msgstr "Map background for this cemetery"
 msgid "Map feature"
 msgstr "Map feature"
 
-#: src/features/cemeteries/FieldChecklist.tsx:136
+#: src/features/cemeteries/FieldChecklist.tsx:142
 msgid "Map not saved for offline yet. Use \"Download for offline\" below."
 msgstr "Map not saved for offline yet. Use \"Download for offline\" below."
 
@@ -2173,7 +2227,7 @@ msgstr "Map of {0}"
 msgid "Map points (GeoJSON)"
 msgstr "Map points (GeoJSON)"
 
-#: src/features/cemeteries/FieldChecklist.tsx:134
+#: src/features/cemeteries/FieldChecklist.tsx:140
 msgid "Map saved for offline ({tileCount} tiles)"
 msgstr "Map saved for offline ({tileCount} tiles)"
 
@@ -2201,8 +2255,8 @@ msgstr "Marks used in this cemetery"
 msgid "Masonic square and compass"
 msgstr "Masonic square and compass"
 
-#: src/app/pages/SettingsPage.tsx:15
-#: src/app/pages/SettingsPage.tsx:22
+#: src/app/pages/SettingsPage.tsx:17
+#: src/app/pages/SettingsPage.tsx:24
 msgid "Match device"
 msgstr "Match device"
 
@@ -2349,7 +2403,7 @@ msgstr "N"
 
 #: src/features/capture/walk/QuickName.tsx:38
 #: src/features/capture/walk/QuickTray.tsx:33
-#: src/features/cemeteries/create/NewCemeteryPage.tsx:80
+#: src/features/cemeteries/create/NewCemeteryPage.tsx:82
 #: src/features/cemeteries/WelcomeCard.tsx:42
 #: src/features/map/CustomSourceForm.tsx:64
 #: src/features/merge/describe.ts:9
@@ -2381,7 +2435,7 @@ msgstr "NE"
 msgid "needs an API key"
 msgstr "needs an API key"
 
-#: src/features/cemeteries/FieldChecklist.tsx:84
+#: src/features/cemeteries/FieldChecklist.tsx:90
 msgid "Needs attention:"
 msgstr "Needs attention:"
 
@@ -2394,8 +2448,12 @@ msgstr "Needs revisit"
 msgid "Neighbours in the row"
 msgstr "Neighbours in the row"
 
+#: src/features/help/StoneCare.tsx:17
+msgid "Never"
+msgstr "Never"
+
 #: src/app/pages/HomePage.tsx:23
-#: src/features/cemeteries/create/NewCemeteryPage.tsx:75
+#: src/features/cemeteries/create/NewCemeteryPage.tsx:77
 msgid "New cemetery"
 msgstr "New cemetery"
 
@@ -2500,7 +2558,7 @@ msgstr "No row: place them by location only"
 msgid "No rows or stones yet. Add rows in Setup."
 msgstr "No rows or stones yet. Add rows in Setup."
 
-#: src/features/cemeteries/FieldChecklist.tsx:160
+#: src/features/cemeteries/FieldChecklist.tsx:166
 msgid "No rows planned. Add them above, or start a new row when you walk."
 msgstr "No rows planned. Add them above, or start a new row when you walk."
 
@@ -2682,9 +2740,13 @@ msgstr "Offline map"
 msgid "Offline map deleted"
 msgstr "Offline map deleted"
 
-#: src/features/cemeteries/FieldChecklist.tsx:130
+#: src/features/cemeteries/FieldChecklist.tsx:136
 msgid "Offline map: no imagery chosen."
 msgstr "Offline map: no imagery chosen."
+
+#: src/features/help/StoneCare.tsx:11
+msgid "Old stones are fragile and belong to families and communities. Leave each one as you found it."
+msgstr "Old stones are fragile and belong to families and communities. Leave each one as you found it."
 
 #: src/features/cemeteries/setup/RowItem.tsx:53
 msgid "on map"
@@ -2719,7 +2781,7 @@ msgstr "One line, \" / \" between carved lines"
 msgid "online only"
 msgstr "online only"
 
-#: src/features/cemeteries/FieldChecklist.tsx:124
+#: src/features/cemeteries/FieldChecklist.tsx:130
 msgid "Only {free} free. Back up and remove old cemeteries to make room."
 msgstr "Only {free} free. Back up and remove old cemeteries to make room."
 
@@ -2798,6 +2860,10 @@ msgstr "People"
 msgid "People or stones recorded twice"
 msgstr "People or stones recorded twice"
 
+#: src/app/pages/HelpPage.tsx:20
+msgid "Permission"
+msgstr "Permission"
+
 #: src/features/stones/detail/HistorySection.tsx:24
 msgid "person"
 msgstr "person"
@@ -2849,6 +2915,10 @@ msgstr "Photo quality"
 msgid "Photo type"
 msgstr "Photo type"
 
+#: src/features/help/StoneCare.tsx:52
+msgid "Photograph straight on, the whole face in the frame. Flat midday light hides shallow letters: early morning or late afternoon is better."
+msgstr "Photograph straight on, the whole face in the frame. Flat midday light hides shallow letters: early morning or late afternoon is better."
+
 #: src/features/stones/labels.ts:7
 msgid "Photographed"
 msgstr "Photographed"
@@ -2888,7 +2958,7 @@ msgstr "Pick a {sourceHint} for point {n}, then tap the same spot on the map."
 msgid "Pin {name} to the map"
 msgstr "Pin {name} to the map"
 
-#: src/features/cemeteries/create/NewCemeteryPage.tsx:112
+#: src/features/cemeteries/create/NewCemeteryPage.tsx:114
 msgid "Pin placed. Tap the map to move it."
 msgstr "Pin placed. Tap the map to move it."
 
@@ -3047,9 +3117,13 @@ msgstr "Printable booklet"
 msgid "Progress"
 msgstr "Progress"
 
-#: src/features/cemeteries/FieldChecklist.tsx:153
+#: src/features/cemeteries/FieldChecklist.tsx:159
 msgid "Protect data"
 msgstr "Protect data"
+
+#: src/features/help/Permission.tsx:7
+msgid "Public and abandoned cemeteries can usually be surveyed freely. For a cemetery that is still in use, or on private, church or family land, ask the owner, the sexton or the caretaker first, and follow their rules about when to visit and what to photograph."
+msgstr "Public and abandoned cemeteries can usually be surveyed freely. For a cemetery that is still in use, or on private, church or family land, ask the owner, the sexton or the caretaker first, and follow their rules about when to visit and what to photograph."
 
 #: src/features/publish/PublishCard.tsx:57
 msgid "Publish on the StoneByStone site"
@@ -3092,7 +3166,7 @@ msgstr "Reading photo {0} of {1}…"
 msgid "Ready to work offline"
 msgstr "Ready to work offline"
 
-#: src/features/cemeteries/FieldChecklist.tsx:84
+#: src/features/cemeteries/FieldChecklist.tsx:90
 msgid "Ready:"
 msgstr "Ready:"
 
@@ -3239,7 +3313,7 @@ msgstr "Row {0}"
 
 #. placeholder {0}: layout.labelOf(placeRow)
 #. placeholder {1}: (placing?.address?.rowIndex ?? 0) + 1
-#: src/features/cemeteries/CemeteryTabs.tsx:49
+#: src/features/cemeteries/CemeteryTabs.tsx:50
 msgid "row {0}, stone {1}"
 msgstr "row {0}, stone {1}"
 
@@ -3340,6 +3414,10 @@ msgstr "Rows with no section"
 #: src/features/cemeteries/setup/SectionBlock.tsx:45
 msgid "Rows without a section"
 msgstr "Rows without a section"
+
+#: src/features/help/StoneCare.tsx:30
+msgid "Rubbings on soft, cracked or flaking stones."
+msgstr "Rubbings on soft, cracked or flaking stones."
 
 #: src/features/stones/RelativePlacer.tsx:178
 msgid "S"
@@ -3552,12 +3630,12 @@ msgid "Set the cemetery's location or draw a row line first."
 msgstr "Set the cemetery's location or draw a row line first."
 
 #: src/app/Layout.tsx:48
-#: src/app/pages/SettingsPage.tsx:29
+#: src/app/pages/SettingsPage.tsx:31
 #: src/features/merge/describe.ts:16
 msgid "Settings"
 msgstr "Settings"
 
-#: src/features/cemeteries/CemeteryTabs.tsx:107
+#: src/features/cemeteries/CemeteryTabs.tsx:108
 msgid "Setup"
 msgstr "Setup"
 
@@ -3835,7 +3913,7 @@ msgstr "Storage is almost full. Back up, then lower the photo quality or remove 
 msgid "Storage per cemetery"
 msgstr "Storage per cemetery"
 
-#: src/features/cemeteries/FieldChecklist.tsx:142
+#: src/features/cemeteries/FieldChecklist.tsx:148
 msgid "Storage protection: this browser can't tell."
 msgstr "Storage protection: this browser can't tell."
 
@@ -3868,7 +3946,7 @@ msgstr "Suffix (Jr., Sr., …)"
 msgid "Sunken"
 msgstr "Sunken"
 
-#: src/app/pages/SettingsPage.tsx:18
+#: src/app/pages/SettingsPage.tsx:20
 msgid "Sunlight (high contrast)"
 msgstr "Sunlight (high contrast)"
 
@@ -3926,7 +4004,7 @@ msgstr "Take photo"
 msgid "Tap the map where {name} is."
 msgstr "Tap the map where {name} is."
 
-#: src/features/cemeteries/create/NewCemeteryPage.tsx:113
+#: src/features/cemeteries/create/NewCemeteryPage.tsx:115
 msgid "Tap the map where the cemetery is."
 msgstr "Tap the map where the cemetery is."
 
@@ -3958,7 +4036,7 @@ msgstr "The beginning (everything)"
 msgid "The browser has agreed to keep this app’s data."
 msgstr "The browser has agreed to keep this app’s data."
 
-#: src/features/cemeteries/FieldChecklist.tsx:146
+#: src/features/cemeteries/FieldChecklist.tsx:152
 msgid "The browser may clear this app's data when space runs low."
 msgstr "The browser may clear this app's data when space runs low."
 
@@ -3992,7 +4070,7 @@ msgstr "The provider's terms allow saving tiles for offline use"
 msgid "The same points, in a folder per row."
 msgstr "The same points, in a folder per row."
 
-#: src/features/cemeteries/CemeteryTabs.tsx:50
+#: src/features/cemeteries/CemeteryTabs.tsx:51
 msgid "the stone"
 msgstr "the stone"
 
@@ -4029,7 +4107,7 @@ msgstr "Their stones as recorded"
 msgid "Theirs:"
 msgstr "Theirs:"
 
-#: src/app/pages/SettingsPage.tsx:33
+#: src/app/pages/SettingsPage.tsx:35
 msgid "Theme"
 msgstr "Theme"
 
@@ -4053,7 +4131,7 @@ msgstr "This cemetery is not published"
 msgid "This device can't show the map. Sections and rows still work without it."
 msgstr "This device can't show the map. Sections and rows still work without it."
 
-#: src/features/cemeteries/FieldChecklist.tsx:132
+#: src/features/cemeteries/FieldChecklist.tsx:138
 msgid "This imagery can't be saved for offline use. The diagram works offline."
 msgstr "This imagery can't be saved for offline use. The diagram works offline."
 
@@ -4110,7 +4188,7 @@ msgstr "Took photos with your phone's own camera? Each becomes a stone, in the o
 msgid "Top/bottom width"
 msgstr "Top/bottom width"
 
-#: src/features/cemeteries/CemeteryTabs.tsx:121
+#: src/features/cemeteries/CemeteryTabs.tsx:122
 #: src/features/stones/StoneSheet.tsx:130
 #: src/features/transcribe/TranscribeView.tsx:132
 msgid "Transcribe"
@@ -4330,7 +4408,7 @@ msgstr "Veterans only"
 msgid "Vietnam War"
 msgstr "Vietnam War"
 
-#: src/features/cemeteries/CemeteryTabs.tsx:104
+#: src/features/cemeteries/CemeteryTabs.tsx:105
 msgid "View"
 msgstr "View"
 
@@ -4344,7 +4422,7 @@ msgstr "Waiting for GPS…"
 
 #: src/features/capture/walk/WalkPanel.tsx:94
 #: src/features/capture/walk/WalkStart.tsx:77
-#: src/features/cemeteries/CemeteryTabs.tsx:113
+#: src/features/cemeteries/CemeteryTabs.tsx:114
 msgid "Walk a row"
 msgstr "Walk a row"
 
@@ -4397,7 +4475,7 @@ msgstr "What will be imported"
 msgid "Where"
 msgstr "Where"
 
-#: src/features/cemeteries/create/NewCemeteryPage.tsx:93
+#: src/features/cemeteries/create/NewCemeteryPage.tsx:95
 msgid "Where is it? (optional)"
 msgstr "Where is it? (optional)"
 
@@ -4441,6 +4519,10 @@ msgstr "Willow and urn"
 #: src/features/stones/attribute-labels.ts:87
 msgid "Winged soul effigy"
 msgstr "Winged soul effigy"
+
+#: src/features/help/StoneCare.tsx:27
+msgid "Wire brushes, scrapers, or household cleaners."
+msgstr "Wire brushes, scrapers, or household cleaners."
 
 #: src/features/map/CustomSourceForm.tsx:61
 msgid "WMS"

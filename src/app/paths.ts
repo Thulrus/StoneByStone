@@ -58,3 +58,6 @@ export function publishedPath(slug: string, stoneId?: string): string {
   const base = `${CATALOG_PATH}/${encodeURIComponent(slug)}`;
   return stoneId ? `${base}/${encodeURIComponent(stoneId)}` : base;
 }
+
+/** In-app help: stone care and permission (plan §16). */
+export const HELP_PATH = '/help';

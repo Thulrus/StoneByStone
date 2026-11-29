@@ -4,7 +4,7 @@ import { createMemoryRouter, RouterProvider } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { routes } from '../../../app/routes';
 import { listCemeteries } from '../../../data/cemeteries';
-import { ONBOARDED_KEY, setSetting } from '../../../data/settings';
+import { ONBOARDED_KEY, permissionNoteDue, setSetting } from '../../../data/settings';
 import { renderWithStore, testStore } from '../../../test/render';
 import { resetOsmClient } from './osm-client';
 
@@ -85,6 +85,12 @@ describe('new cemetery', () => {
       location: { lng: -71.545, lat: 43.205 },
     });
     expect(cem?.boundary).toEqual({ type: 'Polygon', coordinates: [ring] });
+    // Only cemeteries created here get the permission note, until it is dismissed.
+    expect(await permissionNoteDue(store, cem?.id ?? '')).toBe(true);
+    expect(await screen.findByTestId('permission-note')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Got it' }));
+    await waitFor(() => expect(screen.queryByTestId('permission-note')).toBeNull());
+    expect(await permissionNoteDue(store, cem?.id ?? '')).toBe(false);
   });
 
   it('finds cemeteries near me with the boundary from Overpass', async () => {

@@ -10,6 +10,24 @@ export const CEMETERY_DEFAULTS_KEY = 'cemeteryDefaults';
 /** Set once the first-launch name prompt has been answered or skipped. */
 export const ONBOARDED_KEY = 'onboarded';
 
+const permissionKey = (cemeteryId: string) => `permissionNote:${cemeteryId}`;
+
+/**
+ * The setup permission note (plan §16): `pending` from creating a cemetery on this device
+ * until the user dismisses it, so it shows once per cemetery and never for imported ones.
+ */
+export async function permissionNoteDue(store: Store, cemeteryId: string): Promise<boolean> {
+  return (await getSetting(store, permissionKey(cemeteryId), '')) === 'pending';
+}
+
+export async function setPermissionNote(
+  store: Store,
+  cemeteryId: string,
+  state: 'pending' | 'dismissed',
+): Promise<void> {
+  await setSetting(store, permissionKey(cemeteryId), state);
+}
+
 export async function getSetting<T>(store: Store, key: string, fallback: T): Promise<T> {
   const row = await store.db.settings.get(key);
   return row === undefined ? fallback : (row.value as T);

@@ -16,6 +16,7 @@ import { StoneSheet } from '../stones/StoneSheet';
 import { CemeteryMore } from './CemeteryMore';
 import { FieldChecklist } from './FieldChecklist';
 import { MapTab } from './MapTab';
+import { PermissionNote } from './PermissionNote';
 import { LayoutEditor } from './setup/LayoutEditor';
 import { useFillViewport } from './useFillViewport';
 import type { Layout } from './useLayout';
@@ -122,6 +123,7 @@ export function CemeteryTabs({
           </Link>
         ) : null}
       </div>
+      <PermissionNote cemeteryId={cemetery.id} />
       {current === 'map' ? (
         <div ref={mapPanel} role="tabpanel" className="min-h-80 overflow-hidden rounded-xl">
           <MapTab

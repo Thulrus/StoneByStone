@@ -5,6 +5,8 @@ import { ContributorForm } from '../../features/settings/ContributorForm';
 import { StoragePanel } from '../../features/settings/StoragePanel';
 import { LOCALE_NAMES, SUPPORTED_LOCALES } from '../../i18n/locales';
 import { RadioGroup } from '../../ui/RadioGroup';
+import { Link } from 'react-router';
+import { HELP_PATH } from '../paths';
 import { usePrefs, type ThemePref } from '../prefs';
 
 export function SettingsPage() {
@@ -52,6 +54,14 @@ export function SettingsPage() {
       />
       <CemeteryDefaultsForm />
       <StoragePanel />
+      <section className="flex flex-col gap-2" aria-labelledby="help-heading">
+        <h2 id="help-heading" className="text-lg font-semibold">
+          <Trans>Help</Trans>
+        </h2>
+        <Link to={HELP_PATH} className="self-start text-primary underline">
+          <Trans>Caring for the stones, and asking permission</Trans>
+        </Link>
+      </section>
       <AboutPanel />
     </div>
   );

@@ -1,11 +1,14 @@
 import { Plural, Trans, useLingui } from '@lingui/react/macro';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useState, type ReactNode } from 'react';
+import { Link } from 'react-router';
+import { HELP_PATH } from '../../app/paths';
 import { useStore } from '../../app/store-context';
 import { getTileDownload } from '../../data/tiles';
 import type { Cemetery, Row } from '../../domain';
 import { Button } from '../../ui/Button';
 import { cn } from '../../ui/cn';
+import { StoneCareTips } from '../help/StoneCare';
 import { resolveProvider } from '../map/imagery';
 import { useImagerySettings } from '../map/imagery-settings';
 import { ensurePersisted, formatBytes, isPersisted, storageEstimate } from '../settings/storage';
@@ -28,7 +31,10 @@ async function battery(): Promise<FieldState['battery']> {
 
 const MARK: Record<CheckStatus, string> = { ok: '✓', warn: '!', unknown: '?' };
 
-/** "Before you go out" (plan §8): battery, storage, offline map, persistence, rows. */
+/**
+ * "Before you go out" (plan §8): battery, storage, offline map, persistence, rows, and how to
+ * treat the stones (plan §16).
+ */
 export function FieldChecklist({ cemetery, rows }: { cemetery: Cemetery; rows: readonly Row[] }) {
   const { t, i18n } = useLingui();
   const store = useStore();
@@ -170,6 +176,17 @@ export function FieldChecklist({ cemetery, rows }: { cemetery: Cemetery; rows: r
           ),
         )}
       </ul>
+      <details className="rounded-lg bg-surface-2 p-3" data-testid="stone-care">
+        <summary className="min-h-11 cursor-pointer content-center font-medium">
+          <Trans>Caring for the stones</Trans>
+        </summary>
+        <div className="mt-2 flex flex-col gap-3">
+          <StoneCareTips />
+          <Link to={HELP_PATH} className="text-primary underline">
+            <Trans>Help and permission</Trans>
+          </Link>
+        </div>
+      </details>
     </section>
   );
 }

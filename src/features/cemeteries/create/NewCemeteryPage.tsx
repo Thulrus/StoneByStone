@@ -4,6 +4,7 @@ import { Link, useNavigate } from 'react-router';
 import { cemeteryPath } from '../../../app/paths';
 import { useStore } from '../../../app/store-context';
 import { createCemetery, type CemeteryPlace } from '../../../data/cemeteries';
+import { setPermissionNote } from '../../../data/settings';
 import type { LngLat } from '../../../domain';
 import { pointInPolygon } from '../../../geo';
 import { Button } from '../../../ui/Button';
@@ -65,6 +66,7 @@ export function NewCemeteryPage() {
     }
     const { key: _key, ...data } = place;
     const cem = await createCemetery(store, name, data);
+    await setPermissionNote(store, cem.id, 'pending');
     void ensurePersisted();
     void navigate(cemeteryPath(cem.id), { replace: true });
   };

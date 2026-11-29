@@ -99,3 +99,33 @@ test('choose imagery and add a custom XYZ source', async ({ page }) => {
   await page.keyboard.press('Escape');
   await expect(page.locator('.maplibregl-ctrl-attrib')).toContainText('Example County');
 });
+
+test('a new cemetery shows the permission note once; stone care is in the checklist and Help', async ({
+  page,
+}) => {
+  await stubTiles(page);
+  await page.goto('./');
+  await skipWelcome(page);
+  await page.getByRole('link', { name: 'New cemetery' }).click();
+  await page.getByRole('textbox', { name: 'Name' }).fill('Old North');
+  await page.getByRole('button', { name: 'Create' }).click();
+
+  const note = page.getByTestId('permission-note');
+  await expect(note).toContainText('ask the owner, the sexton or the caretaker');
+  await note.getByRole('button', { name: 'Got it' }).click();
+  await expect(note).toHaveCount(0);
+  await page.reload();
+  await expect(page.getByRole('tab', { name: 'Setup' })).toBeVisible();
+  await expect(note).toHaveCount(0);
+
+  const care = page.getByTestId('stone-care');
+  await care.getByText('Caring for the stones').click();
+  await expect(care).toContainText('Chalk, shaving cream, flour or paint');
+  await care.getByRole('link', { name: 'Help and permission' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Help');
+  await expect(page.getByRole('heading', { name: 'Caring for the stones' })).toBeVisible();
+
+  await page.goto('./#/settings');
+  await page.getByRole('link', { name: /Caring for the stones, and asking permission/ }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Help');
+});
