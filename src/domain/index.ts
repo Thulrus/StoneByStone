@@ -20,3 +20,5 @@ export * from './conventions';
 export * from './index-match';
 export * from './duplicates';
 export * from './photo/import-plan';
+export * from './entity-match';
+export * from './names/jaro-winkler';

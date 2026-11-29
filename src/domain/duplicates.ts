@@ -132,13 +132,13 @@ function words(text: string): string[] {
     .filter((w) => (/^\p{N}+$/u.test(w) ? w.length > 0 : w.length > 2 && !COMMON.has(w)));
 }
 
-function stoneWords(m: Monument, people: readonly Person[]): Set<string> {
+export function stoneWords(m: Monument, people: readonly Person[]): Set<string> {
   const parts = [m.inscription?.text, m.epitaph];
   for (const p of people) parts.push(p.name.given, p.name.surname, p.name.asCarved);
   return new Set(words(parts.filter(Boolean).join(' ')));
 }
 
-function jaccard(a: Set<string>, b: Set<string>): number {
+export function jaccard(a: Set<string>, b: Set<string>): number {
   if (a.size === 0 || b.size === 0) return 0;
   let both = 0;
   for (const w of a) if (b.has(w)) both++;
